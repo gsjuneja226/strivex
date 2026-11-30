@@ -1,7 +1,8 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { loadProfile, loadNutrition, loadHistory, StoredProfile, StoredNutrition, StoredHistory } from "@/lib/storage";
 import {
   Heart,
   Activity,
@@ -148,6 +149,29 @@ export default function DashboardPage() {
   const [selectedDay, setSelectedDay] = useState("07");
   const [mobileMode, setMobileMode] = useState<"activities" | "vitals">("activities");
   const [categoryFilter, setCategoryFilter] = useState("All Type");
+  const [profile, setProfile] = useState<StoredProfile | null>(null);
+  const [nutrition, setNutrition] = useState<StoredNutrition | null>(null);
+  const [history, setHistory] = useState<StoredHistory>({
+    completedSlugs: [],
+    totalMinutes: 0,
+    totalCalories: 0,
+  });
+
+  useEffect(() => {
+    setProfile(loadProfile());
+    setNutrition(loadNutrition());
+    setHistory(loadHistory());
+  }, []);
+
+  const athleteName = profile?.name || "Athlete";
+  const waterLiters = ((nutrition?.waterMl ?? 1750) / 1000).toFixed(1);
+  const loggedCount = nutrition?.loggedMealIds.length ?? 4;
+  const targetKcal = profile?.targets?.calories ?? 2400;
+  const targetProtein = profile?.targets?.protein ?? 180;
+  const targetCarbs = profile?.targets?.carbs ?? 240;
+  const targetFat = profile?.targets?.fat ?? 70;
+  const todayShort = new Date().toLocaleDateString("en-US", { weekday: "short" });
+  const todayScheduled = profile?.schedule?.find((s) => s.day === todayShort) ?? profile?.schedule?.[0];
 
   return (
     <div className="pt-16 bg-slate-50 text-navy min-h-screen flex">
@@ -229,8 +253,8 @@ export default function DashboardPage() {
             <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
               Overview &bull; Strivexis Telemetry
             </div>
-            <h1 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-navy">
-              Hello Donal Fred, Welcome Back
+            <h1 className="text-lg sm:text-2xl font-black uppercase tracking-tight text-navy">
+              Welcome Back, {athleteName}
             </h1>
           </div>
 
@@ -270,8 +294,10 @@ export default function DashboardPage() {
                 />
               </div>
               <div className="hidden lg:block text-left">
-                <div className="text-xs font-black uppercase text-navy">Donal Fred</div>
-                <div className="text-[10px] text-slate-400 font-semibold">Administrator</div>
+                <div className="text-xs font-black uppercase text-navy">{athleteName}</div>
+                <div className="text-[10px] text-slate-400 font-semibold">
+                  {history.completedSlugs.length} Protocols Completed
+                </div>
               </div>
             </div>
           </div>
@@ -313,19 +339,19 @@ export default function DashboardPage() {
         */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {/* Card 1: Heart Rate (Coral / Orange) */}
-          <div className="bg-gradient-to-br from-[#FE9C5F] to-[#E27B3D] text-white rounded-2xl p-4 sm:p-5 shadow-sm space-y-3 relative overflow-hidden">
-            <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider opacity-90">
+          <div className="bg-gradient-to-br from-[#FE9C5F] to-[#E27B3D] text-white rounded-2xl p-3.5 sm:p-5 shadow-sm space-y-2 sm:space-y-3 relative overflow-hidden">
+            <div className="flex items-center justify-between text-[10px] sm:text-xs font-bold uppercase tracking-wider opacity-90">
               <div className="flex items-center gap-1.5">
-                <Heart size={14} fill="white" />
+                <Heart size={13} fill="white" />
                 <span>Heart Rate</span>
               </div>
             </div>
-            <div className="flex items-baseline gap-2">
-              <span className="text-3xl sm:text-4xl font-black">82</span>
-              <span className="text-xs opacity-80">bpm</span>
+            <div className="flex items-baseline gap-1.5 sm:gap-2">
+              <span className="text-2xl sm:text-4xl font-black">82</span>
+              <span className="text-[10px] sm:text-xs opacity-80">bpm</span>
             </div>
             {/* ECG Pulse Wave SVG */}
-            <div className="h-8 w-full">
+            <div className="h-6 sm:h-8 w-full">
               <svg className="w-full h-full stroke-white/90" viewBox="0 0 100 30" fill="none">
                 <path d="M0 15 H20 L25 5 L30 25 L35 10 L40 20 L45 15 H100" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -333,19 +359,19 @@ export default function DashboardPage() {
           </div>
 
           {/* Card 2: Walking (Navy / Blue) */}
-          <div className="bg-gradient-to-br from-[#1A3E72] to-[#0D2951] text-white rounded-2xl p-4 sm:p-5 shadow-sm space-y-3 relative overflow-hidden">
-            <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider opacity-90">
+          <div className="bg-gradient-to-br from-[#1A3E72] to-[#0D2951] text-white rounded-2xl p-3.5 sm:p-5 shadow-sm space-y-2 sm:space-y-3 relative overflow-hidden">
+            <div className="flex items-center justify-between text-[10px] sm:text-xs font-bold uppercase tracking-wider opacity-90">
               <div className="flex items-center gap-1.5">
-                <Footprints size={14} />
+                <Footprints size={13} />
                 <span>Walking</span>
               </div>
             </div>
-            <div className="flex items-baseline gap-2">
-              <span className="text-3xl sm:text-4xl font-black">1240</span>
-              <span className="text-xs opacity-80">steps</span>
+            <div className="flex items-baseline gap-1.5 sm:gap-2">
+              <span className="text-2xl sm:text-4xl font-black">1240</span>
+              <span className="text-[10px] sm:text-xs opacity-80">steps</span>
             </div>
             {/* Smooth Step Wave SVG */}
-            <div className="h-8 w-full">
+            <div className="h-6 sm:h-8 w-full">
               <svg className="w-full h-full stroke-white/90" viewBox="0 0 100 30" fill="none">
                 <path d="M0 20 Q 25 5, 50 18 T 100 12" strokeWidth="2.5" strokeLinecap="round" />
               </svg>
@@ -353,19 +379,19 @@ export default function DashboardPage() {
           </div>
 
           {/* Card 3: Swimming / Cardio (Amber / Gold) */}
-          <div className="bg-gradient-to-br from-[#F59E0B] to-[#D97706] text-white rounded-2xl p-4 sm:p-5 shadow-sm space-y-3 relative overflow-hidden">
-            <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider opacity-90">
+          <div className="bg-gradient-to-br from-[#F59E0B] to-[#D97706] text-white rounded-2xl p-3.5 sm:p-5 shadow-sm space-y-2 sm:space-y-3 relative overflow-hidden">
+            <div className="flex items-center justify-between text-[10px] sm:text-xs font-bold uppercase tracking-wider opacity-90">
               <div className="flex items-center gap-1.5">
-                <Activity size={14} />
+                <Activity size={13} />
                 <span>Swimming</span>
               </div>
             </div>
-            <div className="flex items-baseline gap-2">
-              <span className="text-3xl sm:text-4xl font-black">30</span>
-              <span className="text-xs opacity-80">mins</span>
+            <div className="flex items-baseline gap-1.5 sm:gap-2">
+              <span className="text-2xl sm:text-4xl font-black">30</span>
+              <span className="text-[10px] sm:text-xs opacity-80">mins</span>
             </div>
             {/* Water Wave SVG */}
-            <div className="h-8 w-full">
+            <div className="h-6 sm:h-8 w-full">
               <svg className="w-full h-full stroke-white/90" viewBox="0 0 100 30" fill="none">
                 <path d="M0 15 Q 12 5, 25 15 T 50 15 T 75 15 T 100 15" strokeWidth="2.5" strokeLinecap="round" />
               </svg>
@@ -373,19 +399,19 @@ export default function DashboardPage() {
           </div>
 
           {/* Card 4: Running (Sky Blue) */}
-          <div className="bg-gradient-to-br from-[#0284C7] to-[#0369A1] text-white rounded-2xl p-4 sm:p-5 shadow-sm space-y-3 relative overflow-hidden">
-            <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider opacity-90">
+          <div className="bg-gradient-to-br from-[#0284C7] to-[#0369A1] text-white rounded-2xl p-3.5 sm:p-5 shadow-sm space-y-2 sm:space-y-3 relative overflow-hidden">
+            <div className="flex items-center justify-between text-[10px] sm:text-xs font-bold uppercase tracking-wider opacity-90">
               <div className="flex items-center gap-1.5">
-                <Flame size={14} />
+                <Flame size={13} />
                 <span>Running</span>
               </div>
             </div>
-            <div className="flex items-baseline gap-2">
-              <span className="text-3xl sm:text-4xl font-black">25</span>
-              <span className="text-xs opacity-80">mins</span>
+            <div className="flex items-baseline gap-1.5 sm:gap-2">
+              <span className="text-2xl sm:text-4xl font-black">25</span>
+              <span className="text-[10px] sm:text-xs opacity-80">mins</span>
             </div>
             {/* Runner Wave SVG */}
-            <div className="h-8 w-full">
+            <div className="h-6 sm:h-8 w-full">
               <svg className="w-full h-full stroke-white/90" viewBox="0 0 100 30" fill="none">
                 <path d="M0 22 Q 30 8, 60 20 T 100 6" strokeWidth="2.5" strokeLinecap="round" />
               </svg>
@@ -406,7 +432,9 @@ export default function DashboardPage() {
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-sm font-black uppercase tracking-wider text-navy">Nutrition Fact</h2>
-                <div className="text-[11px] text-slate-400">Daily Calorie & Macro Target Distribution</div>
+                <div className="text-[11px] text-slate-400">
+                  Target: {targetKcal} kcal &bull; {loggedCount} Meals &bull; {waterLiters}L Water
+                </div>
               </div>
               <Link href="/nutrition" className="text-xs font-bold uppercase text-navy hover:text-coral transition-colors flex items-center gap-1">
                 <span>Fuel Log</span>
@@ -417,8 +445,8 @@ export default function DashboardPage() {
             {/* 3 Circular Rings matching Image 2 */}
             <div className="grid grid-cols-3 gap-3 pt-2">
               {/* Carb Ring (Coral) */}
-              <div className="flex flex-col items-center text-center space-y-2">
-                <div className="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
+              <div className="flex flex-col items-center text-center space-y-1.5 sm:space-y-2">
+                <div className="relative w-20 h-20 sm:w-28 sm:h-28 flex items-center justify-center">
                   <svg className="w-full h-full -rotate-90" viewBox="0 0 36 36">
                     <circle cx="18" cy="18" r="15" fill="none" stroke="#F1F5F9" strokeWidth="3.5" />
                     <circle
@@ -434,16 +462,16 @@ export default function DashboardPage() {
                     />
                   </svg>
                   <div className="absolute text-center">
-                    <div className="text-[10px] uppercase font-bold text-slate-400">Carb</div>
-                    <div className="text-lg font-black text-navy leading-none">45%</div>
+                    <div className="text-[9px] sm:text-[10px] uppercase font-bold text-slate-400">Carb</div>
+                    <div className="text-sm sm:text-lg font-black text-navy leading-none">45%</div>
                   </div>
                 </div>
-                <div className="text-[11px] font-mono text-slate-500">210g &bull; Fuel</div>
+                <div className="text-[10px] sm:text-[11px] font-mono text-slate-500">{targetCarbs}g &bull; Fuel</div>
               </div>
 
               {/* Protein Ring (Blue) */}
-              <div className="flex flex-col items-center text-center space-y-2">
-                <div className="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
+              <div className="flex flex-col items-center text-center space-y-1.5 sm:space-y-2">
+                <div className="relative w-20 h-20 sm:w-28 sm:h-28 flex items-center justify-center">
                   <svg className="w-full h-full -rotate-90" viewBox="0 0 36 36">
                     <circle cx="18" cy="18" r="15" fill="none" stroke="#F1F5F9" strokeWidth="3.5" />
                     <circle
@@ -459,16 +487,16 @@ export default function DashboardPage() {
                     />
                   </svg>
                   <div className="absolute text-center">
-                    <div className="text-[10px] uppercase font-bold text-slate-400">Protein</div>
-                    <div className="text-lg font-black text-navy leading-none">35%</div>
+                    <div className="text-[9px] sm:text-[10px] uppercase font-bold text-slate-400">Protein</div>
+                    <div className="text-sm sm:text-lg font-black text-navy leading-none">35%</div>
                   </div>
                 </div>
-                <div className="text-[11px] font-mono text-slate-500">165g &bull; Muscle</div>
+                <div className="text-[10px] sm:text-[11px] font-mono text-slate-500">{targetProtein}g &bull; Muscle</div>
               </div>
 
               {/* Fat Ring (Yellow) */}
-              <div className="flex flex-col items-center text-center space-y-2">
-                <div className="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
+              <div className="flex flex-col items-center text-center space-y-1.5 sm:space-y-2">
+                <div className="relative w-20 h-20 sm:w-28 sm:h-28 flex items-center justify-center">
                   <svg className="w-full h-full -rotate-90" viewBox="0 0 36 36">
                     <circle cx="18" cy="18" r="15" fill="none" stroke="#F1F5F9" strokeWidth="3.5" />
                     <circle
@@ -484,13 +512,30 @@ export default function DashboardPage() {
                     />
                   </svg>
                   <div className="absolute text-center">
-                    <div className="text-[10px] uppercase font-bold text-slate-400">Fat</div>
-                    <div className="text-lg font-black text-navy leading-none">20%</div>
+                    <div className="text-[9px] sm:text-[10px] uppercase font-bold text-slate-400">Fat</div>
+                    <div className="text-sm sm:text-lg font-black text-navy leading-none">20%</div>
                   </div>
                 </div>
-                <div className="text-[11px] font-mono text-slate-500">42g &bull; Vital</div>
+                <div className="text-[10px] sm:text-[11px] font-mono text-slate-500">{targetFat}g &bull; Vital</div>
               </div>
             </div>
+
+            {todayScheduled && (
+              <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="text-[10px] font-bold uppercase text-slate-400">
+                    Scheduled Today ({todayScheduled.day})
+                  </div>
+                  <div className="text-xs font-black text-navy truncate">{todayScheduled.moduleTitle}</div>
+                </div>
+                <Link
+                  href={`/modules/${todayScheduled.slug}`}
+                  className="px-3.5 py-1.5 rounded-full bg-coral text-white text-[10px] font-bold uppercase tracking-wider hover:bg-coral-dark transition-colors flex-shrink-0"
+                >
+                  Start
+                </Link>
+              </div>
+            )}
           </div>
 
           {/* Average Steps Bar Chart with Peak Marker (Image 2) */}

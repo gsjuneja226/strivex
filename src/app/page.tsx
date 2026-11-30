@@ -39,7 +39,7 @@ export default function HomePage() {
   const displayModules = featuredModules.length >= 4 ? featuredModules : MODULES.slice(0, 6);
 
   return (
-    <div className="pt-16 bg-white text-navy min-h-screen pb-16">
+    <div className="pt-14 sm:pt-16 bg-white text-navy min-h-screen pb-8 sm:pb-16">
 
       {/* =====================================================
           HERO — geometric diagonal split matching brand logo
@@ -47,7 +47,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden bg-white border-b border-slate-200">
         {/* Subtle geometric polygon accent on far left (light slate) */}
         <div
-          className="absolute inset-y-0 left-0 w-44 sm:w-64 lg:w-80 bg-slate-100/80 pointer-events-none"
+          className="absolute inset-y-0 left-0 w-32 sm:w-64 lg:w-80 bg-slate-100/80 pointer-events-none"
           style={{ clipPath: "polygon(0 0, 55% 0, 100% 42%, 40% 100%, 0 100%)" }}
         />
 
@@ -65,57 +65,57 @@ export default function HomePage() {
         </div>
 
         {/* Main Hero Content Container */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-24">
-          <div className="lg:w-[54%] space-y-5 sm:space-y-6">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16 lg:py-24">
+          <div className="lg:w-[54%] space-y-4 sm:space-y-6">
             {/* Editorial Display Title */}
-            <div className="space-y-1">
-              <div className="text-3xl sm:text-5xl lg:text-[3.25rem] font-normal tracking-tight text-coral-dark leading-none">
+            <div className="space-y-0.5 sm:space-y-1">
+              <div className="text-2xl sm:text-5xl lg:text-[3.25rem] font-normal tracking-tight text-coral-dark leading-none">
                 Precision
               </div>
-              <h1 className="text-5xl sm:text-7xl lg:text-[5.25rem] font-black uppercase tracking-tight text-navy leading-[0.9]">
+              <h1 className="text-4xl sm:text-7xl lg:text-[5.25rem] font-black uppercase tracking-tight text-navy leading-[0.9]">
                 STRIVEXIS
               </h1>
             </div>
 
             {/* Full-bleed Left Horizontal Accent Ribbon */}
             <div
-              className="relative -ml-4 sm:-ml-6 lg:-ml-[max(2rem,calc((100vw-80rem)/2+2rem))] pl-4 sm:pl-6 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] pr-6 sm:pr-10 py-2.5 sm:py-3 bg-navy text-white flex items-center justify-end max-w-[300px] sm:max-w-[400px] lg:max-w-[460px] shadow-sm"
+              className="relative -ml-4 sm:-ml-6 lg:-ml-[max(2rem,calc((100vw-80rem)/2+2rem))] pl-4 sm:pl-6 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] pr-6 sm:pr-10 py-2 sm:py-3 bg-navy text-white flex items-center justify-end max-w-[230px] sm:max-w-[400px] lg:max-w-[460px] shadow-sm"
               style={{ clipPath: "polygon(0 0, 100% 0, 95% 100%, 0 100%)" }}
             >
-              <span className="text-xl sm:text-2xl lg:text-3xl font-black uppercase tracking-wider text-coral">
+              <span className="text-lg sm:text-2xl lg:text-3xl font-black uppercase tracking-wider text-coral">
                 TRAINING
               </span>
             </div>
 
             {/* Description */}
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-md pt-1">
+            <p className="text-xs sm:text-base text-slate-600 leading-relaxed max-w-md pt-0.5">
               34 structured calisthenics and strength protocols with live cadence metronomes, hands-free voice coaching, and personalized periodization.
             </p>
 
             {/* Primary CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
               <Link
                 href="/modules"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-coral-dark text-white text-xs font-black uppercase tracking-widest hover:bg-coral transition-colors shadow-sm active:scale-95"
+                className="inline-flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-coral-dark text-white text-[11px] sm:text-xs font-black uppercase tracking-widest hover:bg-coral transition-colors shadow-sm active:scale-95"
               >
-                <Play size={13} fill="white" />
+                <Play size={12} fill="white" />
                 <span>Start Training</span>
               </Link>
               <Link
                 href="/scheduler"
-                className="inline-flex items-center gap-1.5 px-6 py-3.5 rounded-full border border-slate-300 bg-white text-navy text-xs font-bold uppercase tracking-wider hover:border-navy transition-colors active:scale-95"
+                className="inline-flex items-center gap-1.5 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full border border-slate-300 bg-white text-navy text-[11px] sm:text-xs font-bold uppercase tracking-wider hover:border-navy transition-colors active:scale-95"
               >
                 <span>Build Schedule</span>
-                <ArrowRight size={14} />
+                <ArrowRight size={13} />
               </Link>
             </div>
           </div>
         </div>
 
         {/* Mobile Angled Image Frame */}
-        <div className="lg:hidden relative h-64 sm:h-80 w-full bg-navy-dark overflow-hidden mt-2">
+        <div className="lg:hidden relative h-52 sm:h-72 w-full bg-navy-dark overflow-hidden mt-1">
           <div
-            className="absolute inset-0 bg-white z-10 h-10 -top-1"
+            className="absolute inset-0 bg-white z-10 h-8 -top-1"
             style={{ clipPath: "polygon(0 0, 100% 0, 0 100%)" }}
           />
           <img
@@ -131,9 +131,9 @@ export default function HomePage() {
         2. FEATURED TRAINING PROTOCOLS (34 TOTAL IN CATALOG)
         ==================================================
       */}
-      <section className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
+      <section className="py-10 sm:py-16 lg:py-20 bg-slate-50 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-10">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400">
@@ -151,13 +151,21 @@ export default function HomePage() {
               </p>
             </div>
 
-            <Link
-              href="/modules"
-              className="px-5 py-2.5 rounded-full border border-slate-300 bg-white text-navy hover:border-navy text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-1.5 shadow-sm self-start sm:self-auto"
-            >
-              <span>View All 34 Modules</span>
-              <ArrowRight size={14} />
-            </Link>
+            <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+              <Link
+                href="/yoga"
+                className="px-4 py-2 sm:py-2.5 rounded-full border border-coral/30 bg-coral/10 text-coral-dark hover:bg-coral/20 text-xs font-bold uppercase tracking-wider transition-colors shadow-sm"
+              >
+                Yoga Flows
+              </Link>
+              <Link
+                href="/modules"
+                className="px-5 py-2 sm:py-2.5 rounded-full border border-slate-300 bg-white text-navy hover:border-navy text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-1.5 shadow-sm"
+              >
+                <span>View All {MODULES.length}</span>
+                <ArrowRight size={14} />
+              </Link>
+            </div>
           </div>
 
           {/* Featured Protocols Grid */}
@@ -226,9 +234,9 @@ export default function HomePage() {
         3. INSTANT PERIODIZATION CALCULATOR (INTERACTIVE WIDGET)
         ==================================================
       */}
-      <section className="py-16 sm:py-20 bg-white border-b border-slate-200">
+      <section className="py-10 sm:py-16 lg:py-20 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-sm">
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-10 lg:p-12 shadow-sm">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Left Info & Inputs */}
               <div className="lg:col-span-6 space-y-6">

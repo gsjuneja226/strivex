@@ -6,6 +6,7 @@ import { Menu, X } from "lucide-react";
 
 const NAV = [
   { label: "Modules", href: "/modules" },
+  { label: "Yoga", href: "/yoga" },
   { label: "Dashboard", href: "/dashboard" },
   { label: "Scheduler", href: "/scheduler" },
   { label: "Nutrition", href: "/nutrition" },
@@ -29,11 +30,11 @@ export function Navbar() {
           : "bg-white border-b border-slate-100"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
         {/* Logo and Brand Title with Enlarged Cropped Symbol */}
         <Link
           href="/"
-          className="flex items-center gap-3 no-underline group py-1"
+          className="flex items-center gap-2.5 sm:gap-3 no-underline group py-1"
         >
           <div className="relative flex items-center justify-center flex-shrink-0">
             <Image
@@ -42,10 +43,10 @@ export function Navbar() {
               width={48}
               height={40}
               priority
-              className="h-10 sm:h-11 w-auto object-contain transition-transform group-hover:scale-105"
+              className="h-8 sm:h-10 w-auto object-contain transition-transform group-hover:scale-105"
             />
           </div>
-          <span className="text-navy font-black text-xl tracking-tight uppercase">
+          <span className="text-navy font-black text-lg sm:text-xl tracking-tight uppercase">
             Strivexis
           </span>
         </Link>

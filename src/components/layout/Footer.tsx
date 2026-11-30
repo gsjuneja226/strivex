@@ -4,9 +4,9 @@ import Image from "next/image";
 
 export function Footer() {
   return (
-    <footer className="bg-navy-dark text-slate-400 py-16 px-6 border-t border-navy">
+    <footer className="bg-navy-dark text-slate-400 py-10 sm:py-14 px-4 sm:px-6 pb-24 md:pb-14 border-t border-navy">
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 mb-8 sm:mb-12">
           {/* Brand Column */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
@@ -31,6 +31,7 @@ export function Footer() {
             <h4 className="text-white text-xs font-bold uppercase tracking-wider mb-4">Training</h4>
             <ul className="space-y-2 text-xs">
               <li><Link href="/modules" className="hover:text-white transition-colors">All Modules</Link></li>
+              <li><Link href="/yoga" className="hover:text-white transition-colors">Yoga &amp; Mobility</Link></li>
               <li><Link href="/modules/chest-bodyweight-sculpt" className="hover:text-white transition-colors">Chest Protocol</Link></li>
               <li><Link href="/modules/biceps-peak-hypertrophy" className="hover:text-white transition-colors">Biceps Protocol</Link></li>
               <li><Link href="/modules/full-body-metabolic-ignition" className="hover:text-white transition-colors">Conditioning Intervals</Link></li>

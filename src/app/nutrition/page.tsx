@@ -1,7 +1,8 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Plus, Check, Filter } from "lucide-react";
+import { Plus, Check } from "lucide-react";
+import { loadNutrition, saveNutrition, loadProfile, MacroTargets } from "@/lib/storage";
 
 interface Meal {
   id: string;
@@ -296,6 +297,31 @@ export default function NutritionPage() {
   const [loggedMealIds, setLoggedMealIds] = useState<string[]>(["m-01", "m-07", "m-13", "m-19"]);
   const [waterMl, setWaterMl] = useState(1750);
   const [searchQuery, setSearchQuery] = useState("");
+  const [targets, setTargets] = useState<MacroTargets>({
+    calories: 2400,
+    protein: 180,
+    carbs: 240,
+    fat: 70,
+  });
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    const saved = loadNutrition();
+    if (saved) {
+      setLoggedMealIds(saved.loggedMealIds);
+      setWaterMl(saved.waterMl);
+    }
+    const profile = loadProfile();
+    if (profile?.targets) {
+      setTargets(profile.targets);
+    }
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    saveNutrition({ loggedMealIds, waterMl });
+  }, [loggedMealIds, waterMl, hydrated]);
 
   const filteredMeals = NUTRITION_ITEMS.filter((meal) => {
     const matchesCategory = activeCategory === "All" || meal.category === activeCategory;
@@ -319,35 +345,35 @@ export default function NutritionPage() {
   };
 
   return (
-    <div className="pt-16 min-h-screen bg-slate-50 text-navy">
+    <div className="pt-14 sm:pt-16 min-h-screen bg-slate-50 text-navy">
       {/* Light Clean Header */}
-      <div className="bg-white border-b border-slate-200 py-10 sm:py-12 px-6 shadow-sm">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full bg-navy/5 text-navy text-[10px] font-bold uppercase tracking-wider">
-                Nutritional Telemetry &bull; Fuel Synthesis
+      <div className="bg-white border-b border-slate-200 py-6 sm:py-10 px-4 sm:px-6 shadow-sm">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
+          <div className="space-y-1.5 sm:space-y-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="px-2.5 py-1 rounded-full bg-navy/5 text-navy text-[10px] font-bold uppercase tracking-wider">
+                Nutritional Telemetry &bull; 24 Verified Meals
               </span>
-              <span className="text-xs font-mono text-slate-400">&bull; 24 Verified Meals &bull; Live Macro Balancer</span>
+              <span className="text-[11px] font-mono text-slate-400 hidden sm:inline">&bull; Live Macro Balancer</span>
             </div>
-            <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-navy">
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-navy">
               Macronutrient Tracking
             </h1>
-            <p className="text-sm text-slate-600 max-w-xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 max-w-xl leading-relaxed">
               Real-time metabolic calculation, protein bioavailability tracking, and athletic caloric partition calibrated to your training demand.
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <Link
               href="/scheduler"
-              className="px-5 py-2.5 rounded-full border border-slate-200 bg-white text-navy text-xs font-bold uppercase tracking-wider hover:border-navy transition-colors shadow-sm"
+              className="px-4 sm:px-5 py-2 sm:py-2.5 rounded-full border border-slate-200 bg-white text-navy text-[11px] sm:text-xs font-bold uppercase tracking-wider hover:border-navy transition-colors shadow-sm"
             >
               Scheduler Target
             </Link>
             <Link
               href="/dashboard"
-              className="px-6 py-2.5 rounded-full bg-navy text-white text-xs font-bold uppercase tracking-wider hover:bg-navy-light transition-colors shadow-sm"
+              className="px-4 sm:px-6 py-2 sm:py-2.5 rounded-full bg-navy text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider hover:bg-navy-light transition-colors shadow-sm"
             >
               Dashboard Stats
             </Link>
@@ -355,114 +381,114 @@ export default function NutritionPage() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 py-10 space-y-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6 sm:space-y-8">
         {/* Daily Macros Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-3 shadow-sm">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-2 sm:space-y-3 shadow-sm">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Logged Calories</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600">Daily Target</span>
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">Calories</span>
+              <span className="text-[9px] sm:text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 hidden sm:inline">Daily Target</span>
             </div>
-            <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-black text-navy">{totalCalories}</span>
-              <span className="text-xs text-slate-400 font-mono">/ 2,400 kcal</span>
+            <div className="flex items-baseline gap-1.5 sm:gap-2">
+              <span className="text-2xl sm:text-3xl font-black text-navy">{totalCalories}</span>
+              <span className="text-[10px] sm:text-xs text-slate-400 font-mono">/ {targets.calories}</span>
             </div>
             <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
               <div
                 className="h-full bg-navy transition-all duration-300"
-                style={{ width: `${Math.min((totalCalories / 2400) * 100, 100)}%` }}
+                style={{ width: `${Math.min((totalCalories / targets.calories) * 100, 100)}%` }}
               />
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-3 shadow-sm">
+          <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-2 sm:space-y-3 shadow-sm">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Protein Synthesis</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600">Target 180g</span>
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">Protein</span>
+              <span className="text-[9px] sm:text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 hidden sm:inline">Target {targets.protein}g</span>
             </div>
-            <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-black text-navy">{totalProtein}g</span>
-              <span className="text-xs text-slate-400 font-mono">/ 180g</span>
+            <div className="flex items-baseline gap-1.5 sm:gap-2">
+              <span className="text-2xl sm:text-3xl font-black text-navy">{totalProtein}g</span>
+              <span className="text-[10px] sm:text-xs text-slate-400 font-mono">/ {targets.protein}g</span>
             </div>
             <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
               <div
                 className="h-full bg-navy-light transition-all duration-300"
-                style={{ width: `${Math.min((totalProtein / 180) * 100, 100)}%` }}
+                style={{ width: `${Math.min((totalProtein / targets.protein) * 100, 100)}%` }}
               />
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-3 shadow-sm">
+          <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-2 sm:space-y-3 shadow-sm">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Glycogen Carbs</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600">Target 240g</span>
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">Carbs</span>
+              <span className="text-[9px] sm:text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 hidden sm:inline">Target {targets.carbs}g</span>
             </div>
-            <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-black text-navy">{totalCarbs}g</span>
-              <span className="text-xs text-slate-400 font-mono">/ 240g</span>
+            <div className="flex items-baseline gap-1.5 sm:gap-2">
+              <span className="text-2xl sm:text-3xl font-black text-navy">{totalCarbs}g</span>
+              <span className="text-[10px] sm:text-xs text-slate-400 font-mono">/ {targets.carbs}g</span>
             </div>
             <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
               <div
                 className="h-full bg-slate-700 transition-all duration-300"
-                style={{ width: `${Math.min((totalCarbs / 240) * 100, 100)}%` }}
+                style={{ width: `${Math.min((totalCarbs / targets.carbs) * 100, 100)}%` }}
               />
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-3 shadow-sm">
+          <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-2 sm:space-y-3 shadow-sm">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Essential Lipids</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600">Target 70g</span>
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">Fats</span>
+              <span className="text-[9px] sm:text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 hidden sm:inline">Target {targets.fat}g</span>
             </div>
-            <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-black text-navy">{totalFat}g</span>
-              <span className="text-xs text-slate-400 font-mono">/ 70g</span>
+            <div className="flex items-baseline gap-1.5 sm:gap-2">
+              <span className="text-2xl sm:text-3xl font-black text-navy">{totalFat}g</span>
+              <span className="text-[10px] sm:text-xs text-slate-400 font-mono">/ {targets.fat}g</span>
             </div>
             <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
               <div
                 className="h-full bg-coral transition-all duration-300"
-                style={{ width: `${Math.min((totalFat / 70) * 100, 100)}%` }}
+                style={{ width: `${Math.min((totalFat / targets.fat) * 100, 100)}%` }}
               />
             </div>
           </div>
         </div>
 
         {/* Hydration Bar */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-sm">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-3 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500">Hydration Tracking</h2>
-                <span className="text-[10px] font-bold text-coral bg-coral/10 px-2 py-0.5 rounded">Optimum Electrolytes</span>
+                <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-500">Hydration Tracking</h2>
+                <span className="text-[9px] sm:text-[10px] font-bold text-coral bg-coral/10 px-2 py-0.5 rounded">Electrolytes</span>
               </div>
-              <div className="text-2xl font-black text-navy mt-1">
-                {waterMl} ml <span className="text-sm font-normal text-slate-400">/ {DAILY_WATER_TARGET} ml target</span>
+              <div className="text-xl sm:text-2xl font-black text-navy mt-0.5">
+                {waterMl} ml <span className="text-xs sm:text-sm font-normal text-slate-400">/ {DAILY_WATER_TARGET} ml</span>
               </div>
             </div>
 
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setWaterMl((prev) => Math.min(prev + 250, DAILY_WATER_TARGET))}
-                className="px-4 py-2 rounded-lg border border-slate-200 text-xs font-bold uppercase tracking-wider hover:border-navy hover:bg-slate-50 transition-colors text-navy"
+                className="px-3 py-1.5 rounded-lg border border-slate-200 text-[11px] font-bold uppercase tracking-wider hover:border-navy hover:bg-slate-50 transition-colors text-navy"
               >
                 +250 ml
               </button>
               <button
                 onClick={() => setWaterMl((prev) => Math.min(prev + 500, DAILY_WATER_TARGET))}
-                className="px-4 py-2 rounded-lg border border-slate-200 text-xs font-bold uppercase tracking-wider hover:border-navy hover:bg-slate-50 transition-colors text-navy"
+                className="px-3 py-1.5 rounded-lg border border-slate-200 text-[11px] font-bold uppercase tracking-wider hover:border-navy hover:bg-slate-50 transition-colors text-navy"
               >
                 +500 ml
               </button>
               <button
                 onClick={() => setWaterMl(0)}
-                className="px-4 py-2 rounded-lg border border-red-200 text-red-600 text-xs font-bold uppercase tracking-wider hover:bg-red-50 transition-colors"
+                className="px-3 py-1.5 rounded-lg border border-red-200 text-red-600 text-[11px] font-bold uppercase tracking-wider hover:bg-red-50 transition-colors"
               >
                 Reset
               </button>
             </div>
           </div>
 
-          <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div className="h-1.5 sm:h-2 bg-slate-100 rounded-full overflow-hidden">
             <div
               className="h-full bg-navy transition-all duration-300"
               style={{ width: `${(waterMl / DAILY_WATER_TARGET) * 100}%` }}
@@ -471,47 +497,47 @@ export default function NutritionPage() {
         </div>
 
         {/* Filters and Controls */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm space-y-4 sm:space-y-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
-              <h2 className="text-lg font-black uppercase tracking-tight text-navy">
-                Nutrition Menu & Macro Library
+              <h2 className="text-base sm:text-lg font-black uppercase tracking-tight text-navy">
+                Nutrition Menu &amp; Macro Library
               </h2>
-              <p className="text-xs text-slate-500">
-                Click any meal card to toggle logging into your daily macros ({loggedMealIds.length} logged currently).
+              <p className="text-[11px] sm:text-xs text-slate-500">
+                Tap any meal to toggle logging ({loggedMealIds.length} logged).
               </p>
             </div>
 
             <div className="flex items-center gap-3">
               <input
                 type="text"
-                placeholder="Search meals, timing, ingredients..."
+                placeholder="Search meals or timing..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="px-4 py-2 rounded-lg border border-slate-200 text-xs text-navy focus:outline-none focus:border-navy w-full sm:w-64"
+                className="px-3.5 py-2 rounded-lg border border-slate-200 text-xs text-navy focus:outline-none focus:border-navy w-full sm:w-64"
               />
             </div>
           </div>
 
-          {/* Category Tabs */}
-          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+          {/* Category Tabs (single-row scroll on mobile) */}
+          <div className="flex items-center gap-1.5 overflow-x-auto flex-nowrap pb-1 border-t border-slate-100 pt-3 scrollbar-none">
             {["All", "Breakfast", "Lunch", "Dinner", "Snack"].map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
+                className={`flex-shrink-0 px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all ${
                   activeCategory === cat
                     ? "bg-navy text-white shadow-sm"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                 }`}
               >
-                {cat} {cat === "All" ? `(${NUTRITION_ITEMS.length})` : `(${NUTRITION_ITEMS.filter((m) => m.category === cat).length})`}
+                {cat} ({cat === "All" ? NUTRITION_ITEMS.length : NUTRITION_ITEMS.filter((m) => m.category === cat).length})
               </button>
             ))}
           </div>
 
-          {/* Meals Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-2">
+          {/* Meals Grid (2-col compact on mobile, 4-col on desktop) */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 pt-1">
             {filteredMeals.map((meal) => {
               const isLogged = loggedMealIds.includes(meal.id);
               return (
@@ -523,39 +549,36 @@ export default function NutritionPage() {
                   }`}
                 >
                   <div>
-                    <div className="h-44 bg-slate-100 overflow-hidden relative">
+                    <div className="h-28 sm:h-44 bg-slate-100 overflow-hidden relative">
                       <img src={meal.image} alt={meal.name} className="w-full h-full object-cover" />
-                      <div className="absolute top-2 right-2">
+                      <div className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2">
                         <span
-                          className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-sm ${
+                          className={`px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-sm ${
                             isLogged ? "bg-navy text-white" : "bg-white/90 backdrop-blur-sm text-navy"
                           }`}
                         >
-                          {isLogged ? <Check size={12} /> : <Plus size={12} />}
-                          {isLogged ? "Logged" : "Log Meal"}
+                          {isLogged ? <Check size={10} /> : <Plus size={10} />}
+                          <span className="hidden sm:inline">{isLogged ? "Logged" : "Log Meal"}</span>
                         </span>
                       </div>
-                      <div className="absolute bottom-2 left-2">
-                        <span className="px-2 py-0.5 rounded bg-black/60 backdrop-blur-sm text-white text-[10px] font-mono">
-                          {meal.timing}
+                      <div className="absolute bottom-1.5 left-1.5 sm:bottom-2 sm:left-2">
+                        <span className="px-1.5 py-0.5 rounded bg-black/60 backdrop-blur-sm text-white text-[9px] sm:text-[10px] font-mono">
+                          {meal.category}
                         </span>
                       </div>
                     </div>
 
-                    <div className="p-4 space-y-1.5">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-                        {meal.category}
-                      </span>
-                      <h3 className="text-sm font-bold text-navy leading-snug">{meal.name}</h3>
+                    <div className="p-2.5 sm:p-4 space-y-1">
+                      <h3 className="text-xs sm:text-sm font-bold text-navy leading-snug line-clamp-2">{meal.name}</h3>
                     </div>
                   </div>
 
-                  <div className="p-4 pt-0">
-                    <div className="border-t border-slate-100 pt-3 flex items-center justify-between text-xs font-mono font-semibold text-slate-600">
+                  <div className="px-2.5 pb-2.5 sm:px-4 sm:pb-4 pt-0">
+                    <div className="border-t border-slate-100 pt-2 flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-xs font-mono font-semibold text-slate-600">
                       <span className="text-navy font-bold">{meal.calories} kcal</span>
-                      <span>P: {meal.protein}g</span>
-                      <span>C: {meal.carbs}g</span>
-                      <span>F: {meal.fat}g</span>
+                      <span>P:{meal.protein}g</span>
+                      <span className="hidden sm:inline">C:{meal.carbs}g</span>
+                      <span className="hidden sm:inline">F:{meal.fat}g</span>
                     </div>
                   </div>
                 </div>

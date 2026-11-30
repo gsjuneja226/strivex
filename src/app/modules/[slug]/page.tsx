@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { MODULES, Exercise } from "@/lib/modules";
+import { recordCompletedModule } from "@/lib/storage";
 import {
   Play,
   Pause,
@@ -30,6 +31,27 @@ function speakCue(text: string) {
   utterance.pitch = 1.0;
   utterance.volume = 1.0;
   window.speechSynthesis.speak(utterance);
+}
+
+function playCountdownBeep(freq = 660) {
+  if (typeof window === "undefined") return;
+  try {
+    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.15);
+  } catch {
+    // ignore audio context errors
+  }
 }
 
 /* 
@@ -221,6 +243,44 @@ function ExerciseFigure({
             </g>
           </g>
         )}
+
+        {/* 11. YOGA: DOWNWARD-FACING DOG */}
+        {anim === "downdog" && (
+          <g className={isPlaying ? "animate-pulse" : ""}>
+            <line x1={25} y1={158} x2={175} y2={158} stroke="#CBD5E1" strokeWidth={2} />
+            <polyline points="45,155 100,62 150,155" stroke="#0D2951" strokeWidth={6} />
+            <circle cx={126} cy={112} r={10} fill="#FE9C5F" stroke="none" />
+            <line x1={100} y1={62} x2={150} y2={155} stroke="#FE9C5F" strokeWidth={5} />
+          </g>
+        )}
+
+        {/* 12. YOGA: WARRIOR / CRESCENT */}
+        {anim === "warrior" && (
+          <g className={isPlaying ? "exercise-lunge" : ""}>
+            <line x1={25} y1={168} x2={175} y2={168} stroke="#CBD5E1" strokeWidth={2} />
+            <circle cx={100} cy={42} r={11} fill="#0D2951" />
+            <line x1={100} y1={53} x2={100} y2={112} stroke="#0D2951" strokeWidth={6} />
+            {/* Arms extended wide/up */}
+            <line x1={60} y1={72} x2={140} y2={72} stroke="#FE9C5F" strokeWidth={5} />
+            {/* Front bent knee & trailing straight leg */}
+            <polyline points="100,112 132,126 132,166" stroke="#0D2951" strokeWidth={6} />
+            <line x1={100} y1={112} x2={58} y2={166} stroke="#64748B" strokeWidth={5} />
+          </g>
+        )}
+
+        {/* 13. YOGA: LOTUS / BREATHING */}
+        {anim === "lotus" && (
+          <g className={isPlaying ? "animate-pulse" : ""}>
+            <line x1={35} y1={158} x2={165} y2={158} stroke="#CBD5E1" strokeWidth={2} />
+            <circle cx={100} cy={58} r={12} fill="#0D2951" />
+            <line x1={100} y1={70} x2={100} y2={125} stroke="#0D2951" strokeWidth={6} />
+            {/* Crossed lotus legs */}
+            <polyline points="62,150 100,128 138,150" stroke="#0D2951" strokeWidth={6} />
+            {/* Arms resting on knees */}
+            <polyline points="100,85 72,118 65,142" stroke="#FE9C5F" strokeWidth={4} />
+            <polyline points="100,85 128,118 135,142" stroke="#FE9C5F" strokeWidth={4} />
+          </g>
+        )}
       </svg>
 
       {/* Cadence status badge */}
@@ -263,6 +323,9 @@ export default function ModulePlayerPage() {
 
     const interval = setInterval(() => {
       setTimeLeft((prev) => {
+        if (prev >= 2 && prev <= 4 && voiceEnabled) {
+          playCountdownBeep(prev === 2 ? 880 : 660);
+        }
         if (prev <= 1) {
           if (timerMode === "work") {
             // Work finished -> start rest
@@ -288,6 +351,7 @@ export default function ModulePlayerPage() {
               setIsPlaying(false);
               setTimerMode("done");
               setIsFinished(true);
+              recordCompletedModule(mod.slug, mod.title, mod.durationMins, mod.calories);
               if (voiceEnabled) {
                 speakCue(`Module finished! Outstanding execution. All ${exercises.length} movements completed.`);
               }
@@ -416,20 +480,19 @@ export default function ModulePlayerPage() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
         {/* 
           LEFT / CENTER COLUMN: 
           ATHLETIC VISUALIZER & BOTTOM FLOATING WORKOUT CARD
-          Faithfully matches Image 1 Screen 1!
         */}
-        <div className="lg:col-span-7 flex flex-col space-y-4">
+        <div className="lg:col-span-7 flex flex-col space-y-3 sm:space-y-4">
           {/* Main Visualizer Stage */}
-          <div className="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm relative min-h-[340px] sm:min-h-[420px] flex flex-col items-center justify-center p-4">
+          <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm relative min-h-[240px] sm:min-h-[380px] flex flex-col items-center justify-center p-3 sm:p-4">
             {/* View Mode Toggle (Photo vs Cadence Diagram) */}
-            <div className="absolute top-4 right-4 z-20 flex items-center gap-1 bg-white/90 backdrop-blur-sm border border-slate-200 p-1 rounded-full shadow-sm text-[10px] font-bold uppercase">
+            <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 flex items-center gap-1 bg-white/90 backdrop-blur-sm border border-slate-200 p-0.5 sm:p-1 rounded-full shadow-sm text-[9px] sm:text-[10px] font-bold uppercase">
               <button
                 onClick={() => setViewMode("photo")}
-                className={`px-3 py-1 rounded-full transition-all ${
+                className={`px-2.5 sm:px-3 py-1 rounded-full transition-all ${
                   viewMode === "photo" ? "bg-navy text-white" : "text-slate-500 hover:text-navy"
                 }`}
               >
@@ -437,7 +500,7 @@ export default function ModulePlayerPage() {
               </button>
               <button
                 onClick={() => setViewMode("diagram")}
-                className={`px-3 py-1 rounded-full transition-all ${
+                className={`px-2.5 sm:px-3 py-1 rounded-full transition-all ${
                   viewMode === "diagram" ? "bg-navy text-white" : "text-slate-500 hover:text-navy"
                 }`}
               >
@@ -446,41 +509,32 @@ export default function ModulePlayerPage() {
             </div>
 
             {/* Set Counter Badge Top Left */}
-            <div className="absolute top-4 left-4 z-20 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-mono font-bold text-navy">
+            <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-20 px-2.5 sm:px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-[10px] sm:text-[11px] font-mono font-bold text-navy">
               Drill {currentIndex + 1} of {exercises.length}
             </div>
 
             {/* Visual Media */}
             {viewMode === "photo" ? (
-              <div className="w-full h-72 sm:h-96 relative flex items-center justify-center overflow-hidden rounded-2xl">
+              <div className="w-full h-56 sm:h-80 lg:h-96 relative flex items-center justify-center overflow-hidden rounded-xl sm:rounded-2xl">
                 <img
                   src={currentExercise.img}
                   alt={currentExercise.name}
-                  className="w-full h-full object-cover rounded-2xl transition-all duration-500 filter contrast-[1.02]"
+                  className="w-full h-full object-cover rounded-xl sm:rounded-2xl transition-all duration-500 filter contrast-[1.02]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent rounded-2xl" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent rounded-xl sm:rounded-2xl" />
               </div>
             ) : (
               <ExerciseFigure anim={currentExercise.anim} isPlaying={isPlaying} />
             )}
           </div>
 
-          {/* 
-            BOTTOM FLOATING WORKOUT CARD (IMAGE 1 SCREEN 1)
-            - Fitness Exercise • Jasmine Arumi Bella
-            - High Knee Running (Title)
-            - Short descriptive guidance
-            - Saturday, 10 Dec • 30-75 mins
-            - Large circular Play/Pause button in vibrant emerald
-            - PROMINENT "SKIP" ACTION BUTTON
-          */}
-          <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
-            <div className="flex items-start justify-between gap-4">
+          <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm space-y-3 sm:space-y-4">
+            <div className="flex items-start justify-between gap-3 sm:gap-4">
               <div className="space-y-1">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                  Fitness Exercise &bull; Jasmine Arumi Bella
+                <div className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  Fitness Exercise &bull; {mod.category}
                 </div>
-                <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-navy">
+                <h2 className="text-lg sm:text-2xl font-black uppercase tracking-tight text-navy leading-tight">
                   {currentExercise.name}
                 </h2>
                 <p className="text-xs text-slate-600 line-clamp-2 max-w-lg">
@@ -489,27 +543,27 @@ export default function ModulePlayerPage() {
               </div>
 
               {/* Big Circular Action Play Button + Quick Skip Button */}
-              <div className="flex items-center gap-2 flex-shrink-0">
+              <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
                 <button
                   onClick={togglePlay}
-                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-lg active:scale-95 transition-all hover:bg-emerald-600"
+                  className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-coral text-white flex items-center justify-center shadow-lg active:scale-95 transition-all hover:bg-coral-dark"
                   aria-label={isPlaying ? "Pause workout" : "Play workout"}
                 >
                   {isPlaying ? (
-                    <Pause size={24} fill="white" />
+                    <Pause size={20} fill="white" />
                   ) : (
-                    <Play size={24} fill="white" className="ml-1" />
+                    <Play size={20} fill="white" className="ml-0.5" />
                   )}
                 </button>
 
                 {/* Direct Skip Button */}
                 <button
                   onClick={handleSkip}
-                  className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-slate-200 bg-slate-50 text-navy flex items-center justify-center hover:bg-navy hover:text-white hover:border-navy transition-all active:scale-95 shadow-sm"
+                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-slate-200 bg-slate-50 text-navy flex items-center justify-center hover:bg-navy hover:text-white hover:border-navy transition-all active:scale-95 shadow-sm"
                   title={timerMode === "work" ? "Skip this exercise" : "Skip rest and start next drill"}
                   aria-label="Skip drill or rest"
                 >
-                  <FastForward size={16} />
+                  <FastForward size={15} />
                 </button>
               </div>
             </div>
@@ -519,7 +573,7 @@ export default function ModulePlayerPage() {
               <div className="flex items-center gap-3 text-xs font-mono text-slate-500">
                 <span className="flex items-center gap-1 font-bold text-navy">
                   <Calendar size={13} />
-                  Saturday, 10 Dec
+                  {new Date().toLocaleDateString("en-US", { weekday: "short", day: "numeric", month: "short" })}
                 </span>
                 <span>&bull;</span>
                 <span className="flex items-center gap-1">

@@ -3,113 +3,132 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { MODULES, Module } from "@/lib/modules";
 
-const CATEGORIES = ["All", "Chest", "Biceps", "Triceps", "Shoulders", "Back", "Legs", "Core", "Conditioning", "Mobility"];
-const EQUIPMENT = ["All", "bodyweight", "dumbbells", "mixed"];
-const LEVELS = ["All", "Beginner", "Intermediate", "Advanced"];
+const CATEGORIES = ["All", "Chest", "Biceps", "Triceps", "Shoulders", "Back", "Legs", "Core", "Conditioning", "Mobility", "Yoga"];
+const EQUIPMENT_TOGGLE = [
+  { id: "All", label: "All Equipment" },
+  { id: "without", label: "Without Equipment" },
+  { id: "with", label: "With Equipment" },
+];
 
 export default function ModulesPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const [selectedEquipment, setSelectedEquipment] = useState("All");
+  const [equipmentMode, setEquipmentMode] = useState<"All" | "without" | "with">("All");
   const [selectedLevel, setSelectedLevel] = useState("All");
 
-  const filtered = MODULES.filter(
-    (m) =>
-      (selectedCategory === "All" || m.category === selectedCategory) &&
-      (selectedEquipment === "All" || m.equipment === selectedEquipment) &&
-      (selectedLevel === "All" || m.level === selectedLevel)
-  );
+  const filtered = MODULES.filter((m) => {
+    const matchesCat = selectedCategory === "All" || m.category === selectedCategory;
+    const matchesEquip =
+      equipmentMode === "All" ||
+      (equipmentMode === "without" && m.equipment === "bodyweight") ||
+      (equipmentMode === "with" && (m.equipment === "dumbbells" || m.equipment === "mixed"));
+    const matchesLevel = selectedLevel === "All" || m.level === selectedLevel;
+    return matchesCat && matchesEquip && matchesLevel;
+  });
 
   return (
-    <div className="pt-16 min-h-screen bg-slate-50 text-navy">
+    <div className="pt-14 sm:pt-16 min-h-screen bg-slate-50 text-navy">
       {/* Light Clean Minimal Header */}
-      <div className="bg-white border-b border-slate-200 py-10 sm:py-12 px-6 shadow-sm">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full bg-navy/5 text-navy text-[10px] font-bold uppercase tracking-wider">
-                Evidence-Based Protocols &bull; 34 Specialized Protocols &bull; 340 Drills
+      <div className="bg-white border-b border-slate-200 py-6 sm:py-10 px-4 sm:px-6 shadow-sm">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
+          <div className="space-y-1.5 sm:space-y-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="px-2.5 py-1 rounded-full bg-navy/5 text-navy text-[10px] font-bold uppercase tracking-wider">
+                {MODULES.length} Specialized Protocols &bull; {MODULES.length * 10} Drills
               </span>
-              <span className="text-xs font-mono text-slate-400">&bull; Live Cadence Engine</span>
+              <span className="text-[11px] font-mono text-slate-400 hidden sm:inline">&bull; Live Cadence Engine</span>
             </div>
-            <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-navy">
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-navy">
               Training Modules
             </h1>
-            <p className="text-sm text-slate-600 max-w-xl leading-relaxed">
-              34 structured movement protocols with live SVG cadence animations, work-rest countdown timers, and automated voice coaching cues.
+            <p className="text-xs sm:text-sm text-slate-600 max-w-xl leading-relaxed">
+              Structured movement protocols with live SVG cadence animations, work-rest countdown timers, and automated voice coaching cues.
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <Link
-              href="/scheduler"
-              className="px-5 py-2.5 rounded-full border border-slate-200 bg-white text-navy text-xs font-bold uppercase tracking-wider hover:border-navy transition-colors shadow-sm"
+              href="/yoga"
+              className="px-4 sm:px-5 py-2 sm:py-2.5 rounded-full border border-slate-200 bg-white text-navy text-[11px] sm:text-xs font-bold uppercase tracking-wider hover:border-navy transition-colors shadow-sm"
             >
-              Configure Split
+              Yoga Flows
             </Link>
             <Link
-              href="/modules/chest-bodyweight-sculpt"
-              className="px-6 py-2.5 rounded-full bg-navy text-white text-xs font-bold uppercase tracking-wider hover:bg-navy-light transition-colors shadow-sm"
+              href="/scheduler"
+              className="px-4 sm:px-6 py-2 sm:py-2.5 rounded-full bg-navy text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider hover:bg-navy-light transition-colors shadow-sm"
             >
-              Start Session
+              Configure Split
             </Link>
           </div>
         </div>
       </div>
 
       {/* Filter Bar */}
-      <div className="bg-white border-b border-slate-200 sticky top-16 z-30 px-6 py-4 shadow-sm">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-              Filter:
-            </span>
-
-            {/* Category Filter */}
-            <div className="flex items-center gap-1 overflow-x-auto">
-              {CATEGORIES.map((cat) => (
+      <div className="bg-white border-b border-slate-200 sticky top-14 sm:top-16 z-30 px-4 sm:px-6 py-2.5 sm:py-3.5 shadow-sm">
+        <div className="max-w-7xl mx-auto space-y-2.5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            {/* Equipment Toggle (Without Equipment vs With Equipment) */}
+            <div className="inline-flex items-center bg-slate-100 p-1 rounded-full border border-slate-200 self-start">
+              {EQUIPMENT_TOGGLE.map((eq) => (
                 <button
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors ${
-                    selectedCategory === cat
-                      ? "bg-navy text-white"
-                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  key={eq.id}
+                  onClick={() => setEquipmentMode(eq.id as "All" | "without" | "with")}
+                  className={`px-3 sm:px-4 py-1.5 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-all ${
+                    equipmentMode === eq.id
+                      ? "bg-navy text-white shadow-sm"
+                      : "text-slate-600 hover:text-navy"
                   }`}
                 >
-                  {cat}
+                  {eq.label}
                 </button>
               ))}
             </div>
+
+            <div className="flex items-center justify-between sm:justify-end gap-3 text-[11px] sm:text-xs font-semibold text-slate-500">
+              <span>Showing {filtered.length} Modules</span>
+              {(selectedCategory !== "All" || equipmentMode !== "All" || selectedLevel !== "All") && (
+                <button
+                  onClick={() => {
+                    setSelectedCategory("All");
+                    setEquipmentMode("All");
+                    setSelectedLevel("All");
+                  }}
+                  className="underline text-navy font-bold"
+                >
+                  Reset
+                </button>
+              )}
+            </div>
           </div>
 
-          <div className="flex items-center gap-4 text-xs font-semibold text-slate-500">
-            <span>Showing {filtered.length} Modules</span>
-            {(selectedCategory !== "All" || selectedEquipment !== "All" || selectedLevel !== "All") && (
+          {/* Category Filter */}
+          <div className="flex items-center gap-1.5 overflow-x-auto flex-nowrap w-full pb-0.5 scrollbar-none">
+            {CATEGORIES.map((cat) => (
               <button
-                onClick={() => {
-                  setSelectedCategory("All");
-                  setSelectedEquipment("All");
-                  setSelectedLevel("All");
-                }}
-                className="underline text-navy font-bold"
+                key={cat}
+                onClick={() => setSelectedCategory(cat)}
+                className={`flex-shrink-0 px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-colors ${
+                  selectedCategory === cat
+                    ? "bg-coral text-white"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                }`}
               >
-                Reset
+                {cat}
               </button>
-            )}
+            ))}
           </div>
         </div>
       </div>
 
       {/* Modules List Grid */}
-      <div className="max-w-7xl mx-auto px-6 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
         {filtered.length === 0 ? (
-          <div className="bg-white p-16 rounded-2xl border border-slate-200 text-center space-y-4">
+          <div className="bg-white p-10 sm:p-16 rounded-2xl border border-slate-200 text-center space-y-4">
             <h3 className="text-lg font-black uppercase text-navy">No Modules Found</h3>
             <p className="text-xs text-slate-500">Try adjusting your filters above.</p>
             <button
               onClick={() => {
                 setSelectedCategory("All");
-                setSelectedEquipment("All");
+                setEquipmentMode("All");
                 setSelectedLevel("All");
               }}
               className="px-6 py-2.5 rounded-full bg-navy text-white text-xs font-bold uppercase tracking-wider hover:bg-navy-light transition-colors"
@@ -118,14 +137,14 @@ export default function ModulesPage() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {filtered.map((m) => (
               <div
                 key={m.slug}
                 className="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between shadow-sm hover:border-navy transition-colors"
               >
                 <div>
-                  <div className="relative h-56 bg-slate-100 overflow-hidden">
+                  <div className="relative h-44 sm:h-52 bg-slate-100 overflow-hidden">
                     <img
                       src={m.img}
                       alt={m.title}

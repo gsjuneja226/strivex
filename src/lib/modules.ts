@@ -6,7 +6,7 @@ export interface Exercise {
   durationSec: number;
   restSec: number;
   img: string;
-  anim: "pushup" | "curl" | "squat" | "dip" | "plank" | "jump" | "lunge" | "press" | "crunch" | "calf";
+  anim: "pushup" | "curl" | "squat" | "dip" | "plank" | "jump" | "lunge" | "press" | "crunch" | "calf" | "downdog" | "warrior" | "lotus";
   cue: string;
   desc: string;
 }
@@ -4580,6 +4580,126 @@ export const MODULES: Module[] = [
         cue: "Lie flat, breathe into lower belly, reset.",
         desc: "Downregulates nervous system for recovery."
       },
+    ]
+  },
+  {
+    slug: "yoga-morning-sun-salutation",
+    title: "Morning Sun Salutation Flow",
+    subtitle: "Dynamic Vinyasa Sequence & Breath Synchronization",
+    category: "Yoga",
+    equipment: "bodyweight",
+    level: "Beginner",
+    durationMins: 20,
+    calories: 140,
+    img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop",
+    color: "#0D2951",
+    exercises: [
+      { id: "yg1_1", name: "Mountain Pose Nasal Breath", target: "Posture & Diaphragm", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop", anim: "lotus", cue: "Stack ribs over pelvis, inhale through nose for 4 seconds.", desc: "Establishes spinal alignment and steady ujjayi breathing." },
+      { id: "yg1_2", name: "Standing Forward Fold", target: "Hamstrings & Lower Back", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop", anim: "squat", cue: "Hinge at hips, soften knees slightly, relax neck.", desc: "Releases posterior chain tension after sleep." },
+      { id: "yg1_3", name: "Halfway Lift Flat Back", target: "Thoracic Extensors", reps: "35 sec", durationSec: 35, restSec: 10, img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop", anim: "squat", cue: "Press fingertips to shins and lengthen crown forward.", desc: "Activates paraspinal muscles and opens chest." },
+      { id: "yg1_4", name: "High Plank Alignment", target: "Anterior Core & Shoulders", reps: "40 sec", durationSec: 40, restSec: 15, img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=800&auto=format&fit=crop", anim: "plank", cue: "Protract shoulder blades and brace lower abdominals.", desc: "Builds foundational upper body and core integration." },
+      { id: "yg1_5", name: "Chaturanga Slow Descent", target: "Triceps & Pectorals", reps: "30 sec", durationSec: 30, restSec: 15, img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=800&auto=format&fit=crop", anim: "pushup", cue: "Elbows graze ribs as you lower with control.", desc: "Controlled eccentric push strength for Vinyasa transitions." },
+      { id: "yg1_6", name: "Upward-Facing Dog", target: "Thoracic Spine & Hip Flexors", reps: "35 sec", durationSec: 35, restSec: 10, img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop", anim: "plank", cue: "Press tops of feet down, lift sternum upward.", desc: "Opens anterior chest and counteracts desk posture." },
+      { id: "yg1_7", name: "Downward-Facing Dog", target: "Calves, Hamstrings & Shoulders", reps: "50 sec", durationSec: 50, restSec: 15, img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop", anim: "downdog", cue: "Press palms firmly, pedal heels alternately.", desc: "Full-body lengthening pose decompressing spine." },
+      { id: "yg1_8", name: "Low Crescent Lunge Right", target: "Right Hip Flexor & Quad", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=800&auto=format&fit=crop", anim: "warrior", cue: "Sink hips forward while keeping ribs knitted in.", desc: "Deeply lengthens psoas and improves hip extension." },
+      { id: "yg1_9", name: "Low Crescent Lunge Left", target: "Left Hip Flexor & Quad", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=800&auto=format&fit=crop", anim: "warrior", cue: "Draw tailbone slightly down, reach arms overhead.", desc: "Symmetrical hip flexor release for balanced gait." },
+      { id: "yg1_10", name: "Seated Easy Twist", target: "Obliques & Thoracic Spine", reps: "50 sec", durationSec: 50, restSec: 10, img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop", anim: "lotus", cue: "Grow tall on inhale, rotate gently on exhale.", desc: "Restores rotational thoracic mobility." },
+    ]
+  },
+  {
+    slug: "yoga-deep-hip-hamstring",
+    title: "Deep Hip & Hamstring Release",
+    subtitle: "Lower Body Joint Opening & Fascial Flexibility",
+    category: "Yoga",
+    equipment: "bodyweight",
+    level: "Beginner",
+    durationMins: 22,
+    calories: 120,
+    img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop",
+    color: "#1A3E72",
+    exercises: [
+      { id: "yg2_1", name: "Garland Squat Hold", target: "Hips, Groin & Ankles", reps: "50 sec", durationSec: 50, restSec: 15, img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop", anim: "squat", cue: "Press elbows gently against inner knees, lift chest.", desc: "Opens deep hip capsule and ankle dorsiflexion." },
+      { id: "yg2_2", name: "Lizard Lunge Right", target: "Hip Rotators & Flexors", reps: "50 sec", durationSec: 50, restSec: 15, img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=800&auto=format&fit=crop", anim: "lunge", cue: "Hands inside right foot, soften shoulders away from ears.", desc: "Targets deep hip capsule tightness." },
+      { id: "yg2_3", name: "Lizard Lunge Left", target: "Hip Rotators & Flexors", reps: "50 sec", durationSec: 50, restSec: 15, img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=800&auto=format&fit=crop", anim: "lunge", cue: "Breathe steadily into the outer left hip.", desc: "Balances bilateral hip mobility." },
+      { id: "yg2_4", name: "Half Splits Hamstring Right", target: "Right Hamstrings & Calf", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop", anim: "lunge", cue: "Flex front toes back, lengthen spine before folding.", desc: "Isolates hamstring extensibility safely." },
+      { id: "yg2_5", name: "Half Splits Hamstring Left", target: "Left Hamstrings & Calf", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop", anim: "lunge", cue: "Keep hips square over the back knee.", desc: "Releases posterior thigh tension." },
+      { id: "yg2_6", name: "Pigeon Pose Right", target: "Piriformis & Glutes", reps: "60 sec", durationSec: 60, restSec: 15, img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop", anim: "plank", cue: "Square pelvis and relax torso onto forearms.", desc: "Deep external hip rotation release." },
+      { id: "yg2_7", name: "Pigeon Pose Left", target: "Piriformis & Glutes", reps: "60 sec", durationSec: 60, restSec: 15, img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop", anim: "plank", cue: "Slow nasal exhales to release glute guarding.", desc: "Alleviates sciatic and lower back stiffness." },
+      { id: "yg2_8", name: "Bound Angle Butterfly", target: "Adductors & Inner Thigh", reps: "50 sec", durationSec: 50, restSec: 10, img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop", anim: "squat", cue: "Soles of feet together, hinge slightly forward.", desc: "Gently opens medial hip adductors." },
+      { id: "yg2_9", name: "Happy Baby Decompression", target: "Lumbar Spine & Groin", reps: "50 sec", durationSec: 50, restSec: 10, img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop", anim: "crunch", cue: "Hold outer edges of feet, draw knees toward ribs.", desc: "Flattens lower back safely against floor." },
+      { id: "yg2_10", name: "Supine Figure-Four Stretch", target: "Glutes & Sacrum", reps: "60 sec", durationSec: 60, restSec: 10, img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop", anim: "crunch", cue: "30 seconds per side, keep head relaxed.", desc: "Gentle closing release for pelvic stability." },
+    ]
+  },
+  {
+    slug: "yoga-spinal-decompression",
+    title: "Spinal Decompression & Posture",
+    subtitle: "Thoracic Extension & Desk-Posture Counterflow",
+    category: "Yoga",
+    equipment: "bodyweight",
+    level: "Intermediate",
+    durationMins: 24,
+    calories: 130,
+    img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=800&auto=format&fit=crop",
+    color: "#071A34",
+    exercises: [
+      { id: "yg3_1", name: "Cat-Cow Segmental Wave", target: "Entire Vertebral Column", reps: "50 sec", durationSec: 50, restSec: 10, img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop", anim: "plank", cue: "Initiate movement from tailbone through neck.", desc: "Hydrates intervertebral discs and warms spine." },
+      { id: "yg3_2", name: "Thread the Needle Right", target: "Thoracic Spine & Rear Delt", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop", anim: "plank", cue: "Slide right arm under chest and rest temple gently.", desc: "Unlocks mid-back rotation stiffness." },
+      { id: "yg3_3", name: "Thread the Needle Left", target: "Thoracic Spine & Rear Delt", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop", anim: "plank", cue: "Breathe into upper back ribcage.", desc: "Balances thoracic rotational mobility." },
+      { id: "yg3_4", name: "Extended Puppy Pose", target: "Lats, Shoulders & T-Spine", reps: "50 sec", durationSec: 50, restSec: 15, img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop", anim: "plank", cue: "Keep hips stacked over knees, melt sternum down.", desc: "Reverses rounded upper-back posture." },
+      { id: "yg3_5", name: "Sphinx Pose Extension", target: "Lumbar & Abdominal Wall", reps: "45 sec", durationSec: 45, restSec: 15, img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=800&auto=format&fit=crop", anim: "plank", cue: "Press forearms down and pull chest forward.", desc: "Gentle passive spinal extension." },
+      { id: "yg3_6", name: "Locust Back Strengthening", target: "Erector Spinae & Glutes", reps: "40 sec", durationSec: 40, restSec: 15, img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop", anim: "plank", cue: "Lift chest and legs smoothly without jerking neck.", desc: "Strengthens postural back extensors." },
+      { id: "yg3_7", name: "Warrior I Overhead Reach", target: "Shoulders & Hip Flexors", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=800&auto=format&fit=crop", anim: "lunge", cue: "Anchor back heel and draw shoulder blades down.", desc: "Builds upright postural endurance." },
+      { id: "yg3_8", name: "Wide-Legged Forward Fold", target: "Spine & Hamstrings", reps: "50 sec", durationSec: 50, restSec: 15, img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop", anim: "squat", cue: "Let gravity decompress cervical and lumbar spine.", desc: "Inversion decompression for spinal discs." },
+      { id: "yg3_9", name: "Bridge Pose Thoracic Lift", target: "Glutes & Upper Back", reps: "45 sec", durationSec: 45, restSec: 15, img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop", anim: "crunch", cue: "Drive heels into mat, open collarbones.", desc: "Activates glutes while opening chest." },
+      { id: "yg3_10", name: "Supine Spinal Twist", target: "Obliques & Lower Back", reps: "60 sec", durationSec: 60, restSec: 10, img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop", anim: "crunch", cue: "Drop knees to each side for 30 seconds.", desc: "Gently wrings out lower back tension." },
+    ]
+  },
+  {
+    slug: "yoga-power-vinyasa-core",
+    title: "Power Vinyasa Core Flow",
+    subtitle: "Athletic Strength Yoga & Isometric Balance",
+    category: "Yoga",
+    equipment: "bodyweight",
+    level: "Advanced",
+    durationMins: 30,
+    calories: 240,
+    img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=800&auto=format&fit=crop",
+    color: "#0D2951",
+    exercises: [
+      { id: "yg4_1", name: "Chair Pose Isometric Hold", target: "Quads, Glutes & Core", reps: "45 sec", durationSec: 45, restSec: 15, img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=800&auto=format&fit=crop", anim: "squat", cue: "Weight in heels, sink hips low, reach arms high.", desc: "Builds lower body isometric stamina." },
+      { id: "yg4_2", name: "Revolved Chair Twist", target: "Obliques & Thoracic Spine", reps: "45 sec", durationSec: 45, restSec: 15, img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop", anim: "squat", cue: "Hook elbow outside knee while keeping knees level.", desc: "Combines leg tension with rotational bracing." },
+      { id: "yg4_3", name: "Three-Legged Dog Knee-to-Nose", target: "Lower Abs & Shoulders", reps: "45 sec", durationSec: 45, restSec: 15, img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop", anim: "plank", cue: "Dome upper back and pull knee tightly to chest.", desc: "Dynamic core compression in plank." },
+      { id: "yg4_4", name: "Warrior II Deep Stance", target: "Quads, Adductors & Shoulders", reps: "50 sec", durationSec: 50, restSec: 10, img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=800&auto=format&fit=crop", anim: "lunge", cue: "Track front knee over second toe, gaze steadily.", desc: "Sustained isometric leg endurance." },
+      { id: "yg4_5", name: "Side Angle Extended Reach", target: "Obliques & Lateral Chain", reps: "45 sec", durationSec: 45, restSec: 15, img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop", anim: "lunge", cue: "Hover bottom hand off shin to fire obliques.", desc: "Strengthens lateral core without collapsing." },
+      { id: "yg4_6", name: "Side Plank Star Hold", target: "Obliques & Glute Medius", reps: "40 sec", durationSec: 40, restSec: 15, img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=800&auto=format&fit=crop", anim: "plank", cue: "Stack hips vertically and push floor away.", desc: "High-tension lateral pillar stability." },
+      { id: "yg4_7", name: "Warrior III Balance", target: "Hamstrings, Glutes & Core", reps: "40 sec", durationSec: 40, restSec: 15, img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop", anim: "lunge", cue: "Keep pelvis level as back leg extends parallel.", desc: "Single-leg balance and posterior chain control." },
+      { id: "yg4_8", name: "Crow Pose Prep / Tuck", target: "Wrists, Core & Triceps", reps: "35 sec", durationSec: 35, restSec: 20, img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=800&auto=format&fit=crop", anim: "pushup", cue: "Gaze forward past fingertips, engage pelvic floor.", desc: "Builds arm balance proprioception." },
+      { id: "yg4_9", name: "Boat Pose Navasana", target: "Hip Flexors & Rectus Abdominis", reps: "45 sec", durationSec: 45, restSec: 15, img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop", anim: "crunch", cue: "Lift sternum, straighten legs if spine stays neutral.", desc: "Isometric V-sit core hold." },
+      { id: "yg4_10", name: "Seated Forward Fold Cool-Down", target: "Back & Nervous System", reps: "55 sec", durationSec: 55, restSec: 10, img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop", anim: "crunch", cue: "Slow exhales, drop heart rate smoothly.", desc: "Lowers cortisol after high-output flow." },
+    ]
+  },
+  {
+    slug: "yoga-evening-restorative",
+    title: "Evening Parasympathetic Reset",
+    subtitle: "Slow Yin Holds & Sleep Readiness Recovery",
+    category: "Yoga",
+    equipment: "bodyweight",
+    level: "Beginner",
+    durationMins: 18,
+    calories: 90,
+    img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop",
+    color: "#1A3E72",
+    exercises: [
+      { id: "yg5_1", name: "Child's Pose Wide-Knee", target: "Lower Back & Shoulders", reps: "60 sec", durationSec: 60, restSec: 10, img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop", anim: "plank", cue: "Forehead resting down, 4-second inhale, 6-second exhale.", desc: "Signals vagus nerve relaxation." },
+      { id: "yg5_2", name: "Seated Neck & Trap Release", target: "Cervical Spine", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop", anim: "calf", cue: "Tilt ear gently toward shoulder without pulling.", desc: "Relieves upper trapezius tension." },
+      { id: "yg5_3", name: "Reclined Butterfly", target: "Hips & Chest", reps: "60 sec", durationSec: 60, restSec: 10, img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop", anim: "crunch", cue: "Let knees fall open naturally, palms facing up.", desc: "Passive pelvic and pectoral opening." },
+      { id: "yg5_4", name: "Knees-to-Chest Apanasana", target: "Lumbar Spine", reps: "50 sec", durationSec: 50, restSec: 10, img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop", anim: "crunch", cue: "Rock gently side to side to massage sacrum.", desc: "Releases lower back compression." },
+      { id: "yg5_5", name: "Legs Up the Wall Viparita", target: "Venous Return & Calves", reps: "75 sec", durationSec: 75, restSec: 10, img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop", anim: "crunch", cue: "Extend legs vertically, soften jaw and eyes.", desc: "Drains lower-limb fatigue and lowers heart rate." },
+      { id: "yg5_6", name: "Supine Hamstring Strapless", target: "Hamstrings", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop", anim: "crunch", cue: "Hold behind thigh, relax shoulders to mat.", desc: "Gentle supine leg decompression." },
+      { id: "yg5_7", name: "Reclined Twist Right", target: "Spine & Obliques", reps: "50 sec", durationSec: 50, restSec: 10, img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop", anim: "crunch", cue: "Anchor left shoulder blade down.", desc: "Restorative spinal rotation." },
+      { id: "yg5_8", name: "Reclined Twist Left", target: "Spine & Obliques", reps: "50 sec", durationSec: 50, restSec: 10, img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop", anim: "crunch", cue: "Anchor right shoulder blade down.", desc: "Symmetrical evening spine release." },
+      { id: "yg5_9", name: "Box Breathing 4-4-4-4", target: "Autonomic Nervous System", reps: "60 sec", durationSec: 60, restSec: 10, img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop", anim: "plank", cue: "Inhale 4s, hold 4s, exhale 4s, hold 4s.", desc: "Calms sympathetic drive before sleep." },
+      { id: "yg5_10", name: "Savasana Deep Rest", target: "Full Body Recovery", reps: "75 sec", durationSec: 75, restSec: 0, img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop", anim: "plank", cue: "Release all muscular effort completely.", desc: "Integrates movement session for deep sleep." },
     ]
   },
 ];
