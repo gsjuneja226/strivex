@@ -1,0 +1,106 @@
+"use client";
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { Menu, X } from "lucide-react";
+
+const NAV = [
+  { label: "Modules", href: "/modules" },
+  { label: "Dashboard", href: "/dashboard" },
+  { label: "Scheduler", href: "/scheduler" },
+  { label: "Nutrition", href: "/nutrition" },
+];
+
+export function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
+        scrolled
+          ? "bg-white/95 border-b border-slate-200 backdrop-blur-sm"
+          : "bg-white border-b border-slate-100"
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        {/* Logo and Brand Title with Enlarged Cropped Symbol */}
+        <Link
+          href="/"
+          className="flex items-center gap-3 no-underline group py-1"
+        >
+          <div className="relative flex items-center justify-center flex-shrink-0">
+            <Image
+              src="/logo-symbol.png"
+              alt="Strivexis Symbol"
+              width={48}
+              height={40}
+              priority
+              className="h-10 sm:h-11 w-auto object-contain transition-transform group-hover:scale-105"
+            />
+          </div>
+          <span className="text-navy font-black text-xl tracking-tight uppercase">
+            Strivexis
+          </span>
+        </Link>
+
+        {/* Desktop Navigation */}
+        <nav className="hidden md:flex items-center gap-8">
+          {NAV.map((n) => (
+            <Link
+              key={n.href}
+              href={n.href}
+              className="text-xs font-bold uppercase tracking-wider text-slate-600 hover:text-navy transition-colors"
+            >
+              {n.label}
+            </Link>
+          ))}
+          <Link
+            href="/scheduler"
+            className="px-5 py-2.5 rounded-full bg-navy text-white text-xs font-bold uppercase tracking-wider hover:bg-navy-light transition-colors"
+          >
+            Create Plan
+          </Link>
+        </nav>
+
+        {/* Mobile Toggle */}
+        <button
+          onClick={() => setOpen(!open)}
+          className="md:hidden p-2 text-navy"
+          aria-label="Toggle menu"
+        >
+          {open ? <X size={20} /> : <Menu size={20} />}
+        </button>
+      </div>
+
+      {/* Mobile Drawer */}
+      {open && (
+        <div className="md:hidden bg-white border-b border-slate-200 px-6 py-4 space-y-3">
+          {NAV.map((n) => (
+            <Link
+              key={n.href}
+              href={n.href}
+              onClick={() => setOpen(false)}
+              className="block py-2 text-sm font-bold uppercase tracking-wider text-navy border-b border-slate-50"
+            >
+              {n.label}
+            </Link>
+          ))}
+          <Link
+            href="/scheduler"
+            onClick={() => setOpen(false)}
+            className="block text-center mt-3 py-3 rounded-full bg-navy text-white text-xs font-bold uppercase tracking-wider"
+          >
+            Create Plan
+          </Link>
+        </div>
+      )}
+    </header>
+  );
+}

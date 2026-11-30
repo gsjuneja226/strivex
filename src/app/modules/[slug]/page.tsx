@@ -1,0 +1,676 @@
+"use client";
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { MODULES, Exercise } from "@/lib/modules";
+import {
+  Play,
+  Pause,
+  SkipForward,
+  SkipBack,
+  Volume2,
+  VolumeX,
+  CheckCircle2,
+  ArrowLeft,
+  RotateCcw,
+  MoreHorizontal,
+  Flame,
+  Clock,
+  Calendar,
+  Dumbbell,
+  FastForward,
+  Sparkles,
+} from "lucide-react";
+
+function speakCue(text: string) {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.rate = 1.0;
+  utterance.pitch = 1.0;
+  utterance.volume = 1.0;
+  window.speechSynthesis.speak(utterance);
+}
+
+/* 
+  DISTINCT ANIMATION FIGURES FOR DIFFERENT EXERCISES:
+  - pushup: Horizontal push-up pressing from floor
+  - curl: Standing lifter curling dumbbell to shoulder
+  - squat: Deep bodyweight squat with hips descending
+  - lunge: Split lunge with rear knee lowering
+  - jump / highknee: High knee runner with cadence
+  - dip: Parallel dip bars with triceps bending
+  - plank: Forearm plank with breathing core glow
+  - crunch: Supine crunch curling towards knees
+  - calf: Standing calf raise lifting onto toes
+  - press: Overhead dumbbell press locking out
+*/
+function ExerciseFigure({
+  anim,
+  isPlaying,
+}: {
+  anim: Exercise["anim"];
+  isPlaying: boolean;
+}) {
+  return (
+    <div className="relative flex flex-col items-center justify-center w-full py-4 min-h-[200px]">
+      <svg
+        viewBox="0 0 200 200"
+        className="w-48 sm:w-56 h-auto text-navy overflow-visible"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={4}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {/* 1. PUSH-UP */}
+        {anim === "pushup" && (
+          <g className={isPlaying ? "exercise-push" : ""}>
+            <circle cx={145} cy={82} r={12} fill="#0D2951" />
+            <line x1={135} y1={90} x2={60} y2={125} stroke="#0D2951" strokeWidth={6} />
+            <polyline points="130,94 135,118 140,140" stroke="#FE9C5F" strokeWidth={5} />
+            <line x1={60} y1={125} x2={40} y2={140} stroke="#64748B" strokeWidth={5} />
+            <line x1={20} y1={142} x2={180} y2={142} stroke="#CBD5E1" strokeWidth={2} />
+          </g>
+        )}
+
+        {/* 2. BICEP CURL */}
+        {anim === "curl" && (
+          <g>
+            <circle cx={100} cy={35} r={12} fill="#0D2951" />
+            <line x1={100} y1={47} x2={100} y2={110} stroke="#0D2951" strokeWidth={6} />
+            <line x1={100} y1={65} x2={100} y2={92} stroke="#0D2951" strokeWidth={5} />
+            {/* Dumbbell & Forearm Rotates */}
+            <g className={isPlaying ? "exercise-curl" : ""}>
+              <line x1={100} y1={92} x2={125} y2={68} stroke="#FE9C5F" strokeWidth={5} />
+              <circle cx={127} cy={66} r={7} fill="#FE9C5F" stroke="none" />
+              <line x1={123} y1={60} x2={131} y2={72} stroke="#0D2951" strokeWidth={3} />
+            </g>
+            <line x1={100} y1={65} x2={80} y2={105} stroke="#94A3B8" strokeWidth={4} />
+            <line x1={100} y1={110} x2={85} y2={165} stroke="#94A3B8" strokeWidth={5} />
+            <line x1={100} y1={110} x2={115} y2={165} stroke="#94A3B8" strokeWidth={5} />
+            <line x1={50} y1={168} x2={150} y2={168} stroke="#CBD5E1" strokeWidth={2} />
+          </g>
+        )}
+
+        {/* 3. SQUAT */}
+        {anim === "squat" && (
+          <g className={isPlaying ? "exercise-squat" : ""}>
+            <circle cx={100} cy={40} r={12} fill="#0D2951" />
+            <line x1={100} y1={52} x2={95} y2={105} stroke="#0D2951" strokeWidth={6} />
+            <line x1={98} y1={68} x2={135} y2={68} stroke="#64748B" strokeWidth={4} />
+            <line x1={95} y1={105} x2={122} y2={128} stroke="#FE9C5F" strokeWidth={6} />
+            <line x1={122} y1={128} x2={115} y2={165} stroke="#FE9C5F" strokeWidth={5} />
+            <line x1={50} y1={168} x2={150} y2={168} stroke="#CBD5E1" strokeWidth={2} />
+          </g>
+        )}
+
+        {/* 4. LUNGE */}
+        {anim === "lunge" && (
+          <g className={isPlaying ? "exercise-lunge" : ""}>
+            <circle cx={105} cy={42} r={12} fill="#0D2951" />
+            <line x1={105} y1={54} x2={100} y2={110} stroke="#0D2951" strokeWidth={6} />
+            {/* Front leg at 90 deg */}
+            <line x1={100} y1={110} x2={130} y2={135} stroke="#FE9C5F" strokeWidth={6} />
+            <line x1={130} y1={135} x2={130} y2={168} stroke="#FE9C5F" strokeWidth={5} />
+            {/* Back leg dropping to floor */}
+            <line x1={100} y1={110} x2={75} y2={145} stroke="#64748B" strokeWidth={5} />
+            <line x1={75} y1={145} x2={60} y2={168} stroke="#64748B" strokeWidth={5} />
+            <line x1={30} y1={170} x2={170} y2={170} stroke="#CBD5E1" strokeWidth={2} />
+          </g>
+        )}
+
+        {/* 5. JUMP / HIGH KNEE */}
+        {anim === "jump" && (
+          <g className={isPlaying ? "exercise-highknee" : ""}>
+            <circle cx={100} cy={35} r={12} fill="#0D2951" />
+            <line x1={100} y1={47} x2={100} y2={105} stroke="#0D2951" strokeWidth={6} />
+            {/* Pumping running arms */}
+            <line x1={100} y1={65} x2={75} y2={55} stroke="#64748B" strokeWidth={4} />
+            <line x1={100} y1={65} x2={125} y2={80} stroke="#64748B" strokeWidth={4} />
+            {/* High Knee Drive (90 degree lift) */}
+            <line x1={100} y1={105} x2={130} y2={105} stroke="#FE9C5F" strokeWidth={6} />
+            <line x1={130} y1={105} x2={130} y2={140} stroke="#FE9C5F" strokeWidth={5} />
+            {/* Supporting trailing leg */}
+            <line x1={100} y1={105} x2={80} y2={165} stroke="#94A3B8" strokeWidth={5} />
+            <line x1={40} y1={168} x2={160} y2={168} stroke="#CBD5E1" strokeWidth={2} />
+          </g>
+        )}
+
+        {/* 6. DIPS */}
+        {anim === "dip" && (
+          <g className={isPlaying ? "exercise-dip" : ""}>
+            <circle cx={100} cy={45} r={12} fill="#0D2951" />
+            <line x1={100} y1={57} x2={100} y2={115} stroke="#0D2951" strokeWidth={6} />
+            {/* Parallel bars */}
+            <line x1={65} y1={95} x2={65} y2={160} stroke="#0D2951" strokeWidth={5} />
+            <line x1={135} y1={95} x2={135} y2={160} stroke="#0D2951" strokeWidth={5} />
+            {/* Flexing arms on bars */}
+            <polyline points="100,75 75,75 70,95" stroke="#FE9C5F" strokeWidth={5} />
+            <polyline points="100,75 125,75 130,95" stroke="#FE9C5F" strokeWidth={5} />
+            {/* Bent knees hovering */}
+            <line x1={100} y1={115} x2={110} y2={140} stroke="#64748B" strokeWidth={5} />
+            <line x1={110} y1={140} x2={95} y2={155} stroke="#64748B" strokeWidth={4} />
+          </g>
+        )}
+
+        {/* 7. PLANK */}
+        {anim === "plank" && (
+          <g className={isPlaying ? "exercise-plank" : ""}>
+            <circle cx={155} cy={110} r={11} fill="#0D2951" />
+            <line x1={145} y1={115} x2={55} y2={125} stroke="#0D2951" strokeWidth={6} />
+            {/* Core tension glow indicator */}
+            <circle cx={100} cy={120} r={16} stroke="#FE9C5F" strokeWidth={2.5} fill="#FE9C5F" fillOpacity={0.15} className="pulse-glow" />
+            {/* Forearm planted */}
+            <polyline points="140,118 145,138 160,138" stroke="#FE9C5F" strokeWidth={5} />
+            {/* Feet planted */}
+            <line x1={55} y1={125} x2={40} y2={138} stroke="#64748B" strokeWidth={5} />
+            <line x1={20} y1={140} x2={180} y2={140} stroke="#CBD5E1" strokeWidth={2} />
+          </g>
+        )}
+
+        {/* 8. CRUNCH / BICYCLE */}
+        {anim === "crunch" && (
+          <g>
+            {/* Floor mat */}
+            <line x1={30} y1={150} x2={170} y2={150} stroke="#CBD5E1" strokeWidth={2} />
+            {/* Bent legs */}
+            <polyline points="90,145 120,115 145,145" stroke="#64748B" strokeWidth={5} />
+            {/* Torso & Head curling up */}
+            <g className={isPlaying ? "exercise-crunch" : ""}>
+              <circle cx={55} cy={110} r={11} fill="#0D2951" />
+              <line x1={60} y1={120} x2={90} y2={145} stroke="#0D2951" strokeWidth={6} />
+              <polyline points="65,120 50,110 65,100" stroke="#FE9C5F" strokeWidth={4} />
+            </g>
+          </g>
+        )}
+
+        {/* 9. CALF RAISE */}
+        {anim === "calf" && (
+          <g className={isPlaying ? "exercise-calf" : ""}>
+            <circle cx={100} cy={35} r={12} fill="#0D2951" />
+            <line x1={100} y1={47} x2={100} y2={110} stroke="#0D2951" strokeWidth={6} />
+            <line x1={100} y1={65} x2={80} y2={95} stroke="#64748B" strokeWidth={4} />
+            <line x1={100} y1={65} x2={120} y2={95} stroke="#64748B" strokeWidth={4} />
+            {/* Standing legs */}
+            <line x1={100} y1={110} x2={90} y2={155} stroke="#FE9C5F" strokeWidth={6} />
+            <line x1={100} y1={110} x2={110} y2={155} stroke="#FE9C5F" strokeWidth={6} />
+            {/* Feet elevated on balls of toes */}
+            <polyline points="90,155 85,165 95,165" stroke="#0D2951" strokeWidth={4} />
+            <polyline points="110,155 105,165 115,165" stroke="#0D2951" strokeWidth={4} />
+            {/* Step platform */}
+            <rect x="60" y="166" width="80" height="10" rx="3" fill="#CBD5E1" stroke="none" />
+          </g>
+        )}
+
+        {/* 10. OVERHEAD PRESS */}
+        {anim === "press" && (
+          <g>
+            <circle cx={100} cy={50} r={12} fill="#0D2951" />
+            <line x1={100} y1={62} x2={100} y2={120} stroke="#0D2951" strokeWidth={6} />
+            {/* Legs */}
+            <line x1={100} y1={120} x2={85} y2={170} stroke="#94A3B8" strokeWidth={5} />
+            <line x1={100} y1={120} x2={115} y2={170} stroke="#94A3B8" strokeWidth={5} />
+            <line x1={50} y1={172} x2={150} y2={172} stroke="#CBD5E1" strokeWidth={2} />
+            {/* Arms & Dumbbells pressing upward */}
+            <g className={isPlaying ? "exercise-press" : ""}>
+              <polyline points="100,75 75,70 75,40" stroke="#FE9C5F" strokeWidth={5} />
+              <polyline points="100,75 125,70 125,40" stroke="#FE9C5F" strokeWidth={5} />
+              <rect x="65" y="34" width="20" height="6" rx="2" fill="#0D2951" stroke="none" />
+              <rect x="115" y="34" width="20" height="6" rx="2" fill="#0D2951" stroke="none" />
+            </g>
+          </g>
+        )}
+      </svg>
+
+      {/* Cadence status badge */}
+      <div className="mt-1 text-[10px] font-mono tracking-wider uppercase px-3 py-1 rounded-full bg-slate-100 text-navy font-bold border border-slate-200">
+        {isPlaying ? `Movement Active &bull; ${anim.toUpperCase()}` : "Paused &bull; Ready to Move"}
+      </div>
+    </div>
+  );
+}
+
+export default function ModulePlayerPage() {
+  const params = useParams();
+  const slug = params?.slug as string;
+  const mod = MODULES.find((m) => m.slug === slug) ?? MODULES[0];
+  const exercises = mod.exercises;
+
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [timerMode, setTimerMode] = useState<"work" | "rest" | "done">("work");
+  const [timeLeft, setTimeLeft] = useState(exercises[0].durationSec);
+  const [voiceEnabled, setVoiceEnabled] = useState(true);
+  const [completedIds, setCompletedIds] = useState<string[]>([]);
+  const [isFinished, setIsFinished] = useState(false);
+  const [viewMode, setViewMode] = useState<"diagram" | "photo">("photo");
+
+  const currentExercise = exercises[currentIndex];
+  const totalSeconds = timerMode === "work" ? currentExercise.durationSec : currentExercise.restSec;
+  const progressPercent = Math.round(((totalSeconds - timeLeft) / totalSeconds) * 100);
+
+  // Announce first exercise once ready
+  useEffect(() => {
+    if (voiceEnabled) {
+      speakCue(`Starting ${mod.title}. First exercise is ${exercises[0].name}. ${exercises[0].cue}`);
+    }
+  }, []);
+
+  // Timer logic
+  useEffect(() => {
+    if (!isPlaying) return;
+
+    const interval = setInterval(() => {
+      setTimeLeft((prev) => {
+        if (prev <= 1) {
+          if (timerMode === "work") {
+            // Work finished -> start rest
+            setTimerMode("rest");
+            if (!completedIds.includes(currentExercise.id)) {
+              setCompletedIds((c) => [...c, currentExercise.id]);
+            }
+            if (voiceEnabled) {
+              speakCue(`Set complete. Rest for ${currentExercise.restSec} seconds.`);
+            }
+            return currentExercise.restSec;
+          } else {
+            // Rest finished -> advance exercise
+            if (currentIndex < exercises.length - 1) {
+              const nextIdx = currentIndex + 1;
+              setCurrentIndex(nextIdx);
+              setTimerMode("work");
+              if (voiceEnabled) {
+                speakCue(`Next exercise: ${exercises[nextIdx].name}. ${exercises[nextIdx].cue}`);
+              }
+              return exercises[nextIdx].durationSec;
+            } else {
+              setIsPlaying(false);
+              setTimerMode("done");
+              setIsFinished(true);
+              if (voiceEnabled) {
+                speakCue(`Module finished! Outstanding execution. All ${exercises.length} movements completed.`);
+              }
+              return 0;
+            }
+          }
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [isPlaying, timerMode, currentIndex, currentExercise, exercises, voiceEnabled, completedIds]);
+
+  const togglePlay = () => {
+    const nextState = !isPlaying;
+    setIsPlaying(nextState);
+    if (nextState && voiceEnabled) {
+      speakCue(
+        timerMode === "work"
+          ? `Resuming ${currentExercise.name}. ${currentExercise.cue}`
+          : `Rest active. Next up: ${exercises[currentIndex + 1]?.name || "Finish"}`
+      );
+    }
+  };
+
+  /* 
+    SKIP FEATURE:
+    - In "work" mode: skips current drill, marks completed, enters rest
+    - In "rest" mode: skips rest duration immediately, starts next drill
+  */
+  const handleSkip = () => {
+    if (timerMode === "work") {
+      if (!completedIds.includes(currentExercise.id)) {
+        setCompletedIds((c) => [...c, currentExercise.id]);
+      }
+      setTimerMode("rest");
+      setTimeLeft(currentExercise.restSec);
+      if (voiceEnabled) {
+        speakCue(`Set skipped. Rest for ${currentExercise.restSec} seconds.`);
+      }
+    } else if (timerMode === "rest") {
+      if (currentIndex < exercises.length - 1) {
+        const nextIdx = currentIndex + 1;
+        setCurrentIndex(nextIdx);
+        setTimerMode("work");
+        setTimeLeft(exercises[nextIdx].durationSec);
+        if (voiceEnabled) {
+          speakCue(`Skipping rest. Starting ${exercises[nextIdx].name}. ${exercises[nextIdx].cue}`);
+        }
+      } else {
+        setIsPlaying(false);
+        setTimerMode("done");
+        setIsFinished(true);
+      }
+    }
+  };
+
+  const goToExercise = (idx: number) => {
+    setCurrentIndex(idx);
+    setTimerMode("work");
+    setTimeLeft(exercises[idx].durationSec);
+    setIsPlaying(false);
+    if (voiceEnabled) {
+      speakCue(`${exercises[idx].name}. ${exercises[idx].cue}`);
+    }
+  };
+
+  const resetRoutine = () => {
+    setCurrentIndex(0);
+    setTimerMode("work");
+    setTimeLeft(exercises[0].durationSec);
+    setIsPlaying(false);
+    setCompletedIds([]);
+    setIsFinished(false);
+    if (voiceEnabled) {
+      speakCue(`Routine reset. Starting from ${exercises[0].name}.`);
+    }
+  };
+
+  return (
+    <div className="pt-16 bg-slate-50 text-navy min-h-screen pb-20 md:pb-12">
+      {/* 
+        TOP HEADER BAR (MATCHING IMAGE 1 SCREEN 1)
+        Left: Back button (<)
+        Center: Module Title ("Full Strength" / "Chest Sculpt Protocol")
+        Right: Options (...) with voice toggle & reset
+      */}
+      <div className="bg-white border-b border-slate-200 sticky top-16 z-30 px-4 sm:px-6 py-3.5 flex items-center justify-between shadow-sm">
+        <Link
+          href="/modules"
+          className="w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-navy hover:bg-slate-100 transition-colors"
+          aria-label="Back to modules"
+        >
+          <ArrowLeft size={16} />
+        </Link>
+
+        <div className="text-center">
+          <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            {mod.category} &bull; {mod.level}
+          </div>
+          <h1 className="text-sm sm:text-base font-black uppercase tracking-tight text-navy">
+            {mod.title}
+          </h1>
+        </div>
+
+        <div className="flex items-center gap-1.5">
+          <button
+            onClick={() => setVoiceEnabled(!voiceEnabled)}
+            className={`p-2 rounded-full border transition-colors ${
+              voiceEnabled
+                ? "border-navy text-navy bg-navy/5"
+                : "border-slate-200 text-slate-400 hover:text-navy"
+            }`}
+            title={voiceEnabled ? "Voice Cues Enabled" : "Voice Cues Muted"}
+          >
+            {voiceEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
+          </button>
+          <button
+            onClick={resetRoutine}
+            className="p-2 rounded-full border border-slate-200 text-slate-400 hover:text-navy hover:bg-slate-50 transition-colors"
+            title="Reset Routine"
+          >
+            <RotateCcw size={16} />
+          </button>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* 
+          LEFT / CENTER COLUMN: 
+          ATHLETIC VISUALIZER & BOTTOM FLOATING WORKOUT CARD
+          Faithfully matches Image 1 Screen 1!
+        */}
+        <div className="lg:col-span-7 flex flex-col space-y-4">
+          {/* Main Visualizer Stage */}
+          <div className="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm relative min-h-[340px] sm:min-h-[420px] flex flex-col items-center justify-center p-4">
+            {/* View Mode Toggle (Photo vs Cadence Diagram) */}
+            <div className="absolute top-4 right-4 z-20 flex items-center gap-1 bg-white/90 backdrop-blur-sm border border-slate-200 p-1 rounded-full shadow-sm text-[10px] font-bold uppercase">
+              <button
+                onClick={() => setViewMode("photo")}
+                className={`px-3 py-1 rounded-full transition-all ${
+                  viewMode === "photo" ? "bg-navy text-white" : "text-slate-500 hover:text-navy"
+                }`}
+              >
+                Form Photo
+              </button>
+              <button
+                onClick={() => setViewMode("diagram")}
+                className={`px-3 py-1 rounded-full transition-all ${
+                  viewMode === "diagram" ? "bg-navy text-white" : "text-slate-500 hover:text-navy"
+                }`}
+              >
+                Cadence Motion
+              </button>
+            </div>
+
+            {/* Set Counter Badge Top Left */}
+            <div className="absolute top-4 left-4 z-20 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-mono font-bold text-navy">
+              Drill {currentIndex + 1} of {exercises.length}
+            </div>
+
+            {/* Visual Media */}
+            {viewMode === "photo" ? (
+              <div className="w-full h-72 sm:h-96 relative flex items-center justify-center overflow-hidden rounded-2xl">
+                <img
+                  src={currentExercise.img}
+                  alt={currentExercise.name}
+                  className="w-full h-full object-cover rounded-2xl transition-all duration-500 filter contrast-[1.02]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent rounded-2xl" />
+              </div>
+            ) : (
+              <ExerciseFigure anim={currentExercise.anim} isPlaying={isPlaying} />
+            )}
+          </div>
+
+          {/* 
+            BOTTOM FLOATING WORKOUT CARD (IMAGE 1 SCREEN 1)
+            - Fitness Exercise • Jasmine Arumi Bella
+            - High Knee Running (Title)
+            - Short descriptive guidance
+            - Saturday, 10 Dec • 30-75 mins
+            - Large circular Play/Pause button in vibrant emerald
+            - PROMINENT "SKIP" ACTION BUTTON
+          */}
+          <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+            <div className="flex items-start justify-between gap-4">
+              <div className="space-y-1">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  Fitness Exercise &bull; Jasmine Arumi Bella
+                </div>
+                <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-navy">
+                  {currentExercise.name}
+                </h2>
+                <p className="text-xs text-slate-600 line-clamp-2 max-w-lg">
+                  {currentExercise.desc}
+                </p>
+              </div>
+
+              {/* Big Circular Action Play Button + Quick Skip Button */}
+              <div className="flex items-center gap-2 flex-shrink-0">
+                <button
+                  onClick={togglePlay}
+                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-lg active:scale-95 transition-all hover:bg-emerald-600"
+                  aria-label={isPlaying ? "Pause workout" : "Play workout"}
+                >
+                  {isPlaying ? (
+                    <Pause size={24} fill="white" />
+                  ) : (
+                    <Play size={24} fill="white" className="ml-1" />
+                  )}
+                </button>
+
+                {/* Direct Skip Button */}
+                <button
+                  onClick={handleSkip}
+                  className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-slate-200 bg-slate-50 text-navy flex items-center justify-center hover:bg-navy hover:text-white hover:border-navy transition-all active:scale-95 shadow-sm"
+                  title={timerMode === "work" ? "Skip this exercise" : "Skip rest and start next drill"}
+                  aria-label="Skip drill or rest"
+                >
+                  <FastForward size={16} />
+                </button>
+              </div>
+            </div>
+
+            {/* Date, Reps & Countdown Timer Row */}
+            <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3 text-xs font-mono text-slate-500">
+                <span className="flex items-center gap-1 font-bold text-navy">
+                  <Calendar size={13} />
+                  Saturday, 10 Dec
+                </span>
+                <span>&bull;</span>
+                <span className="flex items-center gap-1">
+                  <Clock size={13} />
+                  {currentExercise.reps}
+                </span>
+              </div>
+
+              {/* Digital Countdown */}
+              <div className="flex items-baseline gap-1.5 font-mono">
+                <span className="text-2xl sm:text-3xl font-black text-navy">
+                  {String(Math.floor(timeLeft / 60)).padStart(2, "0")}:
+                  {String(timeLeft % 60).padStart(2, "0")}
+                </span>
+                <span className="text-[10px] uppercase font-bold text-slate-400">
+                  {timerMode === "work" ? "Active" : "Rest"}
+                </span>
+              </div>
+            </div>
+
+            {/* Progress Bar */}
+            <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div
+                className="h-full bg-emerald-500 transition-all duration-300 rounded-full"
+                style={{ width: `${progressPercent}%` }}
+              />
+            </div>
+
+            {/* Voice Coaching Guidance Cue Bar */}
+            <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-start justify-between gap-3">
+              <div className="flex items-start gap-2.5">
+                <Volume2 size={16} className="text-emerald-600 mt-0.5 flex-shrink-0" />
+                <p className="text-xs text-slate-700 leading-relaxed font-medium">
+                  &ldquo;{currentExercise.cue}&rdquo;
+                </p>
+              </div>
+              <button
+                onClick={() => speakCue(currentExercise.cue)}
+                className="text-[10px] font-bold uppercase tracking-wider text-navy hover:text-emerald-600 flex-shrink-0 pt-0.5"
+              >
+                Replay Cue
+              </button>
+            </div>
+
+            {/* Next / Previous & Skip Controls */}
+            <div className="flex items-center justify-between pt-1 gap-2">
+              <button
+                onClick={() => currentIndex > 0 && goToExercise(currentIndex - 1)}
+                disabled={currentIndex === 0}
+                className="px-4 py-2.5 rounded-full border border-slate-200 text-xs font-bold uppercase tracking-wider text-navy hover:border-navy disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-1.5 transition-colors"
+              >
+                <SkipBack size={13} />
+                <span>Previous</span>
+              </button>
+
+              {/* Dedicated Text Skip Button */}
+              <button
+                onClick={handleSkip}
+                className="px-5 py-2.5 rounded-full bg-slate-100 hover:bg-navy hover:text-white text-navy text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all shadow-sm"
+              >
+                <span>{timerMode === "work" ? "Skip Set" : "Skip Rest"}</span>
+                <FastForward size={13} />
+              </button>
+
+              <button
+                onClick={() => currentIndex < exercises.length - 1 && goToExercise(currentIndex + 1)}
+                disabled={currentIndex === exercises.length - 1}
+                className="px-4 py-2.5 rounded-full border border-slate-200 text-xs font-bold uppercase tracking-wider text-navy hover:border-navy disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-1.5 transition-colors"
+              >
+                <span>Next</span>
+                <SkipForward size={13} />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* 
+          RIGHT COLUMN: MODULE PLAYLIST ORDER 
+          Clean white list of all 10 drills
+        */}
+        <div className="lg:col-span-5 bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div>
+              <h3 className="text-xs font-black uppercase tracking-wider text-navy">
+                Movement Sequence
+              </h3>
+              <div className="text-[11px] text-slate-400">
+                {exercises.length} Total Exercises &bull; {mod.durationMins} min
+              </div>
+            </div>
+            <span className="text-xs font-mono font-bold text-navy bg-slate-100 px-3 py-1 rounded-full">
+              {completedIds.length}/{exercises.length} Done
+            </span>
+          </div>
+
+          <div className="space-y-2 max-h-[540px] overflow-y-auto pr-1">
+            {exercises.map((item, idx) => {
+              const isCurrent = idx === currentIndex;
+              const isDone = completedIds.includes(item.id);
+
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => goToExercise(idx)}
+                  className={`w-full text-left p-3 rounded-2xl border transition-all flex items-center justify-between gap-3 ${
+                    isCurrent
+                      ? "bg-navy text-white border-navy shadow-sm"
+                      : isDone
+                      ? "bg-emerald-50/60 border-emerald-200 text-slate-600"
+                      : "bg-slate-50/50 border-slate-100 text-slate-700 hover:border-slate-300"
+                  }`}
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span
+                      className={`w-7 h-7 rounded-full text-[11px] font-black flex items-center justify-center flex-shrink-0 ${
+                        isCurrent
+                          ? "bg-white text-navy"
+                          : isDone
+                          ? "bg-emerald-500 text-white"
+                          : "bg-white border border-slate-200 text-slate-500"
+                      }`}
+                    >
+                      {isDone ? <CheckCircle2 size={14} /> : idx + 1}
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold uppercase tracking-tight truncate">
+                        {item.name}
+                      </div>
+                      <div
+                        className={`text-[10px] truncate ${
+                          isCurrent ? "text-slate-200" : "text-slate-400"
+                        }`}
+                      >
+                        {item.target}
+                      </div>
+                    </div>
+                  </div>
+
+                  <span
+                    className={`text-xs font-mono font-bold flex-shrink-0 ${
+                      isCurrent ? "text-slate-200" : "text-slate-400"
+                    }`}
+                  >
+                    {item.durationSec}s
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
