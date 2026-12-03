@@ -1,8 +1,22 @@
 import type { Metadata } from "next";
+import { Space_Grotesk, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileNav } from "@/components/layout/MobileNav";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  weight: ["400", "500", "600", "700"],
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  variable: "--font-instrument-serif",
+  weight: ["400"],
+  style: ["normal", "italic"],
+});
 
 export const metadata: Metadata = {
   title: "Strivexis | Performance Training & Workout Modules",
@@ -22,8 +36,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className="min-h-screen flex flex-col justify-between">
+    <html lang="en" className={`${spaceGrotesk.variable} ${instrumentSerif.variable}`}>
+      <body className="min-h-screen flex flex-col justify-between font-sans bg-grain">
         <Navbar />
         <main className="flex-1 pb-16 md:pb-0">{children}</main>
         <Footer />

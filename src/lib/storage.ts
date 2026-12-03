@@ -39,12 +39,21 @@ export interface StoredNutrition {
   waterMl: number;
 }
 
+export interface PersonalRecord {
+  weightKg: number;
+  reps: number;
+  e1rm: number;
+  date: string;
+}
+
 export interface StoredHistory {
   completedSlugs: string[];
   totalMinutes: number;
   totalCalories: number;
   lastCompletedTitle?: string;
   lastCompletedAt?: string;
+  dailyActivity?: Record<string, number>;
+  personalRecords?: Record<string, PersonalRecord>;
 }
 
 const KEYS = {
@@ -109,6 +118,10 @@ export function recordCompletedModule(slug: string, title: string, mins: number,
   if (typeof window === "undefined") return;
   try {
     const current = loadHistory();
+    const todayKey = new Date().toISOString().slice(0, 10);
+    const dailyActivity = { ...(current.dailyActivity || {}) };
+    dailyActivity[todayKey] = (dailyActivity[todayKey] || 0) + mins;
+
     const updated: StoredHistory = {
       completedSlugs: current.completedSlugs.includes(slug)
         ? current.completedSlugs
@@ -117,9 +130,47 @@ export function recordCompletedModule(slug: string, title: string, mins: number,
       totalCalories: current.totalCalories + calories,
       lastCompletedTitle: title,
       lastCompletedAt: new Date().toISOString(),
+      dailyActivity,
+      personalRecords: current.personalRecords || {},
     };
     localStorage.setItem(KEYS.HISTORY, JSON.stringify(updated));
   } catch {
     // ignore
   }
+}
+
+export function recordPersonalRecord(
+  exerciseId: string,
+  weightKg: number,
+  reps: number
+): { isNewPr: boolean; e1rm: number; previousBest: number } {
+  const e1rm = Math.round(weightKg * (1 + reps / 30));
+  if (typeof window === "undefined") {
+    return { isNewPr: false, e1rm, previousBest: 0 };
+  }
+  const current = loadHistory();
+  const records = { ...(current.personalRecords || {}) };
+  const prev = records[exerciseId]?.e1rm || 0;
+  const isNewPr = e1rm > prev && weightKg > 0 && reps > 0;
+
+  if (isNewPr) {
+    records[exerciseId] = {
+      weightKg,
+      reps,
+      e1rm,
+      date: new Date().toISOString().slice(0, 10),
+    };
+    const todayKey = new Date().toISOString().slice(0, 10);
+    const dailyActivity = { ...(current.dailyActivity || {}) };
+    dailyActivity[todayKey] = (dailyActivity[todayKey] || 0) + 5;
+    try {
+      localStorage.setItem(
+        KEYS.HISTORY,
+        JSON.stringify({ ...current, personalRecords: records, dailyActivity })
+      );
+    } catch {
+      // ignore
+    }
+  }
+  return { isNewPr, e1rm, previousBest: prev };
 }

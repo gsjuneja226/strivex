@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { loadProfile, loadNutrition, loadHistory, StoredProfile, StoredNutrition, StoredHistory } from "@/lib/storage";
+import { AnalyticsPanel } from "@/components/AnalyticsPanel";
 import {
   Heart,
   Activity,
@@ -174,7 +175,7 @@ export default function DashboardPage() {
   const todayScheduled = profile?.schedule?.find((s) => s.day === todayShort) ?? profile?.schedule?.[0];
 
   return (
-    <div className="pt-16 bg-slate-50 text-navy min-h-screen flex">
+    <div className="pt-14 sm:pt-16 bg-slate-50 text-navy min-h-screen flex pb-24 md:pb-0 overflow-x-hidden">
       {/* 
         DESKTOP LEFT SIDEBAR RAIL
         Light, clean white rail with logo & icons matching Image 2
@@ -949,6 +950,10 @@ export default function DashboardPage() {
                 <div className="h-full bg-navy w-[80%] rounded-full" />
               </div>
             </div>
+          </div>
+
+          <div className="pt-2">
+            <AnalyticsPanel history={history} />
           </div>
         </div>
       </div>

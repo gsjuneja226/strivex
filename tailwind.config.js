@@ -22,13 +22,16 @@ module.exports = {
       },
       fontFamily: {
         sans: [
+          "var(--font-space-grotesk)",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",
-          "Roboto",
-          "Helvetica Neue",
-          "Arial",
           "sans-serif",
+        ],
+        serif: [
+          "var(--font-instrument-serif)",
+          "Georgia",
+          "serif",
         ],
       },
     },

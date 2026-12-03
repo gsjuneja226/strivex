@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { MODULES, Module } from "@/lib/modules";
+import { AnatomyMap } from "@/components/AnatomyMap";
 
 const CATEGORIES = ["All", "Chest", "Biceps", "Triceps", "Shoulders", "Back", "Legs", "Core", "Conditioning", "Mobility", "Yoga"];
 const EQUIPMENT_TOGGLE = [
@@ -14,6 +15,7 @@ export default function ModulesPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [equipmentMode, setEquipmentMode] = useState<"All" | "without" | "with">("All");
   const [selectedLevel, setSelectedLevel] = useState("All");
+  const [showAnatomy, setShowAnatomy] = useState(false);
 
   const filtered = MODULES.filter((m) => {
     const matchesCat = selectedCategory === "All" || m.category === selectedCategory;
@@ -46,6 +48,17 @@ export default function ModulesPage() {
           </div>
 
           <div className="flex items-center gap-2.5 sm:gap-3">
+            <button
+              type="button"
+              onClick={() => setShowAnatomy((s) => !s)}
+              className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full border text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-colors shadow-sm ${
+                showAnatomy
+                  ? "bg-coral text-white border-coral"
+                  : "bg-white text-navy border-slate-200 hover:border-navy"
+              }`}
+            >
+              {showAnatomy ? "Hide Muscle Map" : "Muscle Map"}
+            </button>
             <Link
               href="/yoga"
               className="px-4 sm:px-5 py-2 sm:py-2.5 rounded-full border border-slate-200 bg-white text-navy text-[11px] sm:text-xs font-bold uppercase tracking-wider hover:border-navy transition-colors shadow-sm"
@@ -63,6 +76,15 @@ export default function ModulesPage() {
       </div>
 
       {/* Filter Bar */}
+      {showAnatomy && (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6">
+          <AnatomyMap
+            compact
+            selectedCategory={selectedCategory}
+            onSelectCategory={(cat) => setSelectedCategory(cat)}
+          />
+        </div>
+      )}
       <div className="bg-white border-b border-slate-200 sticky top-14 sm:top-16 z-30 px-4 sm:px-6 py-2.5 sm:py-3.5 shadow-sm">
         <div className="max-w-7xl mx-auto space-y-2.5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">

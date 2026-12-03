@@ -8,6 +8,7 @@ import {
   Flame,
 } from "lucide-react";
 import { MODULES } from "@/lib/modules";
+import { AnatomyMap } from "@/components/AnatomyMap";
 
 // Curated 6 featured protocols across categories for the homepage preview
 const FEATURED_MODULE_SLUGS = [
@@ -68,42 +69,42 @@ export default function HomePage() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16 lg:py-24">
           <div className="lg:w-[54%] space-y-4 sm:space-y-6">
             {/* Editorial Display Title */}
-            <div className="space-y-0.5 sm:space-y-1">
-              <div className="text-2xl sm:text-5xl lg:text-[3.25rem] font-normal tracking-tight text-coral-dark leading-none">
-                Precision
+            <div className="space-y-1">
+              <div className="text-3xl sm:text-5xl lg:text-6xl font-serif italic text-coral-dark leading-none">
+                Train with precision.
               </div>
-              <h1 className="text-4xl sm:text-7xl lg:text-[5.25rem] font-black uppercase tracking-tight text-navy leading-[0.9]">
+              <h1 className="text-4xl sm:text-7xl lg:text-[5.25rem] font-bold uppercase tracking-tight text-navy leading-[0.92]">
                 STRIVEXIS
               </h1>
             </div>
 
             {/* Full-bleed Left Horizontal Accent Ribbon */}
             <div
-              className="relative -ml-4 sm:-ml-6 lg:-ml-[max(2rem,calc((100vw-80rem)/2+2rem))] pl-4 sm:pl-6 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] pr-6 sm:pr-10 py-2 sm:py-3 bg-navy text-white flex items-center justify-end max-w-[230px] sm:max-w-[400px] lg:max-w-[460px] shadow-sm"
+              className="relative -ml-4 sm:-ml-6 lg:-ml-[max(2rem,calc((100vw-80rem)/2+2rem))] pl-4 sm:pl-6 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] pr-6 sm:pr-10 py-2 sm:py-3 bg-navy text-white flex items-center justify-end max-w-[230px] sm:max-w-[400px] lg:max-w-[460px]"
               style={{ clipPath: "polygon(0 0, 100% 0, 95% 100%, 0 100%)" }}
             >
-              <span className="text-lg sm:text-2xl lg:text-3xl font-black uppercase tracking-wider text-coral">
-                TRAINING
+              <span className="text-lg sm:text-2xl lg:text-3xl font-bold uppercase tracking-wider text-coral">
+                PERFORMANCE
               </span>
             </div>
 
             {/* Description */}
-            <p className="text-xs sm:text-base text-slate-600 leading-relaxed max-w-md pt-0.5">
-              34 structured calisthenics and strength protocols with live cadence metronomes, hands-free voice coaching, and personalized periodization.
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-md pt-0.5">
+              34 structured calisthenics and strength protocols with live cadence timers, hands-free voice coaching, and adaptive weekly splits.
             </p>
 
             {/* Primary CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href="/modules"
-                className="inline-flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-coral-dark text-white text-[11px] sm:text-xs font-black uppercase tracking-widest hover:bg-coral transition-colors shadow-sm active:scale-95"
+                className="inline-flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-navy text-white text-xs font-bold uppercase tracking-widest hover:bg-coral-dark transition-colors"
               >
                 <Play size={12} fill="white" />
                 <span>Start Training</span>
               </Link>
               <Link
                 href="/scheduler"
-                className="inline-flex items-center gap-1.5 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full border border-slate-300 bg-white text-navy text-[11px] sm:text-xs font-bold uppercase tracking-wider hover:border-navy transition-colors active:scale-95"
+                className="inline-flex items-center gap-1.5 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full border border-navy bg-white text-navy text-xs font-bold uppercase tracking-wider hover:bg-navy hover:text-white transition-colors"
               >
                 <span>Build Schedule</span>
                 <ArrowRight size={13} />
@@ -143,8 +144,9 @@ export default function HomePage() {
                   34 Modules Available
                 </span>
               </div>
-              <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-tight text-navy">
-                Structured Training Protocols
+              <h2 className="text-2xl sm:text-4xl font-bold uppercase tracking-tight text-navy">
+                <span className="font-serif italic font-normal text-coral-dark lowercase mr-2">Structured</span>
+                Training Protocols
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 max-w-lg">
                 10 movements per module with live SVG cadence animations, work-rest countdown timers, and automated voice cues.
@@ -226,6 +228,30 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* =====================================================
+          1.5 INTERACTIVE ANATOMICAL MUSCLE EXPLORER
+         ===================================================== */}
+      <section className="py-12 sm:py-16 bg-slate-50 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <h2 className="text-2xl sm:text-4xl font-bold uppercase tracking-tight text-navy">
+                <span className="font-serif italic font-normal text-coral-dark lowercase mr-2">Target</span>
+                Muscle Explorer
+              </h2>
+            </div>
+            <Link
+              href="/modules"
+              className="text-xs font-bold uppercase tracking-wider text-navy hover:text-coral-dark flex items-center gap-1"
+            >
+              <span>Browse All {MODULES.length} Protocols</span>
+              <ArrowRight size={13} />
+            </Link>
+          </div>
+          <AnatomyMap />
         </div>
       </section>
 

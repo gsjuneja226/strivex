@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react";
 const NAV = [
   { label: "Modules", href: "/modules" },
   { label: "Yoga", href: "/yoga" },
+  { label: "Lab", href: "/lab" },
   { label: "Dashboard", href: "/dashboard" },
   { label: "Scheduler", href: "/scheduler" },
   { label: "Nutrition", href: "/nutrition" },

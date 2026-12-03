@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { Plus, Check } from "lucide-react";
 import { loadNutrition, saveNutrition, loadProfile, MacroTargets } from "@/lib/storage";
+import { MealScanner, ScannedMeal } from "@/components/MealScanner";
 
 interface Meal {
   id: string;
@@ -304,6 +305,8 @@ export default function NutritionPage() {
     fat: 70,
   });
   const [hydrated, setHydrated] = useState(false);
+  const [edSafeMode, setEdSafeMode] = useState(false);
+  const [scannedMeals, setScannedMeals] = useState<ScannedMeal[]>([]);
 
   useEffect(() => {
     const saved = loadNutrition();
@@ -333,10 +336,18 @@ export default function NutritionPage() {
 
   const loggedMeals = NUTRITION_ITEMS.filter((m) => loggedMealIds.includes(m.id));
 
-  const totalCalories = loggedMeals.reduce((acc, m) => acc + m.calories, 0);
-  const totalProtein = loggedMeals.reduce((acc, m) => acc + m.protein, 0);
-  const totalCarbs = loggedMeals.reduce((acc, m) => acc + m.carbs, 0);
-  const totalFat = loggedMeals.reduce((acc, m) => acc + m.fat, 0);
+  const totalCalories =
+    loggedMeals.reduce((acc, m) => acc + m.calories, 0) +
+    scannedMeals.reduce((acc, m) => acc + m.calories, 0);
+  const totalProtein =
+    loggedMeals.reduce((acc, m) => acc + m.protein, 0) +
+    scannedMeals.reduce((acc, m) => acc + m.protein, 0);
+  const totalCarbs =
+    loggedMeals.reduce((acc, m) => acc + m.carbs, 0) +
+    scannedMeals.reduce((acc, m) => acc + m.carbs, 0);
+  const totalFat =
+    loggedMeals.reduce((acc, m) => acc + m.fat, 0) +
+    scannedMeals.reduce((acc, m) => acc + m.fat, 0);
 
   const toggleLogMeal = (id: string) => {
     setLoggedMealIds((prev) =>
@@ -345,7 +356,7 @@ export default function NutritionPage() {
   };
 
   return (
-    <div className="pt-14 sm:pt-16 min-h-screen bg-slate-50 text-navy">
+    <div className="pt-14 sm:pt-16 min-h-screen bg-slate-50 text-navy pb-24 md:pb-14 overflow-x-hidden">
       {/* Light Clean Header */}
       <div className="bg-white border-b border-slate-200 py-6 sm:py-10 px-4 sm:px-6 shadow-sm">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
@@ -365,6 +376,17 @@ export default function NutritionPage() {
           </div>
 
           <div className="flex items-center gap-2.5 sm:gap-3">
+            <button
+              type="button"
+              onClick={() => setEdSafeMode((s) => !s)}
+              className={`px-4 py-2 sm:py-2.5 rounded-full border text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-colors ${
+                edSafeMode
+                  ? "bg-coral-dark text-white border-coral-dark"
+                  : "bg-white text-navy border-slate-200 hover:border-navy"
+              }`}
+            >
+              {edSafeMode ? "ED Safe Mode: On" : "ED Safe Mode"}
+            </button>
             <Link
               href="/scheduler"
               className="px-4 sm:px-5 py-2 sm:py-2.5 rounded-full border border-slate-200 bg-white text-navy text-[11px] sm:text-xs font-bold uppercase tracking-wider hover:border-navy transition-colors shadow-sm"
@@ -382,6 +404,12 @@ export default function NutritionPage() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6 sm:space-y-8">
+        {/* Snap-a-Meal Scanner */}
+        <MealScanner
+          edSafeMode={edSafeMode}
+          onAddScannedMeal={(meal) => setScannedMeals((prev) => [...prev, meal])}
+        />
+
         {/* Daily Macros Grid */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-2 sm:space-y-3 shadow-sm">
@@ -390,8 +418,12 @@ export default function NutritionPage() {
               <span className="text-[9px] sm:text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 hidden sm:inline">Daily Target</span>
             </div>
             <div className="flex items-baseline gap-1.5 sm:gap-2">
-              <span className="text-2xl sm:text-3xl font-black text-navy">{totalCalories}</span>
-              <span className="text-[10px] sm:text-xs text-slate-400 font-mono">/ {targets.calories}</span>
+              <span className={`text-2xl sm:text-3xl font-black text-navy ${edSafeMode ? "blur-sm select-none" : ""}`}>
+                {totalCalories}
+              </span>
+              <span className={`text-[10px] sm:text-xs text-slate-400 font-mono ${edSafeMode ? "blur-sm select-none" : ""}`}>
+                / {targets.calories}
+              </span>
             </div>
             <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
               <div

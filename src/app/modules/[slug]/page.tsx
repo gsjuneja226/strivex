@@ -3,7 +3,9 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { MODULES, Exercise } from "@/lib/modules";
-import { recordCompletedModule } from "@/lib/storage";
+import { recordCompletedModule, recordPersonalRecord } from "@/lib/storage";
+import confetti from "canvas-confetti";
+import { CameraFormTracker } from "@/components/CameraFormTracker";
 import {
   Play,
   Pause,
@@ -21,6 +23,7 @@ import {
   Dumbbell,
   FastForward,
   Sparkles,
+  Camera,
 } from "lucide-react";
 
 function speakCue(text: string) {
@@ -302,9 +305,12 @@ export default function ModulePlayerPage() {
   const [timerMode, setTimerMode] = useState<"work" | "rest" | "done">("work");
   const [timeLeft, setTimeLeft] = useState(exercises[0].durationSec);
   const [voiceEnabled, setVoiceEnabled] = useState(true);
+  const [prWeight, setPrWeight] = useState("20");
+  const [prReps, setPrReps] = useState("10");
+  const [prBanner, setPrBanner] = useState<string | null>(null);
   const [completedIds, setCompletedIds] = useState<string[]>([]);
   const [isFinished, setIsFinished] = useState(false);
-  const [viewMode, setViewMode] = useState<"diagram" | "photo">("photo");
+  const [viewMode, setViewMode] = useState<"diagram" | "photo" | "camera">("photo");
 
   const currentExercise = exercises[currentIndex];
   const totalSeconds = timerMode === "work" ? currentExercise.durationSec : currentExercise.restSec;
@@ -352,6 +358,7 @@ export default function ModulePlayerPage() {
               setTimerMode("done");
               setIsFinished(true);
               recordCompletedModule(mod.slug, mod.title, mod.durationMins, mod.calories);
+              confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
               if (voiceEnabled) {
                 speakCue(`Module finished! Outstanding execution. All ${exercises.length} movements completed.`);
               }
@@ -433,7 +440,7 @@ export default function ModulePlayerPage() {
   };
 
   return (
-    <div className="pt-16 bg-slate-50 text-navy min-h-screen pb-20 md:pb-12">
+    <div className="pt-14 sm:pt-16 bg-slate-50 text-navy min-h-screen pb-24 md:pb-12 overflow-x-hidden">
       {/* 
         TOP HEADER BAR (MATCHING IMAGE 1 SCREEN 1)
         Left: Back button (<)
@@ -459,6 +466,18 @@ export default function ModulePlayerPage() {
         </div>
 
         <div className="flex items-center gap-1.5">
+          <button
+            onClick={() => setViewMode(viewMode === "camera" ? "photo" : "camera")}
+            className={`px-3 py-1.5 rounded-full border text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors ${
+              viewMode === "camera"
+                ? "bg-coral-dark text-white border-coral-dark"
+                : "border-navy text-navy bg-white hover:bg-navy hover:text-white"
+            }`}
+            title="Toggle AI Camera Rep Counter"
+          >
+            <Camera size={14} />
+            <span className="hidden sm:inline">AI Camera</span>
+          </button>
           <button
             onClick={() => setVoiceEnabled(!voiceEnabled)}
             className={`p-2 rounded-full border transition-colors ${
@@ -486,33 +505,45 @@ export default function ModulePlayerPage() {
           ATHLETIC VISUALIZER & BOTTOM FLOATING WORKOUT CARD
         */}
         <div className="lg:col-span-7 flex flex-col space-y-3 sm:space-y-4">
-          {/* Main Visualizer Stage */}
-          <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm relative min-h-[240px] sm:min-h-[380px] flex flex-col items-center justify-center p-3 sm:p-4">
-            {/* View Mode Toggle (Photo vs Cadence Diagram) */}
-            <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 flex items-center gap-1 bg-white/90 backdrop-blur-sm border border-slate-200 p-0.5 sm:p-1 rounded-full shadow-sm text-[9px] sm:text-[10px] font-bold uppercase">
+          {/* Dedicated Mode Switcher Bar (Unmissable, zero overlap) */}
+          <div className="flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-200 rounded-2xl p-2">
+            <span className="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-mono font-bold text-navy">
+              Drill {currentIndex + 1} of {exercises.length}
+            </span>
+            <div className="flex items-center gap-1">
               <button
                 onClick={() => setViewMode("photo")}
-                className={`px-2.5 sm:px-3 py-1 rounded-full transition-all ${
-                  viewMode === "photo" ? "bg-navy text-white" : "text-slate-500 hover:text-navy"
+                className={`px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-colors ${
+                  viewMode === "photo" ? "bg-navy text-white" : "text-slate-600 hover:text-navy"
                 }`}
               >
                 Form Photo
               </button>
               <button
                 onClick={() => setViewMode("diagram")}
-                className={`px-2.5 sm:px-3 py-1 rounded-full transition-all ${
-                  viewMode === "diagram" ? "bg-navy text-white" : "text-slate-500 hover:text-navy"
+                className={`px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-colors ${
+                  viewMode === "diagram" ? "bg-navy text-white" : "text-slate-600 hover:text-navy"
                 }`}
               >
-                Cadence Motion
+                Cadence
+              </button>
+              <button
+                onClick={() => setViewMode("camera")}
+                className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors ${
+                  viewMode === "camera"
+                    ? "bg-coral-dark text-white"
+                    : "bg-coral-light text-coral-dark hover:bg-coral-dark hover:text-white"
+                }`}
+              >
+                <Camera size={13} />
+                <span className="sm:hidden">AI Camera</span>
+                <span className="hidden sm:inline">AI Camera Rep Counter</span>
               </button>
             </div>
+          </div>
 
-            {/* Set Counter Badge Top Left */}
-            <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-20 px-2.5 sm:px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-[10px] sm:text-[11px] font-mono font-bold text-navy">
-              Drill {currentIndex + 1} of {exercises.length}
-            </div>
-
+          {/* Main Visualizer Stage */}
+          <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl overflow-hidden relative min-h-[240px] sm:min-h-[380px] flex flex-col items-center justify-center p-3 sm:p-4">
             {/* Visual Media */}
             {viewMode === "photo" ? (
               <div className="w-full h-56 sm:h-80 lg:h-96 relative flex items-center justify-center overflow-hidden rounded-xl sm:rounded-2xl">
@@ -522,6 +553,18 @@ export default function ModulePlayerPage() {
                   className="w-full h-full object-cover rounded-xl sm:rounded-2xl transition-all duration-500 filter contrast-[1.02]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent rounded-xl sm:rounded-2xl" />
+              </div>
+            ) : viewMode === "camera" ? (
+              <div className="w-full">
+                <CameraFormTracker
+                  exercise={currentExercise}
+                  onRepCounted={(r) => {
+                    setPrReps(String(r));
+                    if (voiceEnabled && r % 5 === 0) {
+                      speakCue(`${r} reps completed. Keep crisp form.`);
+                    }
+                  }}
+                />
               </div>
             ) : (
               <ExerciseFigure anim={currentExercise.anim} isPlaying={isPlaying} />
@@ -616,6 +659,64 @@ export default function ModulePlayerPage() {
               >
                 Replay Cue
               </button>
+            </div>
+
+            {/* Live Set & PR Logger (Epley 1RM Detection) */}
+            <div className="p-3.5 rounded-2xl bg-navy/5 border border-navy/10 space-y-2.5">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-navy flex items-center gap-1.5">
+                  <Dumbbell size={12} className="text-coral" />
+                  Live Set &amp; PR Logger (Epley e1RM)
+                </span>
+                {prBanner && (
+                  <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
+                    {prBanner}
+                  </span>
+                )}
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5">
+                  <input
+                    type="number"
+                    min="0"
+                    value={prWeight}
+                    onChange={(e) => setPrWeight(e.target.value)}
+                    className="w-14 text-xs font-mono font-bold text-navy focus:outline-none"
+                    aria-label="Weight in kg"
+                  />
+                  <span className="text-[10px] font-bold text-slate-400">kg</span>
+                </div>
+                <span className="text-xs font-bold text-slate-400">&times;</span>
+                <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5">
+                  <input
+                    type="number"
+                    min="1"
+                    value={prReps}
+                    onChange={(e) => setPrReps(e.target.value)}
+                    className="w-12 text-xs font-mono font-bold text-navy focus:outline-none"
+                    aria-label="Repetitions"
+                  />
+                  <span className="text-[10px] font-bold text-slate-400">reps</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const w = parseFloat(prWeight) || 0;
+                    const r = parseInt(prReps, 10) || 0;
+                    const res = recordPersonalRecord(currentExercise.id, w, r);
+                    if (res.isNewPr) {
+                      setPrBanner(`NEW PR! ${res.e1rm} kg e1RM`);
+                      confetti({ particleCount: 70, spread: 60, origin: { y: 0.7 } });
+                      if (voiceEnabled) speakCue(`New personal record! ${res.e1rm} kilograms estimated one rep max.`);
+                    } else {
+                      setPrBanner(`Logged ${res.e1rm} kg e1RM`);
+                    }
+                  }}
+                  className="px-4 py-2 rounded-xl bg-navy text-white text-[11px] font-bold uppercase tracking-wider hover:bg-coral transition-colors ml-auto"
+                >
+                  Log Set
+                </button>
+              </div>
             </div>
 
             {/* Next / Previous & Skip Controls */}

@@ -1,0 +1,317 @@
+"use client";
+import React, { useState } from "react";
+import {
+  ResponsiveContainer,
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  Tooltip,
+  CartesianGrid,
+} from "recharts";
+import { Sparkles, Flame, Trophy, ShieldAlert, Loader2 } from "lucide-react";
+import type { StoredHistory } from "@/lib/storage";
+
+const WEEKLY_TELEMETRY = [
+  { day: "Mon", minutes: 42, calories: 380 },
+  { day: "Tue", minutes: 55, calories: 490 },
+  { day: "Wed", minutes: 25, calories: 190 },
+  { day: "Thu", minutes: 48, calories: 440 },
+  { day: "Fri", minutes: 60, calories: 560 },
+  { day: "Sat", minutes: 35, calories: 310 },
+  { day: "Sun", minutes: 20, calories: 140 },
+];
+
+interface CoachPlanResponse {
+  safetyIntercept?: boolean;
+  message?: string;
+  resources?: { region: string; name: string; contact: string }[];
+  plan?: {
+    headline: string;
+    deloadRecommended: boolean;
+    volumeAdjustmentPct: number;
+    dailyCalories: number;
+    proteinGrams: number;
+    carbsGrams: number;
+    fatsGrams: number;
+    safetyNotice?: string;
+    weeklyFocus: {
+      day: string;
+      session: string;
+      rpeTarget: string;
+      rationale: string;
+    }[];
+  };
+}
+
+export function AnalyticsPanel({ history }: { history: StoredHistory }) {
+  const [goal, setGoal] = useState<"hypertrophy" | "fat_loss" | "longevity" | "athletic">("hypertrophy");
+  const [rpe, setRpe] = useState(8);
+  const [soreness, setSoreness] = useState<"low" | "moderate" | "high">("moderate");
+  const [loading, setLoading] = useState(false);
+  const [coachData, setCoachData] = useState<CoachPlanResponse | null>(null);
+
+  const prEntries = Object.entries(history.personalRecords || {});
+  const activityMap = history.dailyActivity || {};
+
+  // Build 16-week (112 days) heatmap cells
+  const heatmapDays = Array.from({ length: 112 }, (_, idx) => {
+    const d = new Date();
+    d.setDate(d.getDate() - (111 - idx));
+    const key = d.toISOString().slice(0, 10);
+    const mins = activityMap[key] || 0;
+    return { key, mins };
+  });
+
+  const runAiCoach = async () => {
+    setLoading(true);
+    try {
+      const res = await fetch("/api/coach", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          goal,
+          sex: "male",
+          weightKg: 75,
+          heightCm: 178,
+          age: 27,
+          rpeLastWeek: rpe,
+          soreness,
+          equipment: "mixed",
+        }),
+      });
+      const json = (await res.json()) as CoachPlanResponse;
+      setCoachData(json);
+    } catch {
+      // ignore
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Row 1: Recharts Volume Curve + Consistency Heatmap */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="text-lg font-bold uppercase tracking-tight text-navy">
+                <span className="font-serif italic font-normal text-coral-dark lowercase mr-1.5">Measure</span>
+                Weekly Load &amp; Burn
+              </h3>
+            </div>
+            <span className="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-navy text-xs font-mono font-bold">
+              {history.totalMinutes} Total Mins
+            </span>
+          </div>
+
+          <div className="h-56 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={WEEKLY_TELEMETRY} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                <defs>
+                  <linearGradient id="coralGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#FE9C5F" stopOpacity={0.45} />
+                    <stop offset="95%" stopColor="#FE9C5F" stopOpacity={0.02} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                <XAxis dataKey="day" tick={{ fontSize: 11, fill: "#64748B" }} />
+                <YAxis tick={{ fontSize: 11, fill: "#64748B" }} />
+                <Tooltip
+                  contentStyle={{
+                    borderRadius: "12px",
+                    border: "1px solid #E2E8F0",
+                    fontSize: "12px",
+                  }}
+                />
+                <Area
+                  type="monotone"
+                  dataKey="calories"
+                  stroke="#FE9C5F"
+                  strokeWidth={3}
+                  fillOpacity={1}
+                  fill="url(#coralGrad)"
+                />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
+        {/* Consistency Heatmap + PR Vault */}
+        <div className="lg:col-span-5 bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div>
+            <div className="flex items-center justify-between mb-3">
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                  16-Week Streak Grid
+                </span>
+                <h3 className="text-lg font-black uppercase tracking-tight text-navy">
+                  Consistency Heatmap
+                </h3>
+              </div>
+              <Flame size={18} className="text-coral" />
+            </div>
+
+            <div className="grid grid-cols-8 sm:grid-cols-[repeat(16,minmax(0,1fr))] gap-1.5 sm:gap-1">
+              {heatmapDays.map((cell) => (
+                <div
+                  key={cell.key}
+                  title={`${cell.key}: ${cell.mins} mins`}
+                  className={`aspect-square rounded-[3px] transition-colors ${
+                    cell.mins >= 45
+                      ? "bg-coral"
+                      : cell.mins >= 20
+                      ? "bg-coral/60"
+                      : cell.mins > 0
+                      ? "bg-coral/30"
+                      : "bg-slate-100"
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="pt-3 border-t border-slate-100">
+            <div className="flex items-center justify-between text-xs font-bold text-navy mb-2">
+              <span className="flex items-center gap-1.5 uppercase tracking-wider text-[11px]">
+                <Trophy size={13} className="text-coral" />
+                Personal Records (e1RM)
+              </span>
+              <span className="font-mono text-slate-400">{prEntries.length} Logged</span>
+            </div>
+            {prEntries.length === 0 ? (
+              <p className="text-xs text-slate-500">
+                Log a set inside any workout module to unlock live Epley e1RM tracking.
+              </p>
+            ) : (
+              <div className="flex flex-wrap gap-2">
+                {prEntries.slice(0, 4).map(([id, pr]) => (
+                  <span
+                    key={id}
+                    className="px-2.5 py-1 rounded-full bg-navy/5 text-navy text-[11px] font-mono font-bold"
+                  >
+                    {id}: {pr.e1rm}kg
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Row 2: AI Personal Coach Mesocycle Generator */}
+      <div className="bg-navy-dark text-white rounded-3xl p-5 sm:p-7 border border-navy-light space-y-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h3 className="text-xl sm:text-2xl font-bold uppercase tracking-tight">
+              <span className="font-serif italic font-normal text-coral lowercase mr-2">Calibrate</span>
+              Adaptive Mesocycle Coach
+            </h3>
+          </div>
+
+          <button
+            type="button"
+            onClick={runAiCoach}
+            disabled={loading}
+            className="px-6 py-3 rounded-full bg-coral-dark hover:bg-white hover:text-navy text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
+          >
+            {loading ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
+            <span>{loading ? "Calibrating..." : "Generate Adaptive Week"}</span>
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="bg-navy border border-white/20 rounded-2xl p-3.5 space-y-1.5">
+            <label className="text-[10px] font-bold uppercase tracking-wider text-slate-200">
+              Primary Goal
+            </label>
+            <select
+              value={goal}
+              onChange={(e) => setGoal(e.target.value as typeof goal)}
+              className="w-full bg-navy-dark text-white text-xs font-bold rounded-xl px-3 py-2 border border-white/25"
+            >
+              <option value="hypertrophy">Hypertrophy &amp; Strength</option>
+              <option value="fat_loss">Body Recomposition</option>
+              <option value="longevity">Longevity &amp; Mobility</option>
+              <option value="athletic">Athletic Conditioning</option>
+            </select>
+          </div>
+
+          <div className="bg-navy border border-white/20 rounded-2xl p-3.5 space-y-1.5">
+            <label className="text-[10px] font-bold uppercase tracking-wider text-slate-200">
+              Last Week Avg RPE ({rpe}/10)
+            </label>
+            <input
+              type="range"
+              min={5}
+              max={10}
+              value={rpe}
+              onChange={(e) => setRpe(Number(e.target.value))}
+              className="w-full accent-coral"
+            />
+          </div>
+
+          <div className="bg-navy border border-white/20 rounded-2xl p-3.5 space-y-1.5">
+            <label className="text-[10px] font-bold uppercase tracking-wider text-slate-200">
+              Systemic Soreness
+            </label>
+            <select
+              value={soreness}
+              onChange={(e) => setSoreness(e.target.value as typeof soreness)}
+              className="w-full bg-navy-dark text-white text-xs font-bold rounded-xl px-3 py-2 border border-white/25"
+            >
+              <option value="low">Low (Fresh)</option>
+              <option value="moderate">Moderate (Optimal)</option>
+              <option value="high">High (Fatigued)</option>
+            </select>
+          </div>
+        </div>
+
+        {coachData?.safetyIntercept && (
+          <div className="p-4 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-xs space-y-2">
+            <div className="font-bold flex items-center gap-1.5 text-amber-200">
+              <ShieldAlert size={14} /> Clinical Safety Notice
+            </div>
+            <p>{coachData.message}</p>
+          </div>
+        )}
+
+        {coachData?.plan && (
+          <div className="bg-white/5 border border-white/10 rounded-2xl p-4 sm:p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="text-sm sm:text-base font-black uppercase text-coral">
+                {coachData.plan.headline}
+              </div>
+              <div className="flex flex-wrap gap-2 text-[11px] font-mono">
+                <span className="px-2.5 py-1 rounded-full bg-white/10">
+                  {coachData.plan.dailyCalories} kcal/day
+                </span>
+                <span className="px-2.5 py-1 rounded-full bg-white/10">
+                  P: {coachData.plan.proteinGrams}g &bull; C: {coachData.plan.carbsGrams}g &bull; F: {coachData.plan.fatsGrams}g
+                </span>
+                <span className="px-2.5 py-1 rounded-full bg-coral/20 text-coral">
+                  Vol: {coachData.plan.volumeAdjustmentPct >= 0 ? "+" : ""}
+                  {coachData.plan.volumeAdjustmentPct}%
+                </span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+              {coachData.plan.weeklyFocus.map((d) => (
+                <div key={d.day} className="bg-navy-dark/70 border border-white/10 rounded-xl p-3 space-y-1">
+                  <div className="flex items-center justify-between text-[10px] font-mono text-coral font-bold">
+                    <span>{d.day}</span>
+                    <span>{d.rpeTarget}</span>
+                  </div>
+                  <div className="text-xs font-bold text-white leading-snug">{d.session}</div>
+                  <div className="text-[10px] text-slate-300 leading-snug">{d.rationale}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
