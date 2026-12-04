@@ -183,48 +183,48 @@ export function PranayamaSanctuary() {
     !isRunning
       ? 1
       : currentPhase.label === "Inhale"
-      ? 1.38
+      ? 1.22
       : currentPhase.label === "Hold"
-      ? 1.38
-      : 0.85;
+      ? 1.22
+      : 0.88;
 
   return (
-    <div className="bg-navy-dark text-white rounded-3xl p-6 sm:p-8 border border-navy-light overflow-hidden relative">
-      <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
+    <div className="bg-white text-navy rounded-2xl sm:rounded-3xl p-4 sm:p-7 border border-slate-200 shadow-sm overflow-hidden relative">
+      <div className="flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-8">
         {/* LEFT: Controls & Pattern Selection */}
-        <div className="flex-1 space-y-5 w-full">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-coral">
+        <div className="flex-1 space-y-4 w-full">
+          <div className="flex items-center justify-between gap-2">
+            <span className="px-2.5 py-1 rounded-full bg-navy/5 text-navy text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <Wind size={12} className="text-coral" />
               Pranayama Sanctuary
             </span>
             <button
               type="button"
               onClick={() => setSoundEnabled((s) => !s)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/25 bg-navy text-white hover:bg-white hover:text-navy text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 text-navy hover:border-navy text-[11px] font-bold transition-colors"
             >
-              {soundEnabled ? <Volume2 size={14} className="text-coral" /> : <VolumeX size={14} className="text-slate-300" />}
-              <span>{soundEnabled ? "432Hz Sound On" : "Muted"}</span>
+              {soundEnabled ? <Volume2 size={13} className="text-coral" /> : <VolumeX size={13} className="text-slate-400" />}
+              <span>{soundEnabled ? "432Hz On" : "Muted"}</span>
             </button>
           </div>
 
           <div>
-            <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-tight">
-              <span className="font-serif italic font-normal text-coral lowercase mr-2">Breathe:</span>
+            <h2 className="text-xl sm:text-3xl font-black uppercase tracking-tight text-navy">
               {pattern.name}
             </h2>
-            <p className="text-xs sm:text-sm text-slate-200 mt-1">{pattern.tagline}</p>
+            <p className="text-xs sm:text-sm text-slate-600 mt-1">{pattern.tagline}</p>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5 sm:gap-2">
             {PATTERNS.map((p) => (
               <button
                 key={p.id}
                 type="button"
                 onClick={() => setPatternId(p.id)}
-                className={`px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-colors border ${
+                className={`px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-colors border ${
                   patternId === p.id
-                    ? "bg-coral-dark text-white border-coral-dark"
-                    : "bg-navy border-white/20 text-white hover:border-coral"
+                    ? "bg-navy text-white border-navy shadow-sm"
+                    : "bg-slate-100 border-slate-200 text-slate-700 hover:border-navy"
                 }`}
               >
                 {p.name.split(" (")[0]}
@@ -236,12 +236,12 @@ export function PranayamaSanctuary() {
             <button
               type="button"
               onClick={toggleRun}
-              className="px-6 py-3 rounded-full bg-coral-dark hover:bg-white hover:text-navy text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-colors"
+              className="px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-coral-dark hover:bg-coral text-white text-xs font-black uppercase tracking-wider flex items-center gap-2 transition-colors shadow-sm active:scale-95"
             >
-              {isRunning ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" />}
-              <span>{isRunning ? "Pause Session" : "Begin Breathwork"}</span>
+              {isRunning ? <Pause size={14} fill="currentColor" /> : <Play size={14} fill="currentColor" />}
+              <span>{isRunning ? "Pause" : "Begin Breathwork"}</span>
             </button>
-            <div className="text-xs font-mono text-slate-200 flex items-center gap-1.5">
+            <div className="text-xs font-mono text-slate-600 font-bold flex items-center gap-1.5">
               <Sparkles size={13} className="text-coral" />
               <span>{cyclesCompleted} Cycles</span>
             </div>
@@ -249,30 +249,30 @@ export function PranayamaSanctuary() {
         </div>
 
         {/* RIGHT: Animated Breathing Orb */}
-        <div className="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center flex-shrink-0">
+        <div className="relative w-44 h-44 sm:w-56 sm:h-56 flex items-center justify-center flex-shrink-0">
           {/* Outer Aura Ring */}
           <motion.div
             animate={{
-              scale: targetScale * 1.15,
-              opacity: isRunning ? [0.2, 0.45, 0.2] : 0.18,
+              scale: targetScale * 1.12,
+              opacity: isRunning ? [0.25, 0.45, 0.25] : 0.2,
             }}
             transition={{
               duration: currentPhase.seconds,
               ease: "easeInOut",
             }}
-            className="absolute w-44 h-44 rounded-full bg-coral/30 blur-xl pointer-events-none"
+            className="absolute w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-coral/25 pointer-events-none"
           />
 
           {/* Main Breathing Sphere */}
           <motion.div
             animate={{ scale: targetScale }}
             transition={{ duration: currentPhase.seconds, ease: "easeInOut" }}
-            className="relative w-36 h-36 rounded-full bg-gradient-to-br from-coral via-coral-dark to-navy-light shadow-2xl border border-white/30 flex flex-col items-center justify-center text-center"
+            className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-gradient-to-br from-navy to-coral-dark shadow-lg border-2 border-white flex flex-col items-center justify-center text-center"
           >
-            <span className="text-[11px] font-bold uppercase tracking-widest text-white/90">
+            <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-white/90">
               {isRunning ? currentPhase.label : "Ready"}
             </span>
-            <span className="text-3xl font-black font-mono text-white mt-0.5">
+            <span className="text-2xl sm:text-3xl font-black font-mono text-white mt-0.5">
               {secondsLeft.toFixed(patternId === "coherent" ? 1 : 0)}s
             </span>
           </motion.div>

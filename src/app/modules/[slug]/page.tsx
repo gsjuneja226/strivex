@@ -538,81 +538,80 @@ export default function ModulePlayerPage() {
 
   return (
     <div className="pt-14 sm:pt-16 bg-slate-50 text-navy min-h-screen pb-24 md:pb-12 overflow-x-hidden">
-      {/* 
-        TOP HEADER BAR (MATCHING IMAGE 1 SCREEN 1)
-        Left: Back button (<)
-        Center: Module Title ("Full Strength" / "Chest Sculpt Protocol")
-        Right: Options (...) with voice toggle & reset
-      */}
-      <div className="bg-white border-b border-slate-200 sticky top-16 z-30 px-4 sm:px-6 py-3.5 flex items-center justify-between shadow-sm">
-        <Link
-          href="/modules"
-          className="w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-navy hover:bg-slate-100 transition-colors"
-          aria-label="Back to modules"
-        >
-          <ArrowLeft size={16} />
-        </Link>
+      {/* Compact Sub-Header Bar */}
+      <div className="bg-white border-b border-slate-200 sticky top-14 sm:top-16 z-30 px-3 sm:px-6 py-2.5 sm:py-3 shadow-sm">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <Link
+              href="/modules"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-slate-200 flex items-center justify-center text-navy hover:bg-slate-100 transition-colors flex-shrink-0"
+              aria-label="Back to modules"
+            >
+              <ArrowLeft size={15} />
+            </Link>
 
-        <div className="text-center">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-            {mod.category} &bull; {mod.level}
+            <div className="min-w-0">
+              <div className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                {mod.category} &bull; {mod.level}
+              </div>
+              <h1 className="text-xs sm:text-base font-black uppercase tracking-tight text-navy truncate">
+                {mod.title}
+              </h1>
+            </div>
           </div>
-          <h1 className="text-sm sm:text-base font-black uppercase tracking-tight text-navy">
-            {mod.title}
-          </h1>
-        </div>
 
-        <div className="flex items-center gap-1.5">
-          <button
-            onClick={() => setVoiceCmdActive((v) => !v)}
-            className={`px-2.5 py-1.5 rounded-full border text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${
-              voiceCmdActive
-                ? "bg-emerald-500 text-white border-emerald-500 animate-pulse"
-                : "border-slate-200 text-navy bg-white hover:border-navy"
-            }`}
-            title='Hands-free voice commands: say "Pause", "Resume", or "Skip"'
-          >
-            {voiceCmdActive ? <Mic size={13} /> : <MicOff size={13} />}
-            <span className="hidden md:inline">{voiceCmdActive ? "Listening" : "Voice Cmd"}</span>
-          </button>
-          <button
-            onClick={shareChallengeLink}
-            className="px-2.5 py-1.5 rounded-full border border-slate-200 text-navy bg-white hover:border-navy text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors"
-            title="Copy Beat-My-Score challenge link"
-          >
-            <Share2 size={13} className="text-coral" />
-            <span className="hidden md:inline">{copiedChallenge ? "Copied!" : "Challenge"}</span>
-          </button>
-          <button
-            onClick={() => setViewMode(viewMode === "camera" ? "photo" : "camera")}
-            className={`px-3 py-1.5 rounded-full border text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors ${
-              viewMode === "camera"
-                ? "bg-coral-dark text-white border-coral-dark"
-                : "border-navy text-navy bg-white hover:bg-navy hover:text-white"
-            }`}
-            title="Toggle AI Camera Rep Counter"
-          >
-            <Camera size={14} />
-            <span className="hidden sm:inline">AI Camera</span>
-          </button>
-          <button
-            onClick={() => setVoiceEnabled(!voiceEnabled)}
-            className={`p-2 rounded-full border transition-colors ${
-              voiceEnabled
-                ? "border-navy text-navy bg-navy/5"
-                : "border-slate-200 text-slate-400 hover:text-navy"
-            }`}
-            title={voiceEnabled ? "Voice Cues Enabled" : "Voice Cues Muted"}
-          >
-            {voiceEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
-          </button>
-          <button
-            onClick={resetRoutine}
-            className="p-2 rounded-full border border-slate-200 text-slate-400 hover:text-navy hover:bg-slate-50 transition-colors"
-            title="Reset Routine"
-          >
-            <RotateCcw size={16} />
-          </button>
+          <div className="flex items-center gap-1 sm:gap-1.5 flex-shrink-0">
+            <button
+              onClick={() => setVoiceCmdActive((v) => !v)}
+              className={`px-2 sm:px-2.5 py-1.5 rounded-full border text-[10px] sm:text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${
+                voiceCmdActive
+                  ? "bg-emerald-500 text-white border-emerald-500 animate-pulse"
+                  : "border-slate-200 text-navy bg-white hover:border-navy"
+              }`}
+              title='Hands-free voice commands: say "Pause", "Resume", or "Skip"'
+            >
+              {voiceCmdActive ? <Mic size={13} /> : <MicOff size={13} />}
+              <span className="hidden lg:inline">{voiceCmdActive ? "Listening" : "Voice Cmd"}</span>
+            </button>
+            <button
+              onClick={shareChallengeLink}
+              className="px-2 sm:px-2.5 py-1.5 rounded-full border border-slate-200 text-navy bg-white hover:border-navy text-[10px] sm:text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors"
+              title="Copy Beat-My-Score challenge link"
+            >
+              <Share2 size={13} className="text-coral" />
+              <span className="hidden lg:inline">{copiedChallenge ? "Copied!" : "Challenge"}</span>
+            </button>
+            <button
+              onClick={() => setViewMode(viewMode === "camera" ? "photo" : "camera")}
+              className={`px-2.5 sm:px-3 py-1.5 rounded-full border text-[10px] sm:text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${
+                viewMode === "camera"
+                  ? "bg-coral-dark text-white border-coral-dark"
+                  : "border-navy text-navy bg-white hover:bg-navy hover:text-white"
+              }`}
+              title="Toggle AI Camera Rep Counter"
+            >
+              <Camera size={13} />
+              <span className="hidden sm:inline">AI Camera</span>
+            </button>
+            <button
+              onClick={() => setVoiceEnabled(!voiceEnabled)}
+              className={`p-1.5 sm:p-2 rounded-full border transition-colors ${
+                voiceEnabled
+                  ? "border-navy text-navy bg-navy/5"
+                  : "border-slate-200 text-slate-400 hover:text-navy"
+              }`}
+              title={voiceEnabled ? "Voice Cues Enabled" : "Voice Cues Muted"}
+            >
+              {voiceEnabled ? <Volume2 size={15} /> : <VolumeX size={15} />}
+            </button>
+            <button
+              onClick={resetRoutine}
+              className="p-1.5 sm:p-2 rounded-full border border-slate-200 text-slate-400 hover:text-navy hover:bg-slate-50 transition-colors"
+              title="Reset Routine"
+            >
+              <RotateCcw size={15} />
+            </button>
+          </div>
         </div>
       </div>
 

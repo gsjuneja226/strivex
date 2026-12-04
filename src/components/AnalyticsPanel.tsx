@@ -200,12 +200,14 @@ export function AnalyticsPanel({ history }: { history: StoredHistory }) {
         </div>
       </div>
 
-      {/* Row 2: AI Personal Coach Mesocycle Generator */}
-      <div className="bg-navy-dark text-white rounded-3xl p-5 sm:p-7 border border-navy-light space-y-5">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      {/* Row 2: AI Personal Coach Mesocycle Generator (Light Brand Theme & Mobile Friendly) */}
+      <div className="bg-white text-navy rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-200 shadow-sm space-y-4 sm:space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 className="text-xl sm:text-2xl font-bold uppercase tracking-tight">
-              <span className="font-serif italic font-normal text-coral lowercase mr-2">Calibrate</span>
+            <span className="text-[10px] font-bold uppercase tracking-widest text-coral-dark">
+              Autoregulated Programming
+            </span>
+            <h3 className="text-lg sm:text-2xl font-black uppercase tracking-tight text-navy">
               Adaptive Mesocycle Coach
             </h3>
           </div>
@@ -214,22 +216,22 @@ export function AnalyticsPanel({ history }: { history: StoredHistory }) {
             type="button"
             onClick={runAiCoach}
             disabled={loading}
-            className="px-6 py-3 rounded-full bg-coral-dark hover:bg-white hover:text-navy text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
+            className="px-5 py-2.5 sm:py-3 rounded-full bg-navy hover:bg-navy-light text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors disabled:opacity-60 shadow-sm w-full sm:w-auto"
           >
-            {loading ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
+            {loading ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} className="text-coral" />}
             <span>{loading ? "Calibrating..." : "Generate Adaptive Week"}</span>
           </button>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="bg-navy border border-white/20 rounded-2xl p-3.5 space-y-1.5">
-            <label className="text-[10px] font-bold uppercase tracking-wider text-slate-200">
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-1.5">
+            <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
               Primary Goal
             </label>
             <select
               value={goal}
               onChange={(e) => setGoal(e.target.value as typeof goal)}
-              className="w-full bg-navy-dark text-white text-xs font-bold rounded-xl px-3 py-2 border border-white/25"
+              className="w-full bg-white text-navy text-xs font-bold rounded-xl px-3 py-2 border border-slate-200 focus:outline-none focus:border-navy"
             >
               <option value="hypertrophy">Hypertrophy &amp; Strength</option>
               <option value="fat_loss">Body Recomposition</option>
@@ -238,8 +240,8 @@ export function AnalyticsPanel({ history }: { history: StoredHistory }) {
             </select>
           </div>
 
-          <div className="bg-navy border border-white/20 rounded-2xl p-3.5 space-y-1.5">
-            <label className="text-[10px] font-bold uppercase tracking-wider text-slate-200">
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-1.5">
+            <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
               Last Week Avg RPE ({rpe}/10)
             </label>
             <input
@@ -248,18 +250,18 @@ export function AnalyticsPanel({ history }: { history: StoredHistory }) {
               max={10}
               value={rpe}
               onChange={(e) => setRpe(Number(e.target.value))}
-              className="w-full accent-coral"
+              className="w-full accent-coral cursor-pointer"
             />
           </div>
 
-          <div className="bg-navy border border-white/20 rounded-2xl p-3.5 space-y-1.5">
-            <label className="text-[10px] font-bold uppercase tracking-wider text-slate-200">
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-1.5">
+            <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
               Systemic Soreness
             </label>
             <select
               value={soreness}
               onChange={(e) => setSoreness(e.target.value as typeof soreness)}
-              className="w-full bg-navy-dark text-white text-xs font-bold rounded-xl px-3 py-2 border border-white/25"
+              className="w-full bg-white text-navy text-xs font-bold rounded-xl px-3 py-2 border border-slate-200 focus:outline-none focus:border-navy"
             >
               <option value="low">Low (Fresh)</option>
               <option value="moderate">Moderate (Optimal)</option>
@@ -269,8 +271,8 @@ export function AnalyticsPanel({ history }: { history: StoredHistory }) {
         </div>
 
         {coachData?.safetyIntercept && (
-          <div className="p-4 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-xs space-y-2">
-            <div className="font-bold flex items-center gap-1.5 text-amber-200">
+          <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-2">
+            <div className="font-bold flex items-center gap-1.5 text-amber-700">
               <ShieldAlert size={14} /> Clinical Safety Notice
             </div>
             <p>{coachData.message}</p>
@@ -278,34 +280,34 @@ export function AnalyticsPanel({ history }: { history: StoredHistory }) {
         )}
 
         {coachData?.plan && (
-          <div className="bg-white/5 border border-white/10 rounded-2xl p-4 sm:p-5 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="text-sm sm:text-base font-black uppercase text-coral">
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="text-sm sm:text-base font-black uppercase text-navy">
                 {coachData.plan.headline}
               </div>
-              <div className="flex flex-wrap gap-2 text-[11px] font-mono">
-                <span className="px-2.5 py-1 rounded-full bg-white/10">
+              <div className="flex flex-wrap gap-1.5 text-[10px] sm:text-[11px] font-mono">
+                <span className="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-navy font-bold">
                   {coachData.plan.dailyCalories} kcal/day
                 </span>
-                <span className="px-2.5 py-1 rounded-full bg-white/10">
-                  P: {coachData.plan.proteinGrams}g &bull; C: {coachData.plan.carbsGrams}g &bull; F: {coachData.plan.fatsGrams}g
+                <span className="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600">
+                  P:{coachData.plan.proteinGrams}g C:{coachData.plan.carbsGrams}g F:{coachData.plan.fatsGrams}g
                 </span>
-                <span className="px-2.5 py-1 rounded-full bg-coral/20 text-coral">
+                <span className="px-2.5 py-1 rounded-full bg-coral/15 text-coral-dark font-bold">
                   Vol: {coachData.plan.volumeAdjustmentPct >= 0 ? "+" : ""}
                   {coachData.plan.volumeAdjustmentPct}%
                 </span>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
               {coachData.plan.weeklyFocus.map((d) => (
-                <div key={d.day} className="bg-navy-dark/70 border border-white/10 rounded-xl p-3 space-y-1">
-                  <div className="flex items-center justify-between text-[10px] font-mono text-coral font-bold">
+                <div key={d.day} className="bg-white border border-slate-200 rounded-xl p-3 space-y-1 shadow-sm">
+                  <div className="flex items-center justify-between text-[10px] font-mono text-coral-dark font-bold">
                     <span>{d.day}</span>
                     <span>{d.rpeTarget}</span>
                   </div>
-                  <div className="text-xs font-bold text-white leading-snug">{d.session}</div>
-                  <div className="text-[10px] text-slate-300 leading-snug">{d.rationale}</div>
+                  <div className="text-xs font-bold text-navy leading-snug">{d.session}</div>
+                  <div className="text-[10px] text-slate-500 leading-snug">{d.rationale}</div>
                 </div>
               ))}
             </div>
