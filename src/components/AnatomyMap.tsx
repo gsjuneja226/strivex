@@ -78,10 +78,12 @@ export function AnatomyMap({
   selectedCategory,
   onSelectCategory,
   compact = false,
+  fatiguedCategories = [],
 }: {
   selectedCategory?: string;
   onSelectCategory?: (category: MuscleCategory) => void;
   compact?: boolean;
+  fatiguedCategories?: string[];
 }) {
   const [view, setView] = useState<"front" | "back">("front");
   const [active, setActive] = useState<MuscleCategory>(
@@ -98,11 +100,17 @@ export function AnatomyMap({
   const info = MUSCLE_INFO[active];
   const matchingModules = MODULES.filter((m) => m.category === active);
   const topModule = matchingModules[0];
+  const isFatigued = (cat: MuscleCategory) => fatiguedCategories.includes(cat);
 
-  const zoneFill = (cat: MuscleCategory) =>
-    active === cat ? "#FE9C5F" : "rgba(13, 41, 81, 0.14)";
-  const zoneStroke = (cat: MuscleCategory) =>
-    active === cat ? "#E27B3D" : "#0D2951";
+  const zoneFill = (cat: MuscleCategory) => {
+    if (active === cat) return "#FE9C5F";
+    if (isFatigued(cat)) return "rgba(254, 156, 95, 0.35)";
+    return "rgba(13, 41, 81, 0.14)";
+  };
+  const zoneStroke = (cat: MuscleCategory) => {
+    if (active === cat || isFatigued(cat)) return "#E27B3D";
+    return "#0D2951";
+  };
 
   return (
     <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7">
@@ -409,11 +417,22 @@ export function AnatomyMap({
             transition={{ duration: 0.22 }}
             className="space-y-4"
           >
-            <div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-navy">
                 <span className="font-serif italic font-normal text-coral-dark lowercase mr-2">Target:</span>
                 {info.label}
               </h3>
+              {fatiguedCategories.length > 0 && (
+                <span
+                  className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                    isFatigued(active)
+                      ? "bg-coral/15 text-coral-dark border border-coral/30"
+                      : "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                  }`}
+                >
+                  {isFatigued(active) ? "Recovering (48h)" : "Recovered & Ready"}
+                </span>
+              )}
             </div>
 
             {!compact && (

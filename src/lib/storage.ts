@@ -57,6 +57,7 @@ export interface StoredHistory {
   lastCompletedAt?: string;
   dailyActivity?: Record<string, number>;
   personalRecords?: Record<string, PersonalRecord>;
+  categoryHistory?: Record<string, string>;
 }
 
 const KEYS = {
@@ -117,13 +118,24 @@ export function loadHistory(): StoredHistory {
   }
 }
 
-export function recordCompletedModule(slug: string, title: string, mins: number, calories: number): void {
+export function recordCompletedModule(
+  slug: string,
+  title: string,
+  mins: number,
+  calories: number,
+  category?: string
+): void {
   if (typeof window === "undefined") return;
   try {
     const current = loadHistory();
     const todayKey = new Date().toISOString().slice(0, 10);
     const dailyActivity = { ...(current.dailyActivity || {}) };
     dailyActivity[todayKey] = (dailyActivity[todayKey] || 0) + mins;
+
+    const categoryHistory = { ...(current.categoryHistory || {}) };
+    if (category) {
+      categoryHistory[category] = new Date().toISOString();
+    }
 
     const updated: StoredHistory = {
       completedSlugs: current.completedSlugs.includes(slug)
@@ -135,6 +147,7 @@ export function recordCompletedModule(slug: string, title: string, mins: number,
       lastCompletedAt: new Date().toISOString(),
       dailyActivity,
       personalRecords: current.personalRecords || {},
+      categoryHistory,
     };
     localStorage.setItem(KEYS.HISTORY, JSON.stringify(updated));
   } catch {

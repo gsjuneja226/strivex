@@ -173,6 +173,53 @@ export default function SchedulerPage() {
   const [selectedDayTab, setSelectedDayTab] = useState("Mon");
   const [mobileSection, setMobileSection] = useState<"inputs" | "plan">("inputs");
   const [hydrated, setHydrated] = useState(false);
+  const [coachPrompt, setCoachPrompt] = useState("");
+  const [coachReply, setCoachReply] = useState<string | null>(null);
+  const [coachLoading, setCoachLoading] = useState(false);
+
+  const askAdaptiveCoach = async (customPrompt?: string) => {
+    const note = (customPrompt ?? coachPrompt).trim();
+    if (!note) return;
+    setCoachLoading(true);
+    try {
+      const hCm =
+        units.height === "cm" ? parseFloat(height) || 178 : (parseFloat(height) || 5.8) * 30.48;
+      const wKg =
+        units.weight === "kg" ? parseFloat(weight) || 75 : (parseFloat(weight) || 165) * 0.4536;
+      const res = await fetch("/api/coach", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          goal: goal === "mobility" ? "longevity" : goal === "calisthenics" ? "athletic" : goal,
+          sex,
+          weightKg: Math.min(250, Math.max(35, Math.round(wKg))),
+          heightCm: Math.min(230, Math.max(120, Math.round(hCm))),
+          age: Math.min(95, Math.max(16, parseInt(age) || 26)),
+          rpeLastWeek: /(tired|sleep|sore|exhaust)/i.test(note) ? 9 : 7,
+          soreness: /(sore|pain|hurt|tired|sleep)/i.test(note) ? "high" : "moderate",
+          equipment: equipPref === "without" ? "bodyweight" : equipPref === "with" ? "dumbbells" : "mixed",
+          notes: note,
+        }),
+      });
+      const data = await res.json();
+      if (data.safetyIntercept) {
+        setCoachReply(data.message);
+        return;
+      }
+      if (data.adaptation) {
+        if (data.adaptation.recommendedGoal) setGoal(data.adaptation.recommendedGoal);
+        if (data.adaptation.recommendedEquip) setEquipPref(data.adaptation.recommendedEquip);
+        if (typeof data.adaptation.recommendedDaysIdx === "number") {
+          setActivityIdx(data.adaptation.recommendedDaysIdx);
+        }
+        setCoachReply(data.adaptation.coachReply);
+      }
+    } catch {
+      setCoachReply("Unable to reach coach engine right now.");
+    } finally {
+      setCoachLoading(false);
+    }
+  };
 
   useEffect(() => {
     const saved = loadProfile();
@@ -312,6 +359,63 @@ export default function SchedulerPage() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-5 sm:space-y-8">
+        {/* Adaptive AI Performance Coach */}
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
+            <div className="flex items-center gap-2 flex-shrink-0">
+              <Sparkles size={15} className="text-coral" />
+              <span className="text-xs font-black uppercase tracking-wider text-navy">
+                Adaptive AI Coach
+              </span>
+            </div>
+            <div className="flex-1 flex gap-2">
+              <input
+                type="text"
+                value={coachPrompt}
+                onChange={(e) => setCoachPrompt(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && askAdaptiveCoach()}
+                placeholder='e.g. "Slept 5 hours & sore knees" or "Traveling, no equipment"'
+                className="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs text-navy focus:outline-none focus:border-navy"
+              />
+              <button
+                type="button"
+                onClick={() => askAdaptiveCoach()}
+                disabled={coachLoading}
+                className="px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold uppercase tracking-wider hover:bg-navy-light transition-colors flex-shrink-0 disabled:opacity-50"
+              >
+                {coachLoading ? "Adapting..." : "Adapt Plan"}
+              </button>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            {[
+              "Slept 5h, knees sore",
+              "Traveling, no equipment",
+              "Switch to fat loss cut",
+            ].map((preset) => (
+              <button
+                key={preset}
+                type="button"
+                onClick={() => {
+                  setCoachPrompt(preset);
+                  askAdaptiveCoach(preset);
+                }}
+                className="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-[10px] font-semibold text-slate-600 transition-colors"
+              >
+                {preset}
+              </button>
+            ))}
+          </div>
+
+          {coachReply && (
+            <div className="px-3.5 py-2.5 rounded-xl bg-coral/10 border border-coral/25 text-xs text-navy font-medium">
+              <span className="font-black uppercase text-[10px] text-coral-dark mr-2">Coach:</span>
+              {coachReply}
+            </div>
+          )}
+        </div>
+
         {/* Mobile Section Switcher (keeps mobile page short & scannable) */}
         <div className="lg:hidden flex items-center gap-1.5 bg-white p-1 rounded-2xl border border-slate-200 shadow-sm sticky top-16 z-20">
           <button

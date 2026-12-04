@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { Plus, Check, Globe2, Sparkles, Utensils } from "lucide-react";
+import { Plus, Check, Globe2, Sparkles, Utensils, ShoppingCart, Copy } from "lucide-react";
 import { loadNutrition, saveNutrition, loadProfile, MacroTargets } from "@/lib/storage";
 import { MealScanner, ScannedMeal } from "@/components/MealScanner";
 import {
@@ -10,6 +10,7 @@ import {
   DietStyle,
   NutritionGoal,
   generateEthnicNutritionPlan,
+  generateCulturalGroceryList,
   ScaledPlanMeal,
 } from "@/lib/ethnicityNutrition";
 
@@ -319,6 +320,10 @@ export default function NutritionPage() {
   const [dietStyle, setDietStyle] = useState<DietStyle>("all");
   const [nutritionGoal, setNutritionGoal] = useState<NutritionGoal>("maintenance");
   const [appliedEthnicMeals, setAppliedEthnicMeals] = useState<ScaledPlanMeal[]>([]);
+  const [showGrocery, setShowGrocery] = useState(false);
+  const [groceryDays, setGroceryDays] = useState<1 | 7>(7);
+  const [checkedGrocery, setCheckedGrocery] = useState<string[]>([]);
+  const [copiedGrocery, setCopiedGrocery] = useState(false);
 
   useEffect(() => {
     const saved = loadNutrition();
@@ -351,6 +356,24 @@ export default function NutritionPage() {
       }),
     [ethnicity, dietStyle, nutritionGoal, targets]
   );
+
+  const groceryGroups = useMemo(
+    () => generateCulturalGroceryList(ethnicPlan.planMeals, groceryDays),
+    [ethnicPlan.planMeals, groceryDays]
+  );
+
+  const copyGroceryList = () => {
+    const text = groceryGroups
+      .map(
+        (g) =>
+          `${g.aisle.toUpperCase()}:\n` +
+          g.items.map((item) => `- [ ] ${item.label}`).join("\n")
+      )
+      .join("\n\n");
+    navigator.clipboard?.writeText(text);
+    setCopiedGrocery(true);
+    setTimeout(() => setCopiedGrocery(false), 2000);
+  };
 
   const applyEthnicPlanToToday = () => {
     setLoggedMealIds([]);
@@ -586,20 +609,110 @@ export default function NutritionPage() {
               <span className="text-slate-600">F: {ethnicPlan.totals.fat}g</span>
             </div>
 
-            <button
-              type="button"
-              onClick={applyEthnicPlanToToday}
-              className="px-5 py-2.5 rounded-full bg-navy text-white text-xs font-bold uppercase tracking-wider hover:bg-navy-light transition-colors flex items-center justify-center gap-1.5 shadow-sm active:scale-95 flex-shrink-0"
-            >
-              <Sparkles size={13} className="text-coral" />
-              <span>
-                {appliedEthnicMeals.length > 0 &&
-                appliedEthnicMeals[0]?.ethnicity === ethnicity
-                  ? "Plan Applied Today"
-                  : "Apply Plan to Today"}
-              </span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setShowGrocery((s) => !s)}
+                className="px-4 py-2.5 rounded-full border border-slate-300 bg-white text-navy text-xs font-bold uppercase tracking-wider hover:border-navy transition-colors flex items-center justify-center gap-1.5 shadow-sm"
+              >
+                <ShoppingCart size={13} className="text-coral" />
+                <span>{showGrocery ? "Hide Grocery List" : "Grocery List"}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={applyEthnicPlanToToday}
+                className="px-5 py-2.5 rounded-full bg-navy text-white text-xs font-bold uppercase tracking-wider hover:bg-navy-light transition-colors flex items-center justify-center gap-1.5 shadow-sm active:scale-95 flex-shrink-0"
+              >
+                <Sparkles size={13} className="text-coral" />
+                <span>
+                  {appliedEthnicMeals.length > 0 &&
+                  appliedEthnicMeals[0]?.ethnicity === ethnicity
+                    ? "Plan Applied Today"
+                    : "Apply Plan to Today"}
+                </span>
+              </button>
+            </div>
           </div>
+
+          {showGrocery && (
+            <div className="border-t border-slate-200 pt-4 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 className="text-sm font-black uppercase tracking-tight text-navy">
+                    Smart Cultural Grocery List
+                  </h3>
+                  <p className="text-[11px] text-slate-500">
+                    Auto-grouped by aisle for your {ETHNICITIES.find((e) => e.id === ethnicity)?.label} plan.
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <div className="inline-flex bg-slate-100 p-1 rounded-full border border-slate-200">
+                    {([1, 7] as const).map((d) => (
+                      <button
+                        key={d}
+                        type="button"
+                        onClick={() => setGroceryDays(d)}
+                        className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase transition-all ${
+                          groceryDays === d ? "bg-navy text-white" : "text-slate-600"
+                        }`}
+                      >
+                        {d === 1 ? "1 Day" : "7-Day Prep"}
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={copyGroceryList}
+                    className="px-3.5 py-1.5 rounded-full bg-coral text-white text-[10px] font-bold uppercase tracking-wider hover:bg-coral-dark transition-colors flex items-center gap-1"
+                  >
+                    <Copy size={11} />
+                    <span>{copiedGrocery ? "Copied!" : "Copy List"}</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {groceryGroups.map((group) => (
+                  <div
+                    key={group.aisle}
+                    className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2"
+                  >
+                    <div className="text-[10px] font-black uppercase tracking-wider text-coral-dark">
+                      {group.aisle}
+                    </div>
+                    <ul className="space-y-1.5">
+                      {group.items.map((item) => {
+                        const checked = checkedGrocery.includes(item.id);
+                        return (
+                          <li key={item.id}>
+                            <label className="flex items-start gap-2 text-xs text-navy cursor-pointer select-none">
+                              <input
+                                type="checkbox"
+                                checked={checked}
+                                onChange={() =>
+                                  setCheckedGrocery((prev) =>
+                                    prev.includes(item.id)
+                                      ? prev.filter((x) => x !== item.id)
+                                      : [...prev, item.id]
+                                  )
+                                }
+                                className="mt-0.5 accent-navy rounded"
+                              />
+                              <span className={checked ? "line-through text-slate-400" : ""}>
+                                {item.label}
+                              </span>
+                            </label>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Snap-a-Meal Scanner */}

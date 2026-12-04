@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { loadProfile, loadNutrition, loadHistory, StoredProfile, StoredNutrition, StoredHistory } from "@/lib/storage";
 import { AnalyticsPanel } from "@/components/AnalyticsPanel";
+import { AnatomyMap } from "@/components/AnatomyMap";
 import {
   Heart,
   Activity,
@@ -173,6 +174,10 @@ export default function DashboardPage() {
   const targetFat = profile?.targets?.fat ?? 70;
   const todayShort = new Date().toLocaleDateString("en-US", { weekday: "short" });
   const todayScheduled = profile?.schedule?.find((s) => s.day === todayShort) ?? profile?.schedule?.[0];
+
+  const fatiguedCategories = Object.entries(history.categoryHistory || {})
+    .filter(([, iso]) => Date.now() - new Date(iso).getTime() < 48 * 60 * 60 * 1000)
+    .map(([cat]) => cat);
 
   return (
     <div className="pt-14 sm:pt-16 bg-slate-50 text-navy min-h-screen flex pb-24 md:pb-0 overflow-x-hidden">
@@ -950,6 +955,24 @@ export default function DashboardPage() {
                 <div className="h-full bg-navy w-[80%] rounded-full" />
               </div>
             </div>
+          </div>
+
+          {/* 48h Muscle Recovery Heatmap */}
+          <div className="space-y-3 pt-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-sm font-black uppercase tracking-wider text-navy">
+                  48h Muscle Recovery Heatmap
+                </h2>
+                <p className="text-[11px] text-slate-500">
+                  Recently trained muscles highlight in Coral; rested groups are ready for overload.
+                </p>
+              </div>
+              <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600">
+                {fatiguedCategories.length} Recovering
+              </span>
+            </div>
+            <AnatomyMap compact fatiguedCategories={fatiguedCategories} />
           </div>
 
           <div className="pt-2">

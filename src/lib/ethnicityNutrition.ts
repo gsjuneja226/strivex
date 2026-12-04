@@ -606,3 +606,57 @@ export function generateEthnicNutritionPlan(params: {
     },
   };
 }
+
+export interface GroceryGroup {
+  aisle: "Proteins" | "Produce & Greens" | "Grains & Legumes" | "Pantry & Dairy";
+  items: { id: string; label: string }[];
+}
+
+export function generateCulturalGroceryList(
+  planMeals: ScaledPlanMeal[],
+  days: 1 | 7
+): GroceryGroup[] {
+  const aisleBuckets: Record<GroceryGroup["aisle"], Map<string, number>> = {
+    Proteins: new Map(),
+    "Produce & Greens": new Map(),
+    "Grains & Legumes": new Map(),
+    "Pantry & Dairy": new Map(),
+  };
+
+  const classify = (rawItem: string): GroceryGroup["aisle"] => {
+    const s = rawItem.toLowerCase();
+    if (/(chicken|egg|fish|salmon|bass|beef|steak|kofta|tofu|tempeh|soya|whey|protein|paneer|halloumi|cottag|labneh|yogurt|dahi)/.test(s)) {
+      return "Proteins";
+    }
+    if (/(spinach|bok choy|zucchini|onion|tomato|cucumber|avocado|pepper|greens|carrot|broccoli|asparagus|eggplant|parsley|mushroom|figs|mango|blueberr|banana|lime|lemon|okra|bhindi)/.test(s)) {
+      return "Produce & Greens";
+    }
+    if (/(rice|quinoa|oat|roti|pita|farro|soba|pasta|tortilla|dal|lentil|bean|chickpea|fava|edamame|falafel|bulgur)/.test(s)) {
+      return "Grains & Legumes";
+    }
+    return "Pantry & Dairy";
+  };
+
+  for (const meal of planMeals) {
+    const parts = meal.ingredients
+      .split(",")
+      .map((p) => p.trim())
+      .filter(Boolean);
+    for (const part of parts) {
+      const aisle = classify(part);
+      const count = aisleBuckets[aisle].get(part) ?? 0;
+      aisleBuckets[aisle].set(part, count + days);
+    }
+  }
+
+  return (Object.keys(aisleBuckets) as GroceryGroup["aisle"][])
+    .map((aisle) => ({
+      aisle,
+      items: Array.from(aisleBuckets[aisle].entries()).map(([item, mult], idx) => ({
+        id: `${aisle}-${idx}`,
+        label: mult > 1 ? `${item} (×${mult} servings)` : item,
+      })),
+    }))
+    .filter((g) => g.items.length > 0);
+}
+

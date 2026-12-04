@@ -142,8 +142,56 @@ export async function POST(req: Request) {
     return NextResponse.json({
       source: "strivexis-sports-science-engine",
       plan: fallbackPlan,
+      adaptation: buildAdaptation(input.notes, deloadRecommended),
     });
   } catch {
     return NextResponse.json({ error: "Failed to generate coaching plan" }, { status: 500 });
   }
+}
+
+function buildAdaptation(notes?: string, deloadRecommended?: boolean) {
+  const n = (notes || "").toLowerCase();
+  const isTiredOrSore =
+    deloadRecommended ||
+    /(sleep|tired|exhaust|fatigue|sore|pain|knee|back|shoulder|hurt|injur|stress)/.test(n);
+  const isNoEquip = /(no equip|travel|hotel|bodyweight|zero equip|home)/.test(n);
+  const isCut = /(cut|lean|fat loss|shred|lose weight)/.test(n);
+  const isBulk = /(bulk|gain|muscle|mass|hypertrophy)/.test(n);
+
+  const recommendedGoal = isTiredOrSore
+    ? "mobility"
+    : isCut
+    ? "fat_loss"
+    : isBulk
+    ? "hypertrophy"
+    : isNoEquip
+    ? "calisthenics"
+    : undefined;
+
+  const recommendedEquip = isNoEquip ? "without" : undefined;
+  const recommendedDaysIdx = isTiredOrSore ? 0 : undefined;
+
+  const reasons: string[] = [];
+  if (isTiredOrSore) {
+    reasons.push("Switched to a 3-day Yoga & Mobility recovery split to protect joints and restore CNS readiness.");
+  }
+  if (isNoEquip) {
+    reasons.push("Filtered all sessions to zero-equipment bodyweight protocols.");
+  }
+  if (isCut) {
+    reasons.push("Calibrated split and calorie target (-400 kcal) for fat loss.");
+  }
+  if (isBulk) {
+    reasons.push("Calibrated split and calorie surplus (+250 kcal) for hypertrophy.");
+  }
+
+  return {
+    recommendedGoal,
+    recommendedEquip,
+    recommendedDaysIdx,
+    coachReply:
+      reasons.length > 0
+        ? reasons.join(" ")
+        : "Your current mesocycle volume and calorie targets are well balanced. Keep RPE at 7-8 and prioritize 7.5h+ sleep.",
+  };
 }

@@ -357,7 +357,7 @@ export default function ModulePlayerPage() {
               setIsPlaying(false);
               setTimerMode("done");
               setIsFinished(true);
-              recordCompletedModule(mod.slug, mod.title, mod.durationMins, mod.calories);
+              recordCompletedModule(mod.slug, mod.title, mod.durationMins, mod.calories, mod.category);
               confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
               if (voiceEnabled) {
                 speakCue(`Module finished! Outstanding execution. All ${exercises.length} movements completed.`);
