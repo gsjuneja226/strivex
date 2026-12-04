@@ -705,3 +705,142 @@ export function getMealPrepGuide(meal: EthnicMeal): PrepGuide {
   };
 }
 
+export const PANTRY_QUICK_PICKS = [
+  "Eggs",
+  "Chicken Breast",
+  "Paneer",
+  "Tofu",
+  "Greek Yogurt",
+  "Whey Protein",
+  "Oats",
+  "Rice",
+  "Quinoa",
+  "Spinach",
+  "Avocado",
+  "Lentils / Dal",
+  "Chickpeas",
+  "Banana",
+];
+
+const INGREDIENT_MACROS: Record<string, { cal: number; p: number; c: number; f: number; role: "protein" | "carb" | "veggie" | "fat" }> = {
+  egg: { cal: 210, p: 18, c: 2, f: 14, role: "protein" },
+  chicken: { cal: 240, p: 44, c: 0, f: 5, role: "protein" },
+  paneer: { cal: 265, p: 20, c: 4, f: 18, role: "protein" },
+  tofu: { cal: 180, p: 20, c: 4, f: 9, role: "protein" },
+  yogurt: { cal: 130, p: 20, c: 8, f: 0, role: "protein" },
+  whey: { cal: 120, p: 25, c: 3, f: 1, role: "protein" },
+  salmon: { cal: 280, p: 32, c: 0, f: 16, role: "protein" },
+  tuna: { cal: 150, p: 32, c: 0, f: 2, role: "protein" },
+  soya: { cal: 170, p: 26, c: 12, f: 1, role: "protein" },
+  oat: { cal: 190, p: 7, c: 34, f: 3, role: "carb" },
+  rice: { cal: 205, p: 4, c: 45, f: 1, role: "carb" },
+  quinoa: { cal: 195, p: 7, c: 35, f: 3, role: "carb" },
+  roti: { cal: 180, p: 6, c: 34, f: 2, role: "carb" },
+  bread: { cal: 160, p: 6, c: 30, f: 2, role: "carb" },
+  potato: { cal: 150, p: 3, c: 34, f: 0, role: "carb" },
+  lentil: { cal: 180, p: 14, c: 30, f: 1, role: "carb" },
+  dal: { cal: 180, p: 14, c: 30, f: 1, role: "carb" },
+  chickpea: { cal: 190, p: 11, c: 32, f: 3, role: "carb" },
+  bean: { cal: 175, p: 12, c: 30, f: 1, role: "carb" },
+  banana: { cal: 105, p: 1, c: 27, f: 0, role: "carb" },
+  spinach: { cal: 25, p: 3, c: 4, f: 0, role: "veggie" },
+  broccoli: { cal: 35, p: 3, c: 7, f: 0, role: "veggie" },
+  onion: { cal: 30, p: 1, c: 7, f: 0, role: "veggie" },
+  tomato: { cal: 25, p: 1, c: 5, f: 0, role: "veggie" },
+  avocado: { cal: 140, p: 2, c: 7, f: 12, role: "fat" },
+  almond: { cal: 110, p: 4, c: 4, f: 10, role: "fat" },
+  peanut: { cal: 130, p: 5, c: 5, f: 11, role: "fat" },
+};
+
+export interface PantryMealResult {
+  id: string;
+  name: string;
+  items: string[];
+  calories: number;
+  protein: number;
+  carbs: number;
+  fat: number;
+  prepMins: number;
+  steps: string[];
+  tip: string;
+}
+
+export function generatePantryMeal(rawItems: string[]): PantryMealResult | null {
+  const cleaned = Array.from(
+    new Set(rawItems.map((s) => s.trim()).filter((s) => s.length >= 2))
+  );
+  if (cleaned.length === 0) return null;
+
+  let calories = 0;
+  let protein = 0;
+  let carbs = 0;
+  let fat = 0;
+  const proteins: string[] = [];
+  const carbsList: string[] = [];
+  const veggies: string[] = [];
+
+  for (const item of cleaned) {
+    const lower = item.toLowerCase();
+    const matchKey = Object.keys(INGREDIENT_MACROS).find((k) => lower.includes(k));
+    if (matchKey) {
+      const m = INGREDIENT_MACROS[matchKey];
+      calories += m.cal;
+      protein += m.p;
+      carbs += m.c;
+      fat += m.f;
+      if (m.role === "protein") proteins.push(item);
+      else if (m.role === "carb") carbsList.push(item);
+      else veggies.push(item);
+    } else {
+      calories += 75;
+      protein += 4;
+      carbs += 10;
+      fat += 2;
+      veggies.push(item);
+    }
+  }
+
+  const isSweetBowl = cleaned.some((i) => /(oat|whey|yogurt|banana)/i.test(i)) && !cleaned.some((i) => /(chicken|paneer|egg|rice|onion|spinach)/i.test(i));
+
+  const titleCore =
+    proteins.length > 0 && carbsList.length > 0
+      ? `${proteins[0]} & ${carbsList[0]}`
+      : proteins.length > 0 && veggies.length > 0
+      ? `${proteins[0]} & ${veggies[0]}`
+      : cleaned.slice(0, 2).join(" & ");
+
+  const name = isSweetBowl
+    ? `High-Protein ${titleCore} Bowl`
+    : proteins.some((p) => /egg|paneer/i.test(p)) && !carbsList.some((c) => /rice|quinoa/i.test(c))
+    ? `Athletic ${titleCore} Skillet`
+    : `Custom ${titleCore} Power Bowl`;
+
+  const steps = isSweetBowl
+    ? [
+        `Combine ${carbsList[0] || "oats/base"} with water or milk and microwave or simmer for 3 minutes.`,
+        `Stir in ${proteins[0] || "protein source"} off-heat so it blends smooth and creamy.`,
+        `Top with ${veggies.join(", ") || "cinnamon & sliced fruit"} and serve immediately.`,
+      ]
+    : [
+        `Heat a lightly greased non-stick skillet over medium-high and sear ${proteins[0] || cleaned[0]} with salt, pepper, and garlic for 4–6 minutes.`,
+        `Add ${veggies.join(", ") || "chopped greens"} and sauté 2 minutes until bright and tender.`,
+        `Serve over warmed ${carbsList.join(" & ") || "whole-grain base"} for balanced post-training glycogen & protein.`,
+      ];
+
+  return {
+    id: `pantry-${Date.now()}`,
+    name,
+    items: cleaned,
+    calories,
+    protein,
+    carbs,
+    fat,
+    prepMins: isSweetBowl ? 5 : 10,
+    steps,
+    tip:
+      protein < 25
+        ? "Protein is slightly light — add 1 scoop whey, 2 egg whites, or 100g Greek yogurt to hit anabolic threshold."
+        : "Solid protein density! Keep added cooking oil to 1 tsp to stay macro-efficient.",
+  };
+}
+

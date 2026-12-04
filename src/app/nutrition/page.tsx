@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { Plus, Check, Globe2, Sparkles, Utensils, ShoppingCart, Copy, ChefHat, X } from "lucide-react";
+import { Plus, Check, Globe2, Sparkles, Utensils, ShoppingCart, Copy, ChefHat, X, Refrigerator } from "lucide-react";
 import { loadNutrition, saveNutrition, loadProfile, MacroTargets } from "@/lib/storage";
 import { MealScanner, ScannedMeal } from "@/components/MealScanner";
 import {
@@ -12,6 +12,8 @@ import {
   generateEthnicNutritionPlan,
   generateCulturalGroceryList,
   getMealPrepGuide,
+  PANTRY_QUICK_PICKS,
+  generatePantryMeal,
   ScaledPlanMeal,
 } from "@/lib/ethnicityNutrition";
 
@@ -327,6 +329,26 @@ export default function NutritionPage() {
   const [copiedGrocery, setCopiedGrocery] = useState(false);
   const [portionOverrides, setPortionOverrides] = useState<Record<string, number>>({});
   const [activePrepMeal, setActivePrepMeal] = useState<ScaledPlanMeal | null>(null);
+  const [pantryInput, setPantryInput] = useState("Eggs, Spinach, Oats");
+  const [pantryLogged, setPantryLogged] = useState(false);
+
+  const pantryMeal = useMemo(() => {
+    const tokens = pantryInput.split(",").map((s) => s.trim()).filter(Boolean);
+    return generatePantryMeal(tokens);
+  }, [pantryInput]);
+
+  const togglePantryIngredient = (item: string) => {
+    const current = pantryInput
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const exists = current.some((c) => c.toLowerCase() === item.toLowerCase());
+    const next = exists
+      ? current.filter((c) => c.toLowerCase() !== item.toLowerCase())
+      : [...current, item];
+    setPantryInput(next.join(", "));
+    setPantryLogged(false);
+  };
 
   useEffect(() => {
     const saved = loadNutrition();
@@ -766,6 +788,138 @@ export default function NutritionPage() {
                     </ul>
                   </div>
                 ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* What's in My Fridge? Pantry Meal Generator */}
+        <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <div className="flex items-center gap-2">
+                <Refrigerator size={15} className="text-coral" />
+                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                  Zero-Excuse Kitchen Engine
+                </span>
+              </div>
+              <h2 className="text-lg sm:text-xl font-black uppercase tracking-tight text-navy">
+                What&apos;s in My Fridge? Pantry Meal Generator
+              </h2>
+            </div>
+            <span className="text-[10px] font-mono text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full self-start sm:self-auto">
+              Tap or type 2–5 ingredients
+            </span>
+          </div>
+
+          <div className="space-y-3">
+            <input
+              type="text"
+              value={pantryInput}
+              onChange={(e) => {
+                setPantryInput(e.target.value);
+                setPantryLogged(false);
+              }}
+              placeholder="e.g. Chicken Breast, Rice, Avocado, Spinach..."
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-semibold text-navy focus:outline-none focus:border-navy"
+            />
+
+            <div className="flex items-center gap-1.5 overflow-x-auto flex-nowrap pb-1 scrollbar-none">
+              {PANTRY_QUICK_PICKS.map((item) => {
+                const active = pantryInput
+                  .split(",")
+                  .some((t) => t.trim().toLowerCase() === item.toLowerCase());
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => togglePantryIngredient(item)}
+                    className={`flex-shrink-0 px-3 py-1 rounded-full text-[11px] font-bold transition-colors border ${
+                      active
+                        ? "bg-navy text-white border-navy"
+                        : "bg-slate-100 text-slate-600 border-slate-200 hover:border-navy"
+                    }`}
+                  >
+                    {active ? "✓ " : "+ "}
+                    {item}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {pantryMeal && (
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+              <div className="lg:col-span-7 space-y-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2 py-0.5 rounded bg-coral/15 text-coral-dark text-[10px] font-bold uppercase">
+                    {pantryMeal.prepMins} Min Prep
+                  </span>
+                  <span className="text-[11px] font-mono text-slate-500">
+                    Using: {pantryMeal.items.join(", ")}
+                  </span>
+                </div>
+                <h3 className="text-base sm:text-lg font-black uppercase text-navy">
+                  {pantryMeal.name}
+                </h3>
+                <ol className="space-y-1 text-xs text-slate-600">
+                  {pantryMeal.steps.map((s, idx) => (
+                    <li key={idx}>
+                      <span className="font-bold text-navy mr-1">{idx + 1}.</span>
+                      {s}
+                    </li>
+                  ))}
+                </ol>
+                <p className="text-[11px] text-coral-dark font-semibold pt-1">
+                  Tip: {pantryMeal.tip}
+                </p>
+              </div>
+
+              <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
+                <div className="grid grid-cols-4 gap-2 text-center font-mono">
+                  <div>
+                    <div className="text-[9px] uppercase text-slate-400 font-bold">Kcal</div>
+                    <div className={`text-sm font-black text-navy ${edSafeMode ? "blur-sm select-none" : ""}`}>
+                      {pantryMeal.calories}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-[9px] uppercase text-slate-400 font-bold">Prot</div>
+                    <div className="text-sm font-black text-navy">{pantryMeal.protein}g</div>
+                  </div>
+                  <div>
+                    <div className="text-[9px] uppercase text-slate-400 font-bold">Carb</div>
+                    <div className="text-sm font-black text-navy">{pantryMeal.carbs}g</div>
+                  </div>
+                  <div>
+                    <div className="text-[9px] uppercase text-slate-400 font-bold">Fat</div>
+                    <div className="text-sm font-black text-coral-dark">{pantryMeal.fat}g</div>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setScannedMeals((prev) => [
+                      ...prev,
+                      {
+                        id: pantryMeal.id,
+                        name: pantryMeal.name,
+                        calories: pantryMeal.calories,
+                        protein: pantryMeal.protein,
+                        carbs: pantryMeal.carbs,
+                        fat: pantryMeal.fat,
+                        ukAllergens: [],
+                        usAllergens: [],
+                      },
+                    ]);
+                    setPantryLogged(true);
+                  }}
+                  className="w-full py-2.5 rounded-full bg-navy text-white text-xs font-bold uppercase tracking-wider hover:bg-navy-light transition-colors flex items-center justify-center gap-1.5"
+                >
+                  {pantryLogged ? <Check size={13} /> : <Plus size={13} />}
+                  <span>{pantryLogged ? "Logged to Today's Macros" : "Log This Meal Today"}</span>
+                </button>
               </div>
             </div>
           )}
