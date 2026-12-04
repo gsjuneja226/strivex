@@ -502,32 +502,37 @@ export default function NutritionPage() {
             </div>
           </div>
 
-          {/* Ethnicity Selector Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto flex-nowrap pb-1 scrollbar-none">
-            {ETHNICITIES.map((eth) => {
-              const active = ethnicity === eth.id;
-              return (
-                <button
-                  key={eth.id}
-                  type="button"
-                  onClick={() => setEthnicity(eth.id)}
-                  className={`flex-shrink-0 px-3.5 py-2 rounded-2xl border text-left transition-all ${
-                    active
-                      ? "bg-navy text-white border-navy shadow-sm"
-                      : "bg-slate-50 text-navy border-slate-200 hover:border-slate-300"
-                  }`}
-                >
-                  <div className="text-xs font-black uppercase tracking-tight">{eth.label}</div>
-                  <div
-                    className={`text-[10px] ${
-                      active ? "text-slate-300" : "text-slate-500"
-                    }`}
-                  >
-                    {eth.staples}
-                  </div>
-                </button>
-              );
-            })}
+          {/* Ethnicity Dropdown Selector */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+            <div className="sm:w-72">
+              <label
+                htmlFor="ethnicity-select"
+                className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1"
+              >
+                Select Cuisine / Ethnicity
+              </label>
+              <select
+                id="ethnicity-select"
+                value={ethnicity}
+                onChange={(e) => setEthnicity(e.target.value as EthnicityId)}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-bold text-navy focus:outline-none focus:border-navy cursor-pointer"
+              >
+                {ETHNICITIES.map((eth) => (
+                  <option key={eth.id} value={eth.id}>
+                    {eth.label} ({eth.region})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-100">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                Core Staples
+              </div>
+              <div className="text-xs font-semibold text-navy">
+                {ETHNICITIES.find((e) => e.id === ethnicity)?.staples}
+              </div>
+            </div>
           </div>
 
           {/* Generated 4-Meal Daily Plan */}
