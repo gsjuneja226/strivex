@@ -441,7 +441,7 @@ export default function NutritionPage() {
   };
 
   return (
-    <div className="pt-14 sm:pt-16 min-h-screen bg-slate-50 text-navy pb-24 md:pb-14 overflow-x-hidden">
+    <div className="pt-14 sm:pt-16 min-h-screen bg-slate-50 text-navy pb-24 md:pb-14 overflow-x-clip">
       {/* Light Clean Header */}
       <div className="bg-white border-b border-slate-200 py-6 sm:py-10 px-4 sm:px-6 shadow-sm">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">

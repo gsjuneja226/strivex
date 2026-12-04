@@ -537,7 +537,7 @@ export default function ModulePlayerPage() {
   };
 
   return (
-    <div className="pt-14 sm:pt-16 bg-slate-50 text-navy min-h-screen pb-24 md:pb-12 overflow-x-hidden">
+    <div className="pt-14 sm:pt-16 bg-slate-50 text-navy min-h-screen pb-24 md:pb-12 overflow-x-clip">
       {/* Compact Sub-Header Bar */}
       <div className="bg-white border-b border-slate-200 sticky top-14 sm:top-16 z-30 px-3 sm:px-6 py-2.5 sm:py-3 shadow-sm">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">

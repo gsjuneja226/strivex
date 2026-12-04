@@ -180,7 +180,7 @@ export default function DashboardPage() {
     .map(([cat]) => cat);
 
   return (
-    <div className="pt-14 sm:pt-16 bg-slate-50 text-navy min-h-screen flex pb-24 md:pb-0 overflow-x-hidden">
+    <div className="pt-14 sm:pt-16 bg-slate-50 text-navy min-h-screen flex pb-24 md:pb-0 overflow-x-clip">
       {/* 
         DESKTOP LEFT SIDEBAR RAIL
         Light, clean white rail with logo & icons matching Image 2
