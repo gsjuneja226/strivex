@@ -37,6 +37,9 @@ export interface StoredProfile {
 export interface StoredNutrition {
   loggedMealIds: string[];
   waterMl: number;
+  ethnicity?: string;
+  dietStyle?: "all" | "vegetarian";
+  nutritionGoal?: "fat_loss" | "maintenance" | "muscle_gain";
 }
 
 export interface PersonalRecord {

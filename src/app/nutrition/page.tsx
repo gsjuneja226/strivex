@@ -1,9 +1,17 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { Plus, Check } from "lucide-react";
+import { Plus, Check, Globe2, Sparkles, Utensils } from "lucide-react";
 import { loadNutrition, saveNutrition, loadProfile, MacroTargets } from "@/lib/storage";
 import { MealScanner, ScannedMeal } from "@/components/MealScanner";
+import {
+  ETHNICITIES,
+  EthnicityId,
+  DietStyle,
+  NutritionGoal,
+  generateEthnicNutritionPlan,
+  ScaledPlanMeal,
+} from "@/lib/ethnicityNutrition";
 
 interface Meal {
   id: string;
@@ -307,12 +315,19 @@ export default function NutritionPage() {
   const [hydrated, setHydrated] = useState(false);
   const [edSafeMode, setEdSafeMode] = useState(false);
   const [scannedMeals, setScannedMeals] = useState<ScannedMeal[]>([]);
+  const [ethnicity, setEthnicity] = useState<EthnicityId>("indian");
+  const [dietStyle, setDietStyle] = useState<DietStyle>("all");
+  const [nutritionGoal, setNutritionGoal] = useState<NutritionGoal>("maintenance");
+  const [appliedEthnicMeals, setAppliedEthnicMeals] = useState<ScaledPlanMeal[]>([]);
 
   useEffect(() => {
     const saved = loadNutrition();
     if (saved) {
       setLoggedMealIds(saved.loggedMealIds);
       setWaterMl(saved.waterMl);
+      if (saved.ethnicity) setEthnicity(saved.ethnicity as EthnicityId);
+      if (saved.dietStyle) setDietStyle(saved.dietStyle);
+      if (saved.nutritionGoal) setNutritionGoal(saved.nutritionGoal);
     }
     const profile = loadProfile();
     if (profile?.targets) {
@@ -323,8 +338,24 @@ export default function NutritionPage() {
 
   useEffect(() => {
     if (!hydrated) return;
-    saveNutrition({ loggedMealIds, waterMl });
-  }, [loggedMealIds, waterMl, hydrated]);
+    saveNutrition({ loggedMealIds, waterMl, ethnicity, dietStyle, nutritionGoal });
+  }, [loggedMealIds, waterMl, ethnicity, dietStyle, nutritionGoal, hydrated]);
+
+  const ethnicPlan = useMemo(
+    () =>
+      generateEthnicNutritionPlan({
+        ethnicity,
+        dietStyle,
+        goal: nutritionGoal,
+        baseTargets: targets,
+      }),
+    [ethnicity, dietStyle, nutritionGoal, targets]
+  );
+
+  const applyEthnicPlanToToday = () => {
+    setLoggedMealIds([]);
+    setAppliedEthnicMeals(ethnicPlan.planMeals);
+  };
 
   const filteredMeals = NUTRITION_ITEMS.filter((meal) => {
     const matchesCategory = activeCategory === "All" || meal.category === activeCategory;
@@ -338,16 +369,20 @@ export default function NutritionPage() {
 
   const totalCalories =
     loggedMeals.reduce((acc, m) => acc + m.calories, 0) +
-    scannedMeals.reduce((acc, m) => acc + m.calories, 0);
+    scannedMeals.reduce((acc, m) => acc + m.calories, 0) +
+    appliedEthnicMeals.reduce((acc, m) => acc + m.scaledCalories, 0);
   const totalProtein =
     loggedMeals.reduce((acc, m) => acc + m.protein, 0) +
-    scannedMeals.reduce((acc, m) => acc + m.protein, 0);
+    scannedMeals.reduce((acc, m) => acc + m.protein, 0) +
+    appliedEthnicMeals.reduce((acc, m) => acc + m.scaledProtein, 0);
   const totalCarbs =
     loggedMeals.reduce((acc, m) => acc + m.carbs, 0) +
-    scannedMeals.reduce((acc, m) => acc + m.carbs, 0);
+    scannedMeals.reduce((acc, m) => acc + m.carbs, 0) +
+    appliedEthnicMeals.reduce((acc, m) => acc + m.scaledCarbs, 0);
   const totalFat =
     loggedMeals.reduce((acc, m) => acc + m.fat, 0) +
-    scannedMeals.reduce((acc, m) => acc + m.fat, 0);
+    scannedMeals.reduce((acc, m) => acc + m.fat, 0) +
+    appliedEthnicMeals.reduce((acc, m) => acc + m.scaledFat, 0);
 
   const toggleLogMeal = (id: string) => {
     setLoggedMealIds((prev) =>
@@ -404,6 +439,164 @@ export default function NutritionPage() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6 sm:space-y-8">
+        {/* Ethnicity-Based Nutrition Plan Maker */}
+        <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <Globe2 size={15} className="text-coral" />
+                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                  Cultural Meal Planner &bull; Auto-Scaled Macros
+                </span>
+              </div>
+              <h2 className="text-lg sm:text-xl font-black uppercase tracking-tight text-navy">
+                Ethnicity Nutrition Plan Maker
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex bg-slate-100 p-1 rounded-full border border-slate-200">
+                {(
+                  [
+                    { id: "all", label: "Standard" },
+                    { id: "vegetarian", label: "Vegetarian" },
+                  ] as const
+                ).map((d) => (
+                  <button
+                    key={d.id}
+                    type="button"
+                    onClick={() => setDietStyle(d.id)}
+                    className={`px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-all ${
+                      dietStyle === d.id
+                        ? "bg-navy text-white shadow-sm"
+                        : "text-slate-600 hover:text-navy"
+                    }`}
+                  >
+                    {d.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="inline-flex bg-slate-100 p-1 rounded-full border border-slate-200">
+                {(
+                  [
+                    { id: "fat_loss", label: "Cut" },
+                    { id: "maintenance", label: "Maintain" },
+                    { id: "muscle_gain", label: "Bulk" },
+                  ] as const
+                ).map((g) => (
+                  <button
+                    key={g.id}
+                    type="button"
+                    onClick={() => setNutritionGoal(g.id)}
+                    className={`px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-all ${
+                      nutritionGoal === g.id
+                        ? "bg-coral text-white shadow-sm"
+                        : "text-slate-600 hover:text-navy"
+                    }`}
+                  >
+                    {g.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Ethnicity Selector Pills */}
+          <div className="flex items-center gap-2 overflow-x-auto flex-nowrap pb-1 scrollbar-none">
+            {ETHNICITIES.map((eth) => {
+              const active = ethnicity === eth.id;
+              return (
+                <button
+                  key={eth.id}
+                  type="button"
+                  onClick={() => setEthnicity(eth.id)}
+                  className={`flex-shrink-0 px-3.5 py-2 rounded-2xl border text-left transition-all ${
+                    active
+                      ? "bg-navy text-white border-navy shadow-sm"
+                      : "bg-slate-50 text-navy border-slate-200 hover:border-slate-300"
+                  }`}
+                >
+                  <div className="text-xs font-black uppercase tracking-tight">{eth.label}</div>
+                  <div
+                    className={`text-[10px] ${
+                      active ? "text-slate-300" : "text-slate-500"
+                    }`}
+                  >
+                    {eth.staples}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Generated 4-Meal Daily Plan */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {ethnicPlan.planMeals.map((meal) => (
+              <div
+                key={meal.id}
+                className="p-3.5 sm:p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between space-y-3"
+              >
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-coral-dark">
+                      {meal.category}
+                    </span>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white border border-slate-200 text-navy font-bold">
+                      {meal.portionMultiplier}x Portion
+                    </span>
+                  </div>
+                  <h3 className="text-xs sm:text-sm font-black text-navy leading-snug">
+                    {meal.name}
+                  </h3>
+                  <p className="text-[11px] text-slate-500 leading-relaxed">
+                    {meal.ingredients}
+                  </p>
+                </div>
+
+                <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between text-[11px] font-mono font-bold text-slate-600">
+                  <span className={`text-navy ${edSafeMode ? "blur-sm select-none" : ""}`}>
+                    {meal.scaledCalories} kcal
+                  </span>
+                  <span>P:{meal.scaledProtein}g</span>
+                  <span>C:{meal.scaledCarbs}g</span>
+                  <span>F:{meal.scaledFat}g</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Plan Summary & Apply CTA */}
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono">
+              <span className="font-black uppercase text-navy flex items-center gap-1.5 font-sans">
+                <Utensils size={13} className="text-coral" />
+                Plan Total:
+              </span>
+              <span className={`font-bold text-navy ${edSafeMode ? "blur-sm select-none" : ""}`}>
+                {ethnicPlan.totals.calories} / {ethnicPlan.adjustedTargets.calories} kcal
+              </span>
+              <span className="text-slate-600">P: {ethnicPlan.totals.protein}g</span>
+              <span className="text-slate-600">C: {ethnicPlan.totals.carbs}g</span>
+              <span className="text-slate-600">F: {ethnicPlan.totals.fat}g</span>
+            </div>
+
+            <button
+              type="button"
+              onClick={applyEthnicPlanToToday}
+              className="px-5 py-2.5 rounded-full bg-navy text-white text-xs font-bold uppercase tracking-wider hover:bg-navy-light transition-colors flex items-center justify-center gap-1.5 shadow-sm active:scale-95 flex-shrink-0"
+            >
+              <Sparkles size={13} className="text-coral" />
+              <span>
+                {appliedEthnicMeals.length > 0 &&
+                appliedEthnicMeals[0]?.ethnicity === ethnicity
+                  ? "Plan Applied Today"
+                  : "Apply Plan to Today"}
+              </span>
+            </button>
+          </div>
+        </div>
+
         {/* Snap-a-Meal Scanner */}
         <MealScanner
           edSafeMode={edSafeMode}
