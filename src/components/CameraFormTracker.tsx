@@ -160,6 +160,8 @@ export function CameraFormTracker({
 
   const [active, setActive] = useState(false);
   const [facingMode, setFacingMode] = useState<"user" | "environment">("user");
+  const [ghostEnabled, setGhostEnabled] = useState(true);
+  const [tempoAccuracy, setTempoAccuracy] = useState<number | null>(null);
   const [status, setStatus] = useState<string>("Ready to calibrate");
   const [formCue, setFormCue] = useState<string>("Step into frame");
   const [formGood, setFormGood] = useState<boolean>(false);
@@ -173,9 +175,15 @@ export function CameraFormTracker({
   const repsRef = useRef(0);
   const holdMsRef = useRef(0);
   const lastFrameTsRef = useRef<number>(0);
+  const lastRepTsRef = useRef<number>(0);
+  const ghostEnabledRef = useRef<boolean>(true);
   const smoothAngleRef = useRef<number | null>(null);
   const exerciseRef = useRef<Exercise>(exercise);
   const facingRef = useRef<"user" | "environment">(facingMode);
+
+  useEffect(() => {
+    ghostEnabledRef.current = ghostEnabled;
+  }, [ghostEnabled]);
 
   useEffect(() => {
     exerciseRef.current = exercise;
@@ -421,6 +429,10 @@ export function CameraFormTracker({
                   phaseRef.current = "ready";
                   repsRef.current += 1;
                   setReps(repsRef.current);
+                  const repDur = lastRepTsRef.current ? (now - lastRepTsRef.current) / 1000 : 3.0;
+                  lastRepTsRef.current = now;
+                  const acc = Math.max(55, Math.min(100, Math.round(100 - Math.abs(repDur - 3.0) * 18)));
+                  setTempoAccuracy(acc);
                   setFormGood(true);
                   setFormCue(`Rep ${repsRef.current} Clean`);
                   if (onRepCounted) onRepCounted(repsRef.current);
@@ -465,6 +477,31 @@ export function CameraFormTracker({
                 ctx.beginPath();
                 ctx.arc(pt.x * vw, pt.y * vh, 4.5, 0, Math.PI * 2);
                 ctx.fill();
+              }
+
+              // Ghost Pacer Tempo Guide (3.0s cadence oscillation)
+              if (ghostEnabledRef.current && !rule.isHold) {
+                const cycle = (now % 3000) / 3000; // 0..1
+                const ghostDepth = cycle < 0.6 ? cycle / 0.6 : 1 - (cycle - 0.6) / 0.4;
+                const gx = vw * 0.12;
+                const gyTop = vh * 0.25;
+                const gyBot = vh * 0.72;
+                const gy = gyTop + ghostDepth * (gyBot - gyTop);
+
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.28)";
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(gx, gyTop);
+                ctx.lineTo(gx, gyBot);
+                ctx.stroke();
+
+                ctx.fillStyle = "rgba(254, 156, 95, 0.85)";
+                ctx.beginPath();
+                ctx.arc(gx, gy, 10, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = "#FFFFFF";
+                ctx.lineWidth = 2;
+                ctx.stroke();
               }
             }
           }
@@ -551,14 +588,29 @@ export function CameraFormTracker({
                 <span className="truncate max-w-[180px] sm:max-w-xs">{formCue}</span>
               </div>
 
-              <button
-                type="button"
-                onClick={toggleFacing}
-                className="p-2 rounded-full bg-navy-dark/80 border border-white/20 text-white hover:bg-white hover:text-navy transition-colors"
-                title="Flip front / back camera"
-              >
-                <RefreshCw size={13} />
-              </button>
+              <div className="flex items-center gap-1.5">
+                {!rule.isHold && (
+                  <button
+                    type="button"
+                    onClick={() => setGhostEnabled((g) => !g)}
+                    className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border transition-colors ${
+                      ghostEnabled
+                        ? "bg-coral text-white border-coral"
+                        : "bg-navy-dark/80 text-white/70 border-white/20"
+                    }`}
+                  >
+                    Ghost Pacer {tempoAccuracy !== null && ghostEnabled ? `• ${tempoAccuracy}%` : ""}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={toggleFacing}
+                  className="p-2 rounded-full bg-navy-dark/80 border border-white/20 text-white hover:bg-white hover:text-navy transition-colors"
+                  title="Flip front / back camera"
+                >
+                  <RefreshCw size={13} />
+                </button>
+              </div>
             </div>
 
             {/* Bottom HUD: Reps/Hold, Angle Gauge, Controls */}

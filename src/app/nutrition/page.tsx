@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { Plus, Check, Globe2, Sparkles, Utensils, ShoppingCart, Copy } from "lucide-react";
+import { Plus, Check, Globe2, Sparkles, Utensils, ShoppingCart, Copy, ChefHat, X } from "lucide-react";
 import { loadNutrition, saveNutrition, loadProfile, MacroTargets } from "@/lib/storage";
 import { MealScanner, ScannedMeal } from "@/components/MealScanner";
 import {
@@ -11,6 +11,7 @@ import {
   NutritionGoal,
   generateEthnicNutritionPlan,
   generateCulturalGroceryList,
+  getMealPrepGuide,
   ScaledPlanMeal,
 } from "@/lib/ethnicityNutrition";
 
@@ -324,6 +325,8 @@ export default function NutritionPage() {
   const [groceryDays, setGroceryDays] = useState<1 | 7>(7);
   const [checkedGrocery, setCheckedGrocery] = useState<string[]>([]);
   const [copiedGrocery, setCopiedGrocery] = useState(false);
+  const [portionOverrides, setPortionOverrides] = useState<Record<string, number>>({});
+  const [activePrepMeal, setActivePrepMeal] = useState<ScaledPlanMeal | null>(null);
 
   useEffect(() => {
     const saved = loadNutrition();
@@ -346,7 +349,7 @@ export default function NutritionPage() {
     saveNutrition({ loggedMealIds, waterMl, ethnicity, dietStyle, nutritionGoal });
   }, [loggedMealIds, waterMl, ethnicity, dietStyle, nutritionGoal, hydrated]);
 
-  const ethnicPlan = useMemo(
+  const baseEthnicPlan = useMemo(
     () =>
       generateEthnicNutritionPlan({
         ethnicity,
@@ -356,6 +359,30 @@ export default function NutritionPage() {
       }),
     [ethnicity, dietStyle, nutritionGoal, targets]
   );
+
+  const ethnicPlan = useMemo(() => {
+    const planMeals = baseEthnicPlan.planMeals.map((m) => {
+      const mult = portionOverrides[m.id] ?? m.portionMultiplier;
+      return {
+        ...m,
+        portionMultiplier: mult,
+        scaledCalories: Math.round(m.calories * mult),
+        scaledProtein: Math.round(m.protein * mult),
+        scaledCarbs: Math.round(m.carbs * mult),
+        scaledFat: Math.round(m.fat * mult),
+      };
+    });
+    return {
+      ...baseEthnicPlan,
+      planMeals,
+      totals: {
+        calories: planMeals.reduce((s, m) => s + m.scaledCalories, 0),
+        protein: planMeals.reduce((s, m) => s + m.scaledProtein, 0),
+        carbs: planMeals.reduce((s, m) => s + m.scaledCarbs, 0),
+        fat: planMeals.reduce((s, m) => s + m.scaledFat, 0),
+      },
+    };
+  }, [baseEthnicPlan, portionOverrides]);
 
   const groceryGroups = useMemo(
     () => generateCulturalGroceryList(ethnicPlan.planMeals, groceryDays),
@@ -565,14 +592,19 @@ export default function NutritionPage() {
                 key={meal.id}
                 className="p-3.5 sm:p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between space-y-3"
               >
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between">
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-coral-dark">
                       {meal.category}
                     </span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white border border-slate-200 text-navy font-bold">
-                      {meal.portionMultiplier}x Portion
-                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setActivePrepMeal(meal)}
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[10px] font-bold text-navy hover:border-navy transition-colors"
+                    >
+                      <ChefHat size={11} className="text-coral" />
+                      <span>Prep Guide</span>
+                    </button>
                   </div>
                   <h3 className="text-xs sm:text-sm font-black text-navy leading-snug">
                     {meal.name}
@@ -582,13 +614,37 @@ export default function NutritionPage() {
                   </p>
                 </div>
 
-                <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between text-[11px] font-mono font-bold text-slate-600">
-                  <span className={`text-navy ${edSafeMode ? "blur-sm select-none" : ""}`}>
-                    {meal.scaledCalories} kcal
-                  </span>
-                  <span>P:{meal.scaledProtein}g</span>
-                  <span>C:{meal.scaledCarbs}g</span>
-                  <span>F:{meal.scaledFat}g</span>
+                <div className="space-y-2 pt-1">
+                  {/* Per-Meal Portion Slider */}
+                  <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
+                    <span className="text-slate-500 uppercase font-bold">Portion</span>
+                    <input
+                      type="range"
+                      min={0.5}
+                      max={2}
+                      step={0.25}
+                      value={meal.portionMultiplier}
+                      onChange={(e) =>
+                        setPortionOverrides((prev) => ({
+                          ...prev,
+                          [meal.id]: parseFloat(e.target.value),
+                        }))
+                      }
+                      className="flex-1 accent-navy h-1.5 cursor-pointer"
+                    />
+                    <span className="font-bold text-navy w-9 text-right">
+                      {meal.portionMultiplier}x
+                    </span>
+                  </div>
+
+                  <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between text-[11px] font-mono font-bold text-slate-600">
+                    <span className={`text-navy ${edSafeMode ? "blur-sm select-none" : ""}`}>
+                      {meal.scaledCalories} kcal
+                    </span>
+                    <span>P:{meal.scaledProtein}g</span>
+                    <span>C:{meal.scaledCarbs}g</span>
+                    <span>F:{meal.scaledFat}g</span>
+                  </div>
                 </div>
               </div>
             ))}
@@ -930,6 +986,65 @@ export default function NutritionPage() {
           </div>
         </div>
       </div>
+      {/* Cultural Prep Guide Modal */}
+      {activePrepMeal && (() => {
+        const guide = getMealPrepGuide(activePrepMeal);
+        return (
+          <div
+            className="fixed inset-0 z-50 bg-navy-dark/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+            onClick={() => setActivePrepMeal(null)}
+          >
+            <div
+              className="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 sm:p-7 space-y-4 shadow-2xl border border-slate-200"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-coral-dark">
+                    {activePrepMeal.category} &bull; {guide.prepMins} Min Athletic Prep
+                  </span>
+                  <h3 className="text-lg font-black uppercase tracking-tight text-navy mt-0.5">
+                    {activePrepMeal.name}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActivePrepMeal(null)}
+                  className="p-2 rounded-full bg-slate-100 text-navy hover:bg-slate-200 transition-colors"
+                  aria-label="Close prep guide"
+                >
+                  <X size={16} />
+                </button>
+              </div>
+
+              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+                <span className="font-bold text-navy uppercase text-[10px] block mb-0.5">
+                  Ingredients ({activePrepMeal.portionMultiplier}x Portion)
+                </span>
+                {activePrepMeal.ingredients}
+              </div>
+
+              <ol className="space-y-2.5">
+                {guide.steps.map((step, i) => (
+                  <li key={i} className="flex items-start gap-2.5 text-xs text-navy leading-relaxed">
+                    <span className="w-5 h-5 rounded-full bg-navy text-white text-[10px] font-black flex items-center justify-center flex-shrink-0 mt-0.5">
+                      {i + 1}
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+
+              <div className="p-3 rounded-xl bg-coral/10 border border-coral/25 text-xs text-navy">
+                <span className="font-black uppercase text-[10px] text-coral-dark mr-1.5">
+                  Coach Tip:
+                </span>
+                {guide.chefTip}
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }

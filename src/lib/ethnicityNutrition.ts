@@ -660,3 +660,48 @@ export function generateCulturalGroceryList(
     .filter((g) => g.items.length > 0);
 }
 
+export interface PrepGuide {
+  prepMins: number;
+  steps: string[];
+  chefTip: string;
+}
+
+export function getMealPrepGuide(meal: EthnicMeal): PrepGuide {
+  const ingList = meal.ingredients.split(",").map((s) => s.trim()).filter(Boolean);
+  const mainProtein = ingList[0] || meal.name;
+  const baseSide = ingList[1] || "whole grains & greens";
+  const garnish = ingList.slice(2).join(", ") || "fresh herbs & spices";
+
+  if (meal.category === "Breakfast") {
+    return {
+      prepMins: 8,
+      steps: [
+        `Prep ${mainProtein} over medium-low heat in a lightly oiled non-stick pan for 3–4 minutes.`,
+        `Plate alongside ${baseSide} so complex carbs and protein digest together steadily.`,
+        `Finish with ${garnish} and serve warm.`,
+      ],
+      chefTip: "Use a measured teaspoon of oil or cooking spray to keep morning fats controlled.",
+    };
+  }
+  if (meal.category === "Snack") {
+    return {
+      prepMins: 3,
+      steps: [
+        `Portion ${mainProtein} into a bowl or shaker bottle.`,
+        `Combine with ${baseSide} and ${garnish} for sustained energy.`,
+        `Consume 45–60 minutes pre-workout or within 30 minutes post-session.`,
+      ],
+      chefTip: "Pre-portion dry ingredients into small containers for grab-and-go consistency.",
+    };
+  }
+  return {
+    prepMins: 12,
+    steps: [
+      `Season ${mainProtein} with salt, pepper, and regional spices; sear or grill 4–5 minutes per side until cooked through.`,
+      `Warm or toss ${baseSide} in the same pan to capture natural flavors without extra butter.`,
+      `Assemble bowl with ${garnish} for micronutrients and fiber.`,
+    ],
+    chefTip: "Batch-cook 3–4 portions of the protein and grain base on Sunday for 5-minute weekday assembly.",
+  };
+}
+

@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { MODULES, Exercise } from "@/lib/modules";
-import { recordCompletedModule, recordPersonalRecord } from "@/lib/storage";
+import { recordCompletedModule, recordPersonalRecord, loadProfile } from "@/lib/storage";
 import confetti from "canvas-confetti";
 import { CameraFormTracker } from "@/components/CameraFormTracker";
 import {
@@ -24,6 +24,10 @@ import {
   FastForward,
   Sparkles,
   Camera,
+  Mic,
+  MicOff,
+  Trophy,
+  Share2,
 } from "lucide-react";
 
 function speakCue(text: string) {
@@ -311,6 +315,99 @@ export default function ModulePlayerPage() {
   const [completedIds, setCompletedIds] = useState<string[]>([]);
   const [isFinished, setIsFinished] = useState(false);
   const [viewMode, setViewMode] = useState<"diagram" | "photo" | "camera">("photo");
+  const [voiceCmdActive, setVoiceCmdActive] = useState(false);
+  const [lastVoiceCmd, setLastVoiceCmd] = useState<string | null>(null);
+  const [challengeTarget, setChallengeTarget] = useState<{ name: string; reps: number } | null>(null);
+  const [sessionReps, setSessionReps] = useState(0);
+  const [copiedChallenge, setCopiedChallenge] = useState(false);
+
+  // Parse ?beat=Name:42reps challenge URL parameter
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const rawBeat = new URLSearchParams(window.location.search).get("beat");
+    if (rawBeat) {
+      const match = rawBeat.match(/^(?:([^:]+):)?(\d+)/);
+      if (match) {
+        setChallengeTarget({
+          name: decodeURIComponent(match[1] || "Friend"),
+          reps: parseInt(match[2], 10),
+        });
+      }
+    }
+  }, []);
+
+  // Hands-Free Web Speech Recognition ("Pause", "Resume", "Skip", "Next", "Camera")
+  useEffect(() => {
+    if (!voiceCmdActive || typeof window === "undefined") return;
+    const SpeechRec =
+      (window as unknown as { SpeechRecognition?: new () => unknown; webkitSpeechRecognition?: new () => unknown })
+        .SpeechRecognition ||
+      (window as unknown as { webkitSpeechRecognition?: new () => unknown }).webkitSpeechRecognition;
+
+    if (!SpeechRec) {
+      setLastVoiceCmd("Voice commands unsupported in this browser");
+      setVoiceCmdActive(false);
+      return;
+    }
+
+    const rec = new SpeechRec() as {
+      continuous: boolean;
+      interimResults: boolean;
+      lang: string;
+      onresult: (e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void;
+      onerror: () => void;
+      start: () => void;
+      stop: () => void;
+    };
+    rec.continuous = true;
+    rec.interimResults = false;
+    rec.lang = "en-US";
+
+    rec.onresult = (event) => {
+      const idx = event.results.length - 1;
+      const transcript = event.results[idx]?.[0]?.transcript?.toLowerCase().trim() || "";
+      if (!transcript) return;
+      setLastVoiceCmd(`"${transcript}"`);
+
+      if (/(pause|stop|wait)/.test(transcript)) {
+        setIsPlaying(false);
+      } else if (/(resume|play|start|go)/.test(transcript)) {
+        setIsPlaying(true);
+      } else if (/(skip|next)/.test(transcript)) {
+        handleSkip();
+      } else if (/(camera|form)/.test(transcript)) {
+        setViewMode((v) => (v === "camera" ? "photo" : "camera"));
+      }
+    };
+
+    rec.onerror = () => {
+      setVoiceCmdActive(false);
+    };
+
+    try {
+      rec.start();
+    } catch {
+      // ignore already started
+    }
+
+    return () => {
+      try {
+        rec.stop();
+      } catch {
+        // ignore
+      }
+    };
+  }, [voiceCmdActive, timerMode, currentIndex]);
+
+  const shareChallengeLink = () => {
+    if (typeof window === "undefined") return;
+    const athlete = loadProfile()?.name || "Athlete";
+    const score = Math.max(15, sessionReps || completedIds.length * 10 || 30);
+    const url = `${window.location.origin}/modules/${mod.slug}?beat=${encodeURIComponent(athlete)}:${score}reps`;
+    navigator.clipboard?.writeText(url);
+    setCopiedChallenge(true);
+    setTimeout(() => setCopiedChallenge(false), 2500);
+  };
 
   const currentExercise = exercises[currentIndex];
   const totalSeconds = timerMode === "work" ? currentExercise.durationSec : currentExercise.restSec;
@@ -467,6 +564,26 @@ export default function ModulePlayerPage() {
 
         <div className="flex items-center gap-1.5">
           <button
+            onClick={() => setVoiceCmdActive((v) => !v)}
+            className={`px-2.5 py-1.5 rounded-full border text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${
+              voiceCmdActive
+                ? "bg-emerald-500 text-white border-emerald-500 animate-pulse"
+                : "border-slate-200 text-navy bg-white hover:border-navy"
+            }`}
+            title='Hands-free voice commands: say "Pause", "Resume", or "Skip"'
+          >
+            {voiceCmdActive ? <Mic size={13} /> : <MicOff size={13} />}
+            <span className="hidden md:inline">{voiceCmdActive ? "Listening" : "Voice Cmd"}</span>
+          </button>
+          <button
+            onClick={shareChallengeLink}
+            className="px-2.5 py-1.5 rounded-full border border-slate-200 text-navy bg-white hover:border-navy text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors"
+            title="Copy Beat-My-Score challenge link"
+          >
+            <Share2 size={13} className="text-coral" />
+            <span className="hidden md:inline">{copiedChallenge ? "Copied!" : "Challenge"}</span>
+          </button>
+          <button
             onClick={() => setViewMode(viewMode === "camera" ? "photo" : "camera")}
             className={`px-3 py-1.5 rounded-full border text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors ${
               viewMode === "camera"
@@ -500,6 +617,37 @@ export default function ModulePlayerPage() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
+        {(challengeTarget || (voiceCmdActive && lastVoiceCmd)) && (
+          <div className="lg:col-span-12 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-navy text-white rounded-2xl px-4 py-3 shadow-sm">
+            {challengeTarget && (
+              <div className="flex-1 space-y-1.5">
+                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider">
+                  <span className="flex items-center gap-1.5 text-coral">
+                    <Trophy size={14} />
+                    Challenge Mode: Beat {challengeTarget.name}&apos;s {challengeTarget.reps} Reps
+                  </span>
+                  <span className="font-mono">
+                    {sessionReps} / {challengeTarget.reps}
+                  </span>
+                </div>
+                <div className="h-1.5 bg-white/15 rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-coral transition-all duration-300"
+                    style={{
+                      width: `${Math.min(100, Math.round((sessionReps / challengeTarget.reps) * 100))}%`,
+                    }}
+                  />
+                </div>
+              </div>
+            )}
+            {voiceCmdActive && (
+              <div className="text-[11px] font-mono text-emerald-300 flex items-center gap-1.5">
+                <Mic size={12} />
+                <span>Say &ldquo;Pause&rdquo;, &ldquo;Resume&rdquo;, &ldquo;Skip&rdquo; {lastVoiceCmd ? `• Heard ${lastVoiceCmd}` : ""}</span>
+              </div>
+            )}
+          </div>
+        )}
         {/* 
           LEFT / CENTER COLUMN: 
           ATHLETIC VISUALIZER & BOTTOM FLOATING WORKOUT CARD
@@ -560,6 +708,7 @@ export default function ModulePlayerPage() {
                   exercise={currentExercise}
                   onRepCounted={(r) => {
                     setPrReps(String(r));
+                    setSessionReps((prev) => prev + 1);
                     if (voiceEnabled && r % 5 === 0) {
                       speakCue(`${r} reps completed. Keep crisp form.`);
                     }
