@@ -35,7 +35,7 @@ export const MODULES: Module[] = [
     level: "Beginner",
     durationMins: 20,
     calories: 220,
-    img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Chest_Press/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -45,7 +45,7 @@ export const MODULES: Module[] = [
         reps: "15 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups_Close_and_Wide_Hand_Positions/0.jpg",
         anim: "pushup",
         cue: "Keep core tight, lower chest to floor, push smoothly.",
         desc: "Hands shoulder-width, lower chest one inch from floor."
@@ -57,7 +57,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 40,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups_Close_and_Wide_Hand_Positions/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups_Close_and_Wide_Hand_Positions/1.jpg",
         anim: "pushup",
         cue: "Control the descent, squeeze pectorals at the top.",
         desc: "Hands six inches wider than shoulders."
@@ -69,7 +69,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 40,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push-Ups_-_Close_Triceps_Position/0.jpg",
         anim: "pushup",
         cue: "Index fingers and thumbs touching. Keep elbows tracking back.",
         desc: "Form diamond shape with index and thumbs."
@@ -93,7 +93,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 40,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/1.jpg",
         anim: "pushup",
         cue: "Feet elevated, lock torso straight, press up.",
         desc: "Feet on bench, hands on floor."
@@ -105,7 +105,7 @@ export const MODULES: Module[] = [
         reps: "8 reps each side",
         durationSec: 45,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plyo_Kettlebell_Pushups/1.jpg",
         anim: "pushup",
         cue: "One hand forward, one back. Keep hips square.",
         desc: "Offset hand position to work each side."
@@ -117,7 +117,7 @@ export const MODULES: Module[] = [
         reps: "6 reps each side",
         durationSec: 45,
         restSec: 30,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chest_Push_multiple_response/0.jpg",
         anim: "pushup",
         cue: "Extend one arm wide as you descend to opposite side.",
         desc: "Wide hand placement, shift torso horizontally."
@@ -129,7 +129,7 @@ export const MODULES: Module[] = [
         reps: "8 reps",
         durationSec: 45,
         restSec: 30,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chest_Push_single_response/0.jpg",
         anim: "pushup",
         cue: "Lean shoulders past wrists before each repetition.",
         desc: "Hands turned slightly outward, forward lean."
@@ -141,7 +141,7 @@ export const MODULES: Module[] = [
         reps: "8 reps",
         durationSec: 40,
         restSec: 30,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push-Ups_With_Feet_Elevated/0.jpg",
         anim: "pushup",
         cue: "Explode off floor with maximal intent, land softly.",
         desc: "Dynamic push-up with palms leaving the floor."
@@ -169,7 +169,7 @@ export const MODULES: Module[] = [
     level: "Intermediate",
     durationMins: 22,
     calories: 230,
-    img: "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Cable_Chest_Press/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -179,7 +179,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push-Ups_With_Feet_Elevated/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push-Ups_With_Feet_Elevated/1.jpg",
         anim: "pushup",
         cue: "Elevate feet 12 inches on bench, drive upward.",
         desc: "Feet elevated, press with clavicular pectorals."
@@ -191,7 +191,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 45,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push-Ups_-_Close_Triceps_Position/1.jpg",
         anim: "pushup",
         cue: "Hips high, head descending between hands.",
         desc: "Inverted V stance focusing on vertical angle."
@@ -203,7 +203,7 @@ export const MODULES: Module[] = [
         reps: "8 reps",
         durationSec: 40,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Push-Up/0.jpg",
         anim: "pushup",
         cue: "Hands in diamond with feet elevated.",
         desc: "Intense upper chest and triceps focus."
@@ -215,7 +215,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 50,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push-Ups_With_Feet_On_An_Exercise_Ball/0.jpg",
         anim: "pushup",
         cue: "Swoop chest low to floor and arch upward.",
         desc: "Fluid dynamic dive-bomber movement."
@@ -227,7 +227,7 @@ export const MODULES: Module[] = [
         reps: "6 reps",
         durationSec: 45,
         restSec: 30,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Press/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Shoulder_Press/0.jpg",
         anim: "pushup",
         cue: "Walk feet partially up wall and press.",
         desc: "High incline loading for upper fibers."
@@ -239,7 +239,7 @@ export const MODULES: Module[] = [
         reps: "8 reps",
         durationSec: 50,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Push-Up/1.jpg",
         anim: "pushup",
         cue: "Four second lowering phase on each rep.",
         desc: "Accentuate eccentric muscle breakdown."
@@ -251,7 +251,7 @@ export const MODULES: Module[] = [
         reps: "8 reps each",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Push-Up/0.jpg",
         anim: "pushup",
         cue: "Alternate leading hand on elevated plane.",
         desc: "Unilateral leverage for upper pecs."
@@ -287,7 +287,7 @@ export const MODULES: Module[] = [
         reps: "30 sec hold",
         durationSec: 30,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Isometric_Wipers/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Isometric_Chest_Squeezes/1.jpg",
         anim: "plank",
         cue: "Hold decline angle 2 inches from floor.",
         desc: "Maximum upper chest recruitment."
@@ -303,7 +303,7 @@ export const MODULES: Module[] = [
     level: "Intermediate",
     durationMins: 25,
     calories: 240,
-    img: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -337,7 +337,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 45,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/1.jpg",
         anim: "press",
         cue: "Slight elbow bend, feel deep chest stretch.",
         desc: "Floor protects shoulders at bottom range."
@@ -409,7 +409,7 @@ export const MODULES: Module[] = [
         reps: "8 reps",
         durationSec: 55,
         restSec: 30,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Arnold_Dumbbell_Press/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
         anim: "press",
         cue: "3 seconds down, 1 second pause, explode up.",
         desc: "High tension muscle fiber recruitment."
@@ -421,7 +421,7 @@ export const MODULES: Module[] = [
         reps: "30 sec hold",
         durationSec: 30,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_One-Arm_Shoulder_Press/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Clean/0.jpg",
         anim: "press",
         cue: "Squeeze dumbbells together at chest height.",
         desc: "Finisher burning out pectoral fibers."
@@ -437,7 +437,7 @@ export const MODULES: Module[] = [
     level: "Advanced",
     durationMins: 18,
     calories: 260,
-    img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plyo_Kettlebell_Pushups/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -447,7 +447,7 @@ export const MODULES: Module[] = [
         reps: "8 reps",
         durationSec: 40,
         restSec: 30,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push-Ups_With_Feet_On_An_Exercise_Ball/1.jpg",
         anim: "pushup",
         cue: "Explode off floor, clap hands, absorb impact softly.",
         desc: "Maximal dynamic power development."
@@ -459,7 +459,7 @@ export const MODULES: Module[] = [
         reps: "8 reps",
         durationSec: 40,
         restSec: 30,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plyo_Kettlebell_Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plyo_Push-up/0.jpg",
         anim: "pushup",
         cue: "Tap chest mid-air before landing smoothly.",
         desc: "Fast-twitch fiber recruiting plyometrics."
@@ -471,7 +471,7 @@ export const MODULES: Module[] = [
         reps: "8 reps each",
         durationSec: 45,
         restSec: 30,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butt-Ups/0.jpg",
         anim: "pushup",
         cue: "Push horizontally across from side to side.",
         desc: "Frontal plane explosive chest force."
@@ -495,7 +495,7 @@ export const MODULES: Module[] = [
         reps: "6 reps each",
         durationSec: 45,
         restSec: 30,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plyo_Kettlebell_Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Arm_Push-Up/0.jpg",
         anim: "pushup",
         cue: "Explode dynamically shifting weight to one arm.",
         desc: "Develops unilateral pushing power."
@@ -507,7 +507,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 50,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plyo_Push-up/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plyo_Push-up/1.jpg",
         anim: "jump",
         cue: "Sprawl to floor, dynamic push-up, stand.",
         desc: "High-intensity athletic combo."
@@ -519,7 +519,7 @@ export const MODULES: Module[] = [
         reps: "6 reps",
         durationSec: 35,
         restSec: 30,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plyo_Kettlebell_Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push_Press/0.jpg",
         anim: "pushup",
         cue: "Diamond hand placement with explosive lockout.",
         desc: "Power through the medial triceps and inner pecs."
@@ -531,7 +531,7 @@ export const MODULES: Module[] = [
         reps: "8 reps",
         durationSec: 40,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plyo_Kettlebell_Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push-Up_Wide/0.jpg",
         anim: "pushup",
         cue: "Wide stance with powerful rebound off ground.",
         desc: "Outer chest power development."
@@ -543,7 +543,7 @@ export const MODULES: Module[] = [
         reps: "8 reps",
         durationSec: 45,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups_Close_and_Wide_Hand_Positions/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Sled_Push/0.jpg",
         anim: "pushup",
         cue: "Lift hands off floor at bottom, then press maximally.",
         desc: "Eliminates stretch reflex for pure strength."
@@ -555,7 +555,7 @@ export const MODULES: Module[] = [
         reps: "30 sec max",
         durationSec: 30,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plyo_Push-up/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Clock_Push-Up/0.jpg",
         anim: "pushup",
         cue: "Continuous explosive repetitions until set ends.",
         desc: "Ultimate explosive chest finisher."
@@ -571,7 +571,7 @@ export const MODULES: Module[] = [
     level: "Intermediate",
     durationMins: 25,
     calories: 190,
-    img: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Biceps/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -581,7 +581,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Reverse_Curl/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Biceps_Cable_Curl/0.jpg",
         anim: "curl",
         cue: "Pin elbows at ribs, supinate wrists at top.",
         desc: "Full range standing bilateral dumbbell curl."
@@ -641,7 +641,7 @@ export const MODULES: Module[] = [
         reps: "7+7+7 reps",
         durationSec: 60,
         restSec: 30,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Curl/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Full_Range-Of-Motion_Lat_Pulldown/0.jpg",
         anim: "curl",
         cue: "Seven lower half, seven upper half, seven full reps.",
         desc: "Classic partial rep protocol for blood flow."
@@ -689,7 +689,7 @@ export const MODULES: Module[] = [
         reps: "5 reps with 3s hold",
         durationSec: 45,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Alternate_Bicep_Curl/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/3_4_Sit-Up/0.jpg",
         anim: "curl",
         cue: "Pause at 90 degrees and contract maximally.",
         desc: "Pause reps focused on intentional activation."
@@ -705,7 +705,7 @@ export const MODULES: Module[] = [
     level: "Intermediate",
     durationMins: 22,
     calories: 180,
-    img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Brachialis-SMR/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -727,7 +727,7 @@ export const MODULES: Module[] = [
         reps: "10 reps each",
         durationSec: 50,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cross_Body_Hammer_Curl/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cross_Body_Hammer_Curl/1.jpg",
         anim: "curl",
         cue: "Curl across chest toward opposite collarbone.",
         desc: "Puts brachialis at maximum mechanical advantage."
@@ -751,7 +751,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Reverse_Curl/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Reverse_Curl/1.jpg",
         anim: "curl",
         cue: "Overhand palms-down grip curling upward.",
         desc: "Builds massive upper forearm thickness."
@@ -763,7 +763,7 @@ export const MODULES: Module[] = [
         reps: "40 sec hold",
         durationSec: 40,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Alternate_Bicep_Curl/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rickshaw_Carry/0.jpg",
         anim: "curl",
         cue: "Stand tall with heavy dumbbells at sides.",
         desc: "Isometric grip and forearm density."
@@ -775,7 +775,7 @@ export const MODULES: Module[] = [
         reps: "8+8 reps",
         durationSec: 50,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Alternate_Hammer_Curl/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Alternate_Hammer_Curl/1.jpg",
         anim: "curl",
         cue: "Perform 8 heavy reps then immediately lighter.",
         desc: "Drives maximum blood volume into arm."
@@ -787,7 +787,7 @@ export const MODULES: Module[] = [
         reps: "10 reps each",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Curl/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One_Arm_Dumbbell_Preacher_Curl/0.jpg",
         anim: "curl",
         cue: "Curl dumbbell across torso with thumb leading.",
         desc: "Hybrid hammer variation for arm depth."
@@ -811,7 +811,7 @@ export const MODULES: Module[] = [
         reps: "15 reps",
         durationSec: 40,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Wrist_Curl/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Wrist_Curl/1.jpg",
         anim: "curl",
         cue: "Palms up, curl wrists toward body.",
         desc: "Dedicated wrist flexion development."
@@ -823,7 +823,7 @@ export const MODULES: Module[] = [
         reps: "30 sec hold",
         durationSec: 30,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Isometric_Wipers/0.jpg",
         anim: "curl",
         cue: "Hold dumbbells at 90 degree elbow bend.",
         desc: "Deep static fatigue for brachialis fibers."
@@ -839,7 +839,7 @@ export const MODULES: Module[] = [
     level: "Advanced",
     durationMins: 24,
     calories: 195,
-    img: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bicep_Curl/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -861,7 +861,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Alternate_Hammer_Curl/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Hammer_Curls/0.jpg",
         anim: "curl",
         cue: "Neutral grip while seated on 45 deg incline.",
         desc: "Long head stretch under neutral grip tension."
@@ -873,7 +873,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bicep_Curl/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bicep_Curl/1.jpg",
         anim: "curl",
         cue: "Hold single dumbbell head with both palms flat.",
         desc: "Forces maximal peak bicep contraction."
@@ -909,7 +909,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Curl/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Alternate_Incline_Dumbbell_Curl/0.jpg",
         anim: "curl",
         cue: "Hold dumbbells with pinkies against inner plate.",
         desc: "Loads wrist supination for bicep growth."
@@ -921,7 +921,7 @@ export const MODULES: Module[] = [
         reps: "8 reps",
         durationSec: 50,
         restSec: 30,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Curl/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Prone_Incline_Curl/0.jpg",
         anim: "curl",
         cue: "Lower weights over 4 seconds on each rep.",
         desc: "Eccentric overload on the stretched long head."
@@ -933,7 +933,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Dumbbell_Curl/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Dumbbell_Inner_Biceps_Curl/0.jpg",
         anim: "curl",
         cue: "Angle dumbbells outward away from body.",
         desc: "Biases inner bicep short head."
@@ -945,7 +945,7 @@ export const MODULES: Module[] = [
         reps: "8 reps each",
         durationSec: 50,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Curl/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Inner_Biceps_Curl/0.jpg",
         anim: "curl",
         cue: "Alternate arms with absolute zero torso swing.",
         desc: "Unilateral precision curling."
@@ -957,7 +957,7 @@ export const MODULES: Module[] = [
         reps: "30 sec hold",
         durationSec: 30,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Alternate_Bicep_Curl/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Long_Jump/0.jpg",
         anim: "curl",
         cue: "Hold at peak contraction point with wrists supinated.",
         desc: "Finish set with maximal muscle burnout."
@@ -973,7 +973,7 @@ export const MODULES: Module[] = [
     level: "Beginner",
     durationMins: 18,
     calories: 170,
-    img: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Machine_Bicep_Curl/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -983,7 +983,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Alternate_Bicep_Curl/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Upper_Back-Leg_Grab/0.jpg",
         anim: "curl",
         cue: "Grip doorframe with palms facing you, pull chest in.",
         desc: "Bodyweight bicep curl mechanics."
@@ -995,7 +995,7 @@ export const MODULES: Module[] = [
         reps: "5 pulls x 6s",
         durationSec: 45,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Alternate_Bicep_Curl/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Clean_Pull/0.jpg",
         anim: "curl",
         cue: "Stand on towel, pull upward with 100% intent.",
         desc: "Isometric arm recruitment against immovable towel."
@@ -1007,7 +1007,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 45,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inverted_Row/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inverted_Row/1.jpg",
         anim: "curl",
         cue: "Lie under sturdy table, supinated grip, pull chest.",
         desc: "Calisthenic bicep builder using furniture."
@@ -1043,7 +1043,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 40,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Alternate_Bicep_Curl/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Platform_Hamstring_Slides/0.jpg",
         anim: "curl",
         cue: "Back to wall, slide forearms upward under tension.",
         desc: "Bicep and shoulder mobility combo."
@@ -1055,7 +1055,7 @@ export const MODULES: Module[] = [
         reps: "25 sec hold",
         durationSec: 25,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Alternate_Bicep_Curl/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Elbow_Circles/0.jpg",
         anim: "curl",
         cue: "Hold at top of row with chest touching table.",
         desc: "Static isometric bicep tension."
@@ -1091,7 +1091,7 @@ export const MODULES: Module[] = [
         reps: "30 sec hold",
         durationSec: 30,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Alternate_Bicep_Curl/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Flyes/0.jpg",
         anim: "curl",
         cue: "Hold neutral towel grip pulling upward maximally.",
         desc: "Arm finisher requiring zero weights."
@@ -1107,7 +1107,7 @@ export const MODULES: Module[] = [
     level: "Intermediate",
     durationMins: 22,
     calories: 200,
-    img: "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Overhead_Triceps/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -1117,7 +1117,7 @@ export const MODULES: Module[] = [
         reps: "15 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bench_Dips/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bench_Dips/1.jpg",
         anim: "dip",
         cue: "Keep elbows tracked backwards, descend to 90 degrees.",
         desc: "Hands on bench edge, legs forward, press to lockout."
@@ -1177,7 +1177,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 40,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head/1.jpg",
         anim: "pushup",
         cue: "Press directly through palms to full elbow extension.",
         desc: "Diamond hand placement with focused elbow lockout."
@@ -1189,7 +1189,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 45,
         restSec: 30,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Parallel_Bar_Dip/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_EZ_Bar_Triceps_Extension/0.jpg",
         anim: "dip",
         cue: "Maintain upright torso angle to prioritize triceps.",
         desc: "Bodyweight dip on parallel bars with upright posture."
@@ -1225,7 +1225,7 @@ export const MODULES: Module[] = [
         reps: "30 sec hold",
         durationSec: 30,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Isometric_Wipers/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
         anim: "dip",
         cue: "Lock arms completely straight, active shoulders.",
         desc: "Static support hold at top of dip position."
@@ -1241,7 +1241,7 @@ export const MODULES: Module[] = [
     level: "Intermediate",
     durationMins: 20,
     calories: 185,
-    img: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -1251,7 +1251,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Arnold_Dumbbell_Press/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Overhead_Stretch/0.jpg",
         anim: "press",
         cue: "Lower dumbbell deeply behind head, extend up.",
         desc: "Loads triceps long head at maximal stretch."
@@ -1299,7 +1299,7 @@ export const MODULES: Module[] = [
         reps: "30 sec hold",
         durationSec: 30,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Overhead_Triceps/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Stretch/0.jpg",
         anim: "press",
         cue: "Hold dumbbell at bottom stretch point.",
         desc: "Loads connective tissue and triggers hypertrophy."
@@ -1347,7 +1347,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 45,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Close-Grip_Bench_To_Skull_Crusher/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Dumbbell_Triceps_Extension/1.jpg",
         anim: "press",
         cue: "Decline angle increases range of motion.",
         desc: "Loaded elbow extension past the head."
@@ -1359,7 +1359,7 @@ export const MODULES: Module[] = [
         reps: "30 sec hold",
         durationSec: 30,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Overhead_Triceps/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dips_-_Triceps_Version/0.jpg",
         anim: "press",
         cue: "Extend arms overhead and squeeze triceps maximally.",
         desc: "Complete fatigue of all 3 tricep heads."
@@ -1375,7 +1375,7 @@ export const MODULES: Module[] = [
     level: "Advanced",
     durationMins: 20,
     calories: 210,
-    img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Close-Grip_Barbell_Triceps_Press_To_Chin/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -1385,7 +1385,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Push-Up_Close-Grip/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Push-Up_Close-Grip/1.jpg",
         anim: "pushup",
         cue: "Hands 6 inches apart, elbows track backward.",
         desc: "Dense tricep loading with bodyweight."
@@ -1397,7 +1397,7 @@ export const MODULES: Module[] = [
         reps: "8 reps",
         durationSec: 40,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Step_Ups/0.jpg",
         anim: "pushup",
         cue: "Forearms on ground, press through palms to lock.",
         desc: "Pure bodyweight tricep skull crusher."
@@ -1409,7 +1409,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push-Ups_With_Feet_Elevated/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Weighted_Bench_Dip/0.jpg",
         anim: "dip",
         cue: "Elevate feet on secondary bench, dip deep.",
         desc: "Increases percentage of bodyweight on triceps."
@@ -1421,7 +1421,7 @@ export const MODULES: Module[] = [
         reps: "8 reps (2s pause)",
         durationSec: 45,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Suspended_Push-Up/0.jpg",
         anim: "pushup",
         cue: "Pause at bottom before explosive lockout.",
         desc: "Builds starting strength and lockout."
@@ -1433,7 +1433,7 @@ export const MODULES: Module[] = [
         reps: "6 reps",
         durationSec: 45,
         restSec: 30,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Anterior_Tibialis-SMR/0.jpg",
         anim: "pushup",
         cue: "Shift from plank on forearms to push-up position.",
         desc: "Elite gymnastics tricep movement."
@@ -1445,7 +1445,7 @@ export const MODULES: Module[] = [
         reps: "20 reps",
         durationSec: 45,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Narrow_Stance_Squats/0.jpg",
         anim: "pushup",
         cue: "Fast cadence close-grip reps against wall.",
         desc: "Flushes arms with metabolic blood flow."
@@ -1457,7 +1457,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 40,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Push-Up_Close-Grip/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Push-Up_Reverse_Grip/0.jpg",
         anim: "pushup",
         cue: "Hands close on elevated bench, press out.",
         desc: "Controlled triceps extension."
@@ -1469,7 +1469,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dips_-_Triceps_Version/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_One_Arm_Tricep_Extension/0.jpg",
         anim: "dip",
         cue: "Perform dip, step hands across bench.",
         desc: "Dynamic stabilization under load."
@@ -1481,7 +1481,7 @@ export const MODULES: Module[] = [
         reps: "6 reps each",
         durationSec: 45,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Step_Ups/0.jpg",
         anim: "pushup",
         cue: "Extend non-working arm, lock out with working arm.",
         desc: "Unilateral bodyweight tricep mastery."
@@ -1493,7 +1493,7 @@ export const MODULES: Module[] = [
         reps: "35 sec hold",
         durationSec: 35,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dips_-_Triceps_Version/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_One_Arm_Tricep_Extension/1.jpg",
         anim: "dip",
         cue: "Hold top lockout with chest proud and arms locked.",
         desc: "Complete muscular burnout."
@@ -1509,7 +1509,7 @@ export const MODULES: Module[] = [
     level: "Intermediate",
     durationMins: 22,
     calories: 190,
-    img: "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Skull_Crusher/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -1519,7 +1519,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Skull_Crusher/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Lying_Pronation/0.jpg",
         anim: "press",
         cue: "Lower dumbbells beside ears, extend to vertical.",
         desc: "Benchmark elbow extension exercise."
@@ -1531,7 +1531,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Skull_Crusher/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Floor_Press/0.jpg",
         anim: "press",
         cue: "Touch floor gently with dumbbell heads, press up.",
         desc: "Floor prevents hyperextension and cheating."
@@ -1543,7 +1543,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press_with_Neutral_Grip/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press_with_Neutral_Grip/1.jpg",
         anim: "press",
         cue: "Elbows tucked to ribs, press straight up.",
         desc: "Compound tricep pressing exercise."
@@ -1555,7 +1555,7 @@ export const MODULES: Module[] = [
         reps: "10 reps each",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press_with_Neutral_Grip/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench/0.jpg",
         anim: "press",
         cue: "Squeeze for 2 seconds at full rear lockout.",
         desc: "Peak contraction for the lateral tricep horse shoe."
@@ -1567,7 +1567,7 @@ export const MODULES: Module[] = [
         reps: "10 reps each",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Dumbbell_Triceps_Extension/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Dumbbell_Tricep_Extension/0.jpg",
         anim: "press",
         cue: "Lower dumbbell across face toward opposite ear.",
         desc: "Hits the medial tricep head from across."
@@ -1579,7 +1579,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 50,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Dumbbell_Tricep_Extension/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Dumbbell_Tricep_Extension/1.jpg",
         anim: "press",
         cue: "Roll shoulders back then extend forearms.",
         desc: "Powerlifter favorite for building heavy lockout."
@@ -1591,7 +1591,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Dumbbell_Press/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Dumbbell_Press/1.jpg",
         anim: "press",
         cue: "Press dumbbells together from floor position.",
         desc: "Zero leg drive, pure tricep pressing power."
@@ -1615,7 +1615,7 @@ export const MODULES: Module[] = [
         reps: "8 reps",
         durationSec: 50,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Skull_Crusher/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Skull_Crusher/1.jpg",
         anim: "press",
         cue: "Four seconds lowering dumbbells to ears.",
         desc: "Maximal mechanical breakdown for arm growth."
@@ -1643,7 +1643,7 @@ export const MODULES: Module[] = [
     level: "Intermediate",
     durationMins: 25,
     calories: 220,
-    img: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Overhead_Shoulder_Press/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -1653,7 +1653,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 50,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Press/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Press/1.jpg",
         anim: "press",
         cue: "Stand tall, core braced, press overhead.",
         desc: "Foundational shoulder pressing movement."
@@ -1665,7 +1665,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 50,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Arnold_Dumbbell_Press/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Arnold_Dumbbell_Press/1.jpg",
         anim: "press",
         cue: "Rotate palms from facing you to facing outward.",
         desc: "Classic rotational delt mass builder."
@@ -1689,7 +1689,7 @@ export const MODULES: Module[] = [
         reps: "8 reps",
         durationSec: 45,
         restSec: 30,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push_Press/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push_Press/1.jpg",
         anim: "press",
         cue: "Slight knee dip to accelerate dumbbells overhead.",
         desc: "Develops athletic vertical power."
@@ -1701,7 +1701,7 @@ export const MODULES: Module[] = [
         reps: "8 reps each",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_One-Arm_Shoulder_Press/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One_Arm_Dumbbell_Bench_Press/0.jpg",
         anim: "press",
         cue: "Press one dumbbell while bracing oblique core.",
         desc: "Fixes shoulder strength imbalances."
@@ -1713,7 +1713,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press_with_Neutral_Grip/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Shoulder_Press/0.jpg",
         anim: "press",
         cue: "Palms facing in, press straight overhead.",
         desc: "Reduces shoulder impingement risk."
@@ -1725,7 +1725,7 @@ export const MODULES: Module[] = [
         reps: "8 reps each",
         durationSec: 45,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Arnold_Dumbbell_Press/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Push-Up_off_of_a_Dumbbell/0.jpg",
         anim: "press",
         cue: "Balance dumbbell upside down while pressing.",
         desc: "Demands elite stabilization and grip."
@@ -1737,7 +1737,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Squat/0.jpg",
         anim: "pushup",
         cue: "Inverted V stance pressing down and up.",
         desc: "Bodyweight complement to dumbbell pressing."
@@ -1749,7 +1749,7 @@ export const MODULES: Module[] = [
         reps: "8 reps",
         durationSec: 50,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Overhead_Shoulder_Press/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Overhead_Shoulder_Press/1.jpg",
         anim: "press",
         cue: "3 seconds lowering phase on every rep.",
         desc: "Maximizes shoulder fiber recruitment."
@@ -1777,7 +1777,7 @@ export const MODULES: Module[] = [
     level: "Intermediate",
     durationMins: 20,
     calories: 175,
-    img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Alternating_Deltoid_Raise/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -1799,7 +1799,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Seated_Lateral_Raise/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Side_Lateral_Raise/0.jpg",
         anim: "press",
         cue: "Sitting down removes hip swing completely.",
         desc: "Strict isolation for lateral shoulder width."
@@ -1859,7 +1859,7 @@ export const MODULES: Module[] = [
         reps: "7+7+7 reps",
         durationSec: 55,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Lateral_Raise/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Shoulder_Raise/0.jpg",
         anim: "press",
         cue: "7 lower, 7 upper, 7 full range reps.",
         desc: "Pumps maximum blood into lateral delts."
@@ -1871,7 +1871,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 40,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Lateral_Raise/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Seated_Lateral_Raise/0.jpg",
         anim: "press",
         cue: "Pour the water slightly at top of raise.",
         desc: "Maximizes lateral head recruitment."
@@ -1883,7 +1883,7 @@ export const MODULES: Module[] = [
         reps: "8 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Lateral_Raise/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Shoulder_Raise/1.jpg",
         anim: "press",
         cue: "Explode up, take 4 seconds to lower.",
         desc: "Increases muscle fiber micro-damage."
@@ -1895,7 +1895,7 @@ export const MODULES: Module[] = [
         reps: "30 sec hold",
         durationSec: 30,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Lateral_Raise/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Incline_Shoulder_Raise/0.jpg",
         anim: "press",
         cue: "Hold dumbbells parallel to floor at shoulder height.",
         desc: "Final burnout for shoulder width."
@@ -1911,7 +1911,7 @@ export const MODULES: Module[] = [
     level: "Beginner",
     durationMins: 18,
     calories: 160,
-    img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Front_Deltoid/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -1981,7 +1981,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 45,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_One-Arm_Shoulder_Press/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Linear_Acceleration_Wall_Drill/0.jpg",
         anim: "press",
         cue: "Slide arms up wall keeping elbows touching.",
         desc: "Restores full overhead shoulder mobility."
@@ -1993,7 +1993,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Upper_Back_Stretch/1.jpg",
         anim: "plank",
         cue: "Lie on belly, circle hands to lower back.",
         desc: "Strengthens entire posterior shoulder girdle."
@@ -2045,7 +2045,7 @@ export const MODULES: Module[] = [
     level: "Advanced",
     durationMins: 22,
     calories: 230,
-    img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Handstand_Push-Ups/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -2055,7 +2055,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hanging_Pike/0.jpg",
         anim: "pushup",
         cue: "Inverted V position, lower crown of head.",
         desc: "Foundational bodyweight shoulder press."
@@ -2067,7 +2067,7 @@ export const MODULES: Module[] = [
         reps: "8 reps",
         durationSec: 45,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push-Ups_With_Feet_Elevated/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Keg_Load/0.jpg",
         anim: "pushup",
         cue: "Feet on bench to place more weight on shoulders.",
         desc: "Intermediate progression to handstand push-up."
@@ -2079,7 +2079,7 @@ export const MODULES: Module[] = [
         reps: "30 sec hold",
         durationSec: 30,
         restSec: 30,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Shoulder_Circles/0.jpg",
         anim: "plank",
         cue: "Kick up against wall, press through shoulders.",
         desc: "Builds overhead support capacity."
@@ -2091,7 +2091,7 @@ export const MODULES: Module[] = [
         reps: "5 reps",
         durationSec: 50,
         restSec: 35,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chest_Push_from_3_point_stance/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Monster_Walk/0.jpg",
         anim: "pushup",
         cue: "Walk feet up wall, perform partial press.",
         desc: "Advanced vertical bodyweight pressing."
@@ -2103,7 +2103,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Shoulder_Press/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Shoulder_Press/0.jpg",
         anim: "pushup",
         cue: "In bear crawl stance, press through delts.",
         desc: "Builds scapular control and shoulder mass."
@@ -2115,7 +2115,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Shoulder_Stretch/0.jpg",
         anim: "pushup",
         cue: "Forearms on floor in pike, press forward.",
         desc: "Combines shoulder flexibility and strength."
@@ -2127,7 +2127,7 @@ export const MODULES: Module[] = [
         reps: "5 reps",
         durationSec: 45,
         restSec: 35,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Handstand_Push-Ups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Handstand_Push-Ups/1.jpg",
         anim: "pushup",
         cue: "Slowly lower from handstand over 5 seconds.",
         desc: "Builds the raw strength for full HSPU."
@@ -2139,7 +2139,7 @@ export const MODULES: Module[] = [
         reps: "8 reps",
         durationSec: 45,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push_Up_to_Side_Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push_Up_to_Side_Plank/1.jpg",
         anim: "pushup",
         cue: "Pike push-up, then glide into high plank.",
         desc: "Transfers force between vertical and horizontal."
@@ -2151,7 +2151,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 40,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chest_Push_from_3_point_stance/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Shrugs/0.jpg",
         anim: "pushup",
         cue: "Arms straight, shrug shoulders toward ears.",
         desc: "Strengthens upper traps for overhead lock."
@@ -2163,7 +2163,7 @@ export const MODULES: Module[] = [
         reps: "30 sec hold",
         durationSec: 30,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inverted_Row_with_Straps/0.jpg",
         anim: "plank",
         cue: "Lock out arms against wall with maximum tension.",
         desc: "Ultimate bodyweight shoulder test."
@@ -2179,7 +2179,7 @@ export const MODULES: Module[] = [
     level: "Beginner",
     durationMins: 20,
     calories: 190,
-    img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inverted_Row/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -2189,7 +2189,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inverted_Row/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Latissimus_Dorsi-SMR/0.jpg",
         anim: "curl",
         cue: "Under sturdy table, pull chest to tabletop.",
         desc: "Bodyweight horizontal pulling benchmark."
@@ -2213,7 +2213,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Alternate_Bicep_Curl/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Mid_Row/0.jpg",
         anim: "curl",
         cue: "Wrap towel around anchor, pull chest forward.",
         desc: "Adjustable resistance horizontal row."
@@ -2249,7 +2249,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 45,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inverted_Row/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Rear_Pull-Up/0.jpg",
         anim: "curl",
         cue: "Wide hand placement on bar or table.",
         desc: "Builds upper back width."
@@ -2261,7 +2261,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inverted_Row/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inverted_Row_with_Straps/1.jpg",
         anim: "curl",
         cue: "Supinated grip pulling to lower ribcage.",
         desc: "Bicep and lower lat recruitment."
@@ -2273,7 +2273,7 @@ export const MODULES: Module[] = [
         reps: "15 reps",
         durationSec: 40,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Floor_Press/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Alternating_Floor_Press/0.jpg",
         anim: "plank",
         cue: "Pinch shoulder blades together on back.",
         desc: "Foundation of healthy pulling mechanics."
@@ -2285,7 +2285,7 @@ export const MODULES: Module[] = [
         reps: "25 sec hold",
         durationSec: 25,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Alternate_Bicep_Curl/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Isometric_Neck_Exercise_-_Front_And_Back/0.jpg",
         anim: "curl",
         cue: "Hold chest glued to table under tension.",
         desc: "Static back and grip burnout."
@@ -2297,7 +2297,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 40,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chain_Handle_Extension/0.jpg",
         anim: "plank",
         cue: "Arch upper torso off floor, pause 2 seconds.",
         desc: "Strengthens entire back against slouching."
@@ -2313,7 +2313,7 @@ export const MODULES: Module[] = [
     level: "Intermediate",
     durationMins: 25,
     calories: 230,
-    img: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Upper_Back_Stretch/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -2359,7 +2359,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 45,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent-Arm_Dumbbell_Pullover/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Straight-Arm_Dumbbell_Pullover/0.jpg",
         anim: "press",
         cue: "Reach dumbbell back overhead feeling lat stretch.",
         desc: "Deep stretch for the latissimus dorsi."
@@ -2371,7 +2371,7 @@ export const MODULES: Module[] = [
         reps: "10 reps each",
         durationSec: 45,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inverted_Row/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Shotgun_Row/0.jpg",
         anim: "curl",
         cue: "Overhand elbow flare row pulling wide.",
         desc: "Targets upper lats and teres major."
@@ -2395,7 +2395,7 @@ export const MODULES: Module[] = [
         reps: "8 reps each",
         durationSec: 50,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push_Up_to_Side_Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Alternating_Renegade_Row/0.jpg",
         anim: "pushup",
         cue: "Row dumbbell while holding push-up plank.",
         desc: "Bracing core while rowing with lats."
@@ -2407,7 +2407,7 @@ export const MODULES: Module[] = [
         reps: "15 reps",
         durationSec: 40,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press_with_Neutral_Grip/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Flyes_-_With_A_Twist/0.jpg",
         anim: "press",
         cue: "Shrug dumbbells to ears, hold 2 seconds.",
         desc: "Trapezius development and neck stability."
@@ -2419,7 +2419,7 @@ export const MODULES: Module[] = [
         reps: "8 reps each",
         durationSec: 45,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Incline_Row/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Upright_Row/0.jpg",
         anim: "curl",
         cue: "Rest dumbbell on floor between every rep.",
         desc: "Forces full muscle contraction from dead stop."
@@ -2431,7 +2431,7 @@ export const MODULES: Module[] = [
         reps: "30 sec hold",
         durationSec: 30,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Incline_Row/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Incline_Row/1.jpg",
         anim: "curl",
         cue: "Hold row at top contraction squeezing lats.",
         desc: "Final back burnout."
@@ -2447,7 +2447,7 @@ export const MODULES: Module[] = [
     level: "Intermediate",
     durationMins: 22,
     calories: 200,
-    img: "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Scapular_Pull-Up/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -2457,7 +2457,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Scapular_Pull-Up/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Weighted_Pull_Ups/0.jpg",
         anim: "curl",
         cue: "Arms straight, pull shoulder blades down.",
         desc: "Activates lower traps and lats for pull-ups."
@@ -2469,7 +2469,7 @@ export const MODULES: Module[] = [
         reps: "40 sec hold",
         durationSec: 40,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dead_Bug/0.jpg",
         anim: "plank",
         cue: "Hang freely from bar, decompress spine.",
         desc: "Stretches shoulders and strengthens grip."
@@ -2481,7 +2481,7 @@ export const MODULES: Module[] = [
         reps: "5 reps (5s down)",
         durationSec: 50,
         restSec: 30,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Weighted_Pull_Ups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rocky_Pull-Ups_Pulldowns/0.jpg",
         anim: "curl",
         cue: "Jump to top of bar, lower down over 5s.",
         desc: "The fastest route to achieving first pull-up."
@@ -2493,7 +2493,7 @@ export const MODULES: Module[] = [
         reps: "25 sec hold",
         durationSec: 25,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Alternate_Bicep_Curl/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Upper_Back-Leg_Grab/1.jpg",
         anim: "curl",
         cue: "Hold chin above bar with maximum tension.",
         desc: "Builds top-range pulling strength."
@@ -2505,7 +2505,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Weighted_Pull_Ups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Weighted_Pull_Ups/1.jpg",
         anim: "curl",
         cue: "Bar at waist height, pull chest to bar.",
         desc: "Scalable bodyweight pulling angle."
@@ -2517,7 +2517,7 @@ export const MODULES: Module[] = [
         reps: "6 reps each",
         durationSec: 45,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Weighted_Pull_Ups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rocky_Pull-Ups_Pulldowns/1.jpg",
         anim: "curl",
         cue: "Hands in tandem along bar, alternate head sides.",
         desc: "Hits arms and upper back uniquely."
@@ -2553,7 +2553,7 @@ export const MODULES: Module[] = [
         reps: "25 sec hold",
         durationSec: 25,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Rear_Pull-Up/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Rear_Pull-Up/1.jpg",
         anim: "curl",
         cue: "Hang holding towels draped over bar.",
         desc: "Crushes grip strength while loading lats."
@@ -2565,7 +2565,7 @@ export const MODULES: Module[] = [
         reps: "20 sec hold",
         durationSec: 20,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Scapular_Pull-Up/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Assisted_Pull-Up/0.jpg",
         anim: "curl",
         cue: "Hold chin over bar until final second.",
         desc: "Exhausts every pulling motor unit."
@@ -2581,7 +2581,7 @@ export const MODULES: Module[] = [
     level: "Beginner",
     durationMins: 18,
     calories: 165,
-    img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Spinal_Stretch/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -2591,7 +2591,7 @@ export const MODULES: Module[] = [
         reps: "10 reps (3s hold)",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Superman/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Superman/1.jpg",
         anim: "plank",
         cue: "Lift arms and legs, hold like soaring in flight.",
         desc: "Builds strong spinal erectors."
@@ -2603,7 +2603,7 @@ export const MODULES: Module[] = [
         reps: "10 reps each",
         durationSec: 50,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cross-Body_Crunch/1.jpg",
         anim: "plank",
         cue: "Reach opposite arm and leg straight out.",
         desc: "Stabilizes spine without lumbar flexion."
@@ -2639,7 +2639,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Raise/0.jpg",
         anim: "plank",
         cue: "Form letters Y, T, W with arms on floor.",
         desc: "Complete bulletproofing for back posture."
@@ -2663,7 +2663,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Crunch/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lower_Back-SMR/0.jpg",
         anim: "plank",
         cue: "Lie on bench, lift legs behind you.",
         desc: "Safe decompression and lumbar strength."
@@ -2675,7 +2675,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 40,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cat_Stretch/0.jpg",
         anim: "plank",
         cue: "Alternate flexing and extending spine gently.",
         desc: "Restores fluid movement through vertebrae."
@@ -2687,7 +2687,7 @@ export const MODULES: Module[] = [
         reps: "8 reps each",
         durationSec: 40,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wrist_Rotations_with_Straight_Bar/0.jpg",
         anim: "plank",
         cue: "Hand on head, rotate elbow to ceiling.",
         desc: "Mobilizes mid-back to unload lumbar."
@@ -2699,7 +2699,7 @@ export const MODULES: Module[] = [
         reps: "30 sec hold",
         durationSec: 30,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chain_Press/0.jpg",
         anim: "plank",
         cue: "Heels on ground, hips pressed high.",
         desc: "Antidote to sitting all day."
@@ -2715,7 +2715,7 @@ export const MODULES: Module[] = [
     level: "Intermediate",
     durationMins: 28,
     calories: 280,
-    img: "https://images.unsplash.com/photo-1434682966998-f22ad47bfa8f?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Body-Up/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -2725,7 +2725,7 @@ export const MODULES: Module[] = [
         reps: "20 reps",
         durationSec: 50,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Squat/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Squat/1.jpg",
         anim: "squat",
         cue: "Keep chest tall, descend below parallel.",
         desc: "Full depth bodyweight squat mechanics."
@@ -2749,7 +2749,7 @@ export const MODULES: Module[] = [
         reps: "6 reps each",
         durationSec: 60,
         restSec: 30,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_Pistol_Squat/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Leg_Hop_Progression/0.jpg",
         anim: "squat",
         cue: "Balance on single leg, descend controlled.",
         desc: "Unassisted single-leg pistol squat."
@@ -2785,7 +2785,7 @@ export const MODULES: Module[] = [
         reps: "45 sec hold",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Sit-Up/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Quadriceps-SMR/0.jpg",
         anim: "squat",
         cue: "Thighs parallel to floor, back flat to wall.",
         desc: "Isometric 90 degree wall sit hold."
@@ -2849,7 +2849,7 @@ export const MODULES: Module[] = [
     level: "Advanced",
     durationMins: 26,
     calories: 270,
-    img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Suspended_Split_Squat/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -2871,7 +2871,7 @@ export const MODULES: Module[] = [
         reps: "8 reps each",
         durationSec: 55,
         restSec: 30,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Suspended_Split_Squat/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Side_Split_Squat/0.jpg",
         anim: "lunge",
         cue: "Full rep down, halfway up, down, all the way up.",
         desc: "Punishing quadriceps fatigue."
@@ -2919,7 +2919,7 @@ export const MODULES: Module[] = [
         reps: "10 reps each",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Step_Ups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Step_Ups/1.jpg",
         anim: "lunge",
         cue: "Step onto bench driving through lead heel.",
         desc: "Mimics athletic sprinting triple extension."
@@ -2931,7 +2931,7 @@ export const MODULES: Module[] = [
         reps: "8 reps each",
         durationSec: 50,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Suspended_Split_Squat/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Suspended_Split_Squat/1.jpg",
         anim: "lunge",
         cue: "3 seconds down, 1 second pause at bottom.",
         desc: "Heavy eccentric stimulus."
@@ -2943,7 +2943,7 @@ export const MODULES: Module[] = [
         reps: "8 reps each",
         durationSec: 40,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Squat/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Split_Jump/0.jpg",
         anim: "jump",
         cue: "Explode out of split stance into air.",
         desc: "Converts strength into athletic power."
@@ -2955,7 +2955,7 @@ export const MODULES: Module[] = [
         reps: "30 sec each",
         durationSec: 30,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Suspended_Split_Squat/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Single-Leg_Split_Squat/0.jpg",
         anim: "lunge",
         cue: "Hold knee 1 inch off floor.",
         desc: "Tests pain tolerance and endurance."
@@ -2967,7 +2967,7 @@ export const MODULES: Module[] = [
         reps: "20 total steps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Walking_Lunge/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Walking_Lunge/0.jpg",
         anim: "lunge",
         cue: "Continuous walking lunges until completion.",
         desc: "Finishes legs completely."
@@ -2983,7 +2983,7 @@ export const MODULES: Module[] = [
     level: "Advanced",
     durationMins: 24,
     calories: 250,
-    img: "https://images.unsplash.com/photo-1434682966998-f22ad47bfa8f?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_Pistol_Squat/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -2993,7 +2993,7 @@ export const MODULES: Module[] = [
         reps: "8 reps each",
         durationSec: 50,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Box_Squat/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Leg_High_Box_Squat/0.jpg",
         anim: "squat",
         cue: "Sit to bench on one leg and stand back up.",
         desc: "Builds neural pathway for full pistol."
@@ -3005,7 +3005,7 @@ export const MODULES: Module[] = [
         reps: "6 reps each",
         durationSec: 50,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_Pistol_Squat/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Pistol_Squat/0.jpg",
         anim: "squat",
         cue: "Elevate heel on small block to descend deeper.",
         desc: "Enables full depth despite tight calves."
@@ -3017,7 +3017,7 @@ export const MODULES: Module[] = [
         reps: "5 reps each",
         durationSec: 50,
         restSec: 30,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Full_Squat/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Leg_High_Box_Squat/1.jpg",
         anim: "squat",
         cue: "Extend one leg forward, squat to bottom on other.",
         desc: "The ultimate calisthenic leg feat."
@@ -3029,7 +3029,7 @@ export const MODULES: Module[] = [
         reps: "8 reps each",
         durationSec: 50,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Squat/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Box_Squat/0.jpg",
         anim: "squat",
         cue: "Shift weight to side in deep lateral squat.",
         desc: "Opens hips and strengthens adductors."
@@ -3041,7 +3041,7 @@ export const MODULES: Module[] = [
         reps: "8 reps each",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Squat/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chair_Squat/0.jpg",
         anim: "lunge",
         cue: "Squat on one leg tapping back knee behind you.",
         desc: "Excellent glute and quad developer."
@@ -3053,7 +3053,7 @@ export const MODULES: Module[] = [
         reps: "15 reps each",
         durationSec: 40,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Leg_Leg_Extension/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Leg_Lateral_Hop/0.jpg",
         anim: "calf",
         cue: "Raise up on single ball of foot on ledge.",
         desc: "Essential ankle resilience for pistols."
@@ -3065,7 +3065,7 @@ export const MODULES: Module[] = [
         reps: "20 reps",
         durationSec: 35,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Anterior_Tibialis-SMR/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Anterior_Tibialis-SMR/1.jpg",
         anim: "calf",
         cue: "Heels on ground, flex toes up to shins.",
         desc: "Protects knees and prevents shin splints."
@@ -3089,7 +3089,7 @@ export const MODULES: Module[] = [
         reps: "20 sec each",
         durationSec: 20,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_Pistol_Squat/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_Pistol_Squat/1.jpg",
         anim: "squat",
         cue: "Hold lowest position of single-leg squat.",
         desc: "Demands active hip flexor compression."
@@ -3101,7 +3101,7 @@ export const MODULES: Module[] = [
         reps: "10 hops each",
         durationSec: 35,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Leg_Leg_Extension/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Leg_Leg_Extension/1.jpg",
         anim: "jump",
         cue: "Hop continuously on single foot for height.",
         desc: "Elastic leg power finisher."
@@ -3117,7 +3117,7 @@ export const MODULES: Module[] = [
     level: "Intermediate",
     durationMins: 22,
     calories: 220,
-    img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/90_90_Hamstring/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -3127,7 +3127,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 50,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Romanian_Deadlift/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Romanian_Deadlift/1.jpg",
         anim: "squat",
         cue: "Push hips backward with soft knees, feel stretch.",
         desc: "Foundational hip hinge movement."
@@ -3139,7 +3139,7 @@ export const MODULES: Module[] = [
         reps: "10 reps each",
         durationSec: 50,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Leg_Leg_Extension/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single_Dumbbell_Raise/0.jpg",
         anim: "lunge",
         cue: "Balance on one foot, hinge back flat.",
         desc: "Fixes hamstring asymmetries and balance."
@@ -3163,7 +3163,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Glute_Bridge/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Glute_Bridge/1.jpg",
         anim: "plank",
         cue: "From bridge, take small steps out and back.",
         desc: "Intense bicep femoris burnout."
@@ -3187,7 +3187,7 @@ export const MODULES: Module[] = [
         reps: "10 reps each",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Squat/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hamstring_Stretch/0.jpg",
         anim: "squat",
         cue: "Rear foot acts as kickstand balance.",
         desc: "Allows heavier loading than pure single leg."
@@ -3199,7 +3199,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Prone_Incline_Curl/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Supine_Dumbbell_Curl/0.jpg",
         anim: "squat",
         cue: "Hold dumbbell between feet on floor, curl up.",
         desc: "Isolated hamstring flexion at the knee."
@@ -3211,7 +3211,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Good_Mornings/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Good_Mornings/1.jpg",
         anim: "squat",
         cue: "Dumbbell hugged at chest, deep hip hinge.",
         desc: "Strengthens lower back and hamstring tie-in."
@@ -3223,7 +3223,7 @@ export const MODULES: Module[] = [
         reps: "25 sec each",
         durationSec: 25,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single_Leg_Glute_Bridge/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single_Leg_Glute_Bridge/1.jpg",
         anim: "plank",
         cue: "Elevate hips on one heel and hold.",
         desc: "Demands high threshold hamstring activation."
@@ -3235,7 +3235,7 @@ export const MODULES: Module[] = [
         reps: "8 reps (3s pause)",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Romanian_Deadlift/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Romanian_Deadlift_from_Deficit/0.jpg",
         anim: "squat",
         cue: "Pause 3 seconds at bottom stretch of RDL.",
         desc: "Exhausts every hamstring fiber."
@@ -3251,7 +3251,7 @@ export const MODULES: Module[] = [
     level: "Beginner",
     durationMins: 16,
     calories: 140,
-    img: "https://images.unsplash.com/photo-1434682966998-f22ad47bfa8f?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ankle_Circles/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -3261,7 +3261,7 @@ export const MODULES: Module[] = [
         reps: "20 reps",
         durationSec: 45,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Calf_Raises/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Calf_Raises/1.jpg",
         anim: "calf",
         cue: "Drop heels below ledge, push to top of toes.",
         desc: "Full range of motion calf development."
@@ -3297,7 +3297,7 @@ export const MODULES: Module[] = [
         reps: "30 sec",
         durationSec: 30,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ankle_On_The_Knee/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Frog_Hops/0.jpg",
         anim: "jump",
         cue: "Bounce on balls of feet with stiff knees.",
         desc: "Builds elastic energy return for running."
@@ -3309,7 +3309,7 @@ export const MODULES: Module[] = [
         reps: "15 reps",
         durationSec: 40,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Calf_Raises/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rocking_Standing_Calf_Raise/0.jpg",
         anim: "calf",
         cue: "Turn toes slightly inward, press up.",
         desc: "Biases lateral gastrocnemius head."
@@ -3321,7 +3321,7 @@ export const MODULES: Module[] = [
         reps: "15 reps",
         durationSec: 40,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Calf_Raises/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Barbell_Calf_Raise/0.jpg",
         anim: "calf",
         cue: "Turn toes outward at 45 deg, press up.",
         desc: "Biases medial gastrocnemius head."
@@ -3333,7 +3333,7 @@ export const MODULES: Module[] = [
         reps: "40 sec walk",
         durationSec: 40,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Anterior_Tibialis-SMR/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Balance_Board/0.jpg",
         anim: "calf",
         cue: "Walk across room on heels with toes pulled up.",
         desc: "Strengthens shin muscles to balance calves."
@@ -3345,7 +3345,7 @@ export const MODULES: Module[] = [
         reps: "10 reps each",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Seated_Calf_Raise/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Press/0.jpg",
         anim: "calf",
         cue: "Raise fast, lower over 4 slow seconds.",
         desc: "Eccentric loading reinforces Achilles tendon."
@@ -3369,7 +3369,7 @@ export const MODULES: Module[] = [
         reps: "35 sec hold",
         durationSec: 35,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Seated_Calf_Raise/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Calf_Stretch/0.jpg",
         anim: "calf",
         cue: "Stand as high on toes as humanly possible.",
         desc: "Leaves calves completely exhausted."
@@ -3385,7 +3385,7 @@ export const MODULES: Module[] = [
     level: "Beginner",
     durationMins: 15,
     calories: 150,
-    img: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chest_Stretch_on_Stability_Ball/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -3395,7 +3395,7 @@ export const MODULES: Module[] = [
         reps: "45 sec hold",
         durationSec: 45,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/1.jpg",
         anim: "plank",
         cue: "Neutral spine from heels to head, squeeze glutes.",
         desc: "Forearm plank isometric stabilization."
@@ -3443,7 +3443,7 @@ export const MODULES: Module[] = [
         reps: "10 reps each",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dead_Bug/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dead_Bug/1.jpg",
         anim: "plank",
         cue: "Extend opposite arm and leg, back glued down.",
         desc: "Contralateral core bracing exercise."
@@ -3455,7 +3455,7 @@ export const MODULES: Module[] = [
         reps: "30 sec each",
         durationSec: 30,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push_Up_to_Side_Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Bridge/0.jpg",
         anim: "plank",
         cue: "Lift hips until body forms straight diagonal.",
         desc: "Lateral pillar stability hold."
@@ -3479,7 +3479,7 @@ export const MODULES: Module[] = [
         reps: "30 sec hold",
         durationSec: 30,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Body-Up/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chair_Upper_Body_Stretch/0.jpg",
         anim: "plank",
         cue: "Posterior pelvic tilt, arms overhead, hold tight.",
         desc: "Gymnastic core bracing position."
@@ -3491,7 +3491,7 @@ export const MODULES: Module[] = [
         reps: "10 reps each",
         durationSec: 45,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Posterior_Tibialis_Stretch/0.jpg",
         anim: "plank",
         cue: "Reach opposite hand and foot, flat spine.",
         desc: "Quadrupedal core and glute stabilization."
@@ -3503,7 +3503,7 @@ export const MODULES: Module[] = [
         reps: "30 sec",
         durationSec: 30,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Mountain_Climbers/0.jpg",
         anim: "plank",
         cue: "Drive knees in steady cadence, hold plank.",
         desc: "Controlled tempo mountain climber finisher."
@@ -3519,7 +3519,7 @@ export const MODULES: Module[] = [
     level: "Advanced",
     durationMins: 16,
     calories: 160,
-    img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Body_Tricep_Press/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -3529,7 +3529,7 @@ export const MODULES: Module[] = [
         reps: "15 rocks",
         durationSec: 40,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Body-Up/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Knee_Across_The_Body/0.jpg",
         anim: "plank",
         cue: "Rock like a banana without breaking shape.",
         desc: "Gymnastics foundational body tension."
@@ -3541,7 +3541,7 @@ export const MODULES: Module[] = [
         reps: "15 sec hold",
         durationSec: 15,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Oblique_Crunches_-_On_The_Floor/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Hip_Flexors/0.jpg",
         anim: "plank",
         cue: "Press hands into floor, lift hips and knees.",
         desc: "Demands elite active compression strength."
@@ -3565,7 +3565,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 40,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ab_Crunch_Machine/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Frog_Sit-Ups/0.jpg",
         anim: "crunch",
         cue: "Simultaneously reach hands and toes to sky.",
         desc: "Dynamic folding core exercise."
@@ -3577,7 +3577,7 @@ export const MODULES: Module[] = [
         reps: "30 sec",
         durationSec: 30,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Iron_Crosses_stretch/0.jpg",
         anim: "plank",
         cue: "Cross feet over under in tight hollow position.",
         desc: "Constant anterior core tension."
@@ -3601,7 +3601,7 @@ export const MODULES: Module[] = [
         reps: "20 sec hold",
         durationSec: 20,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Sit_Squats/0.jpg",
         anim: "plank",
         cue: "Hands on blocks or floor, knees tucked up.",
         desc: "Precursor to full L-sit hold."
@@ -3613,7 +3613,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 40,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Deadlift/0.jpg",
         anim: "plank",
         cue: "From forearm plank, rock shoulders back.",
         desc: "Increases lever arm on abdominal wall."
@@ -3625,7 +3625,7 @@ export const MODULES: Module[] = [
         reps: "8 rolls",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Elbow_to_Knee/0.jpg",
         anim: "plank",
         cue: "Roll from hollow to arch without touching hands.",
         desc: "Rotational coordination under tension."
@@ -3637,7 +3637,7 @@ export const MODULES: Module[] = [
         reps: "40 sec hold",
         durationSec: 40,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Body_Tricep_Press/1.jpg",
         anim: "plank",
         cue: "Hold perfect hollow shape to complete set.",
         desc: "Leaves abs burning with deep fatigue."
@@ -3653,7 +3653,7 @@ export const MODULES: Module[] = [
     level: "Intermediate",
     durationMins: 18,
     calories: 165,
-    img: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lateral_Bound/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -3663,7 +3663,7 @@ export const MODULES: Module[] = [
         reps: "12 reps each",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push_Up_to_Side_Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ring_Dips/0.jpg",
         anim: "plank",
         cue: "In side plank, dip hips to floor and drive up.",
         desc: "Dynamic lateral pillar loading."
@@ -3687,7 +3687,7 @@ export const MODULES: Module[] = [
         reps: "16 reps",
         durationSec: 45,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Knee_Circles/0.jpg",
         anim: "plank",
         cue: "Drive knee laterally to touch outside elbow.",
         desc: "Combines plank stability with lateral squeeze."
@@ -3699,7 +3699,7 @@ export const MODULES: Module[] = [
         reps: "10 reps each",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push_Up_to_Side_Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Kettlebell_Military_Press_To_The_Side/0.jpg",
         anim: "plank",
         cue: "Reach top arm under torso and twist back open.",
         desc: "Multi-planar lateral core strength."
@@ -3723,7 +3723,7 @@ export const MODULES: Module[] = [
         reps: "30 sec",
         durationSec: 30,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Mountain_Climbers/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Mountain_Climbers/1.jpg",
         anim: "plank",
         cue: "Drive knees diagonally toward opposite elbow.",
         desc: "Metabolic core rotation."
@@ -3735,7 +3735,7 @@ export const MODULES: Module[] = [
         reps: "12 reps each",
         durationSec: 40,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ankle_On_The_Knee/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Oblique_Crunches/0.jpg",
         anim: "jump",
         cue: "Crunch elbow to meeting knee standing tall.",
         desc: "Functional athletic oblique pattern."
@@ -3759,7 +3759,7 @@ export const MODULES: Module[] = [
         reps: "20 reps",
         durationSec: 35,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ab_Crunch_Machine/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Alternate_Heel_Touchers/0.jpg",
         anim: "crunch",
         cue: "Lie on back, reach side to side for heels.",
         desc: "Direct lateral flexion of the waist."
@@ -3771,7 +3771,7 @@ export const MODULES: Module[] = [
         reps: "35 sec each",
         durationSec: 35,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push_Up_to_Side_Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Lateral_Raise/1.jpg",
         anim: "plank",
         cue: "Hold perfectly straight line until time expires.",
         desc: "Locks in lateral abdominal endurance."
@@ -3787,7 +3787,7 @@ export const MODULES: Module[] = [
     level: "Advanced",
     durationMins: 16,
     calories: 155,
-    img: "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hanging_Leg_Raise/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -3797,7 +3797,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hanging_Leg_Raise/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent-Knee_Hip_Raise/0.jpg",
         anim: "crunch",
         cue: "Hang from bar, curl knees up to chest.",
         desc: "Foundational vertical core exercise."
@@ -3809,7 +3809,7 @@ export const MODULES: Module[] = [
         reps: "8 reps",
         durationSec: 45,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hanging_Leg_Raise/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hanging_Leg_Raise/1.jpg",
         anim: "crunch",
         cue: "Raise straight legs to parallel or bar height.",
         desc: "The ultimate bodyweight abdominal flex."
@@ -3821,7 +3821,7 @@ export const MODULES: Module[] = [
         reps: "6 reps each",
         durationSec: 50,
         restSec: 30,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hanging_Pike/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Mixed_Grip_Chin/0.jpg",
         anim: "crunch",
         cue: "Rotate straight legs side to side hanging.",
         desc: "Gymnastics rotational power."
@@ -3833,7 +3833,7 @@ export const MODULES: Module[] = [
         reps: "8 reps",
         durationSec: 45,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ab_Crunch_Machine/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/EZ-Bar_Curl/0.jpg",
         anim: "crunch",
         cue: "Flex spine and tap toes directly to the bar.",
         desc: "Demands both flexibility and core strength."
@@ -3857,7 +3857,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 40,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Front_Leg_Raises/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rear_Leg_Raises/0.jpg",
         anim: "crunch",
         cue: "Forearms supported, curl legs up.",
         desc: "Removes grip limitations to isolate abs."
@@ -3869,7 +3869,7 @@ export const MODULES: Module[] = [
         reps: "10 reps each",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ab_Crunch_Machine/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Oblique_Crunch/0.jpg",
         anim: "crunch",
         cue: "Twist knees toward left and right armpits.",
         desc: "Hits the obliques from a hanging position."
@@ -3893,7 +3893,7 @@ export const MODULES: Module[] = [
         reps: "6 reps",
         durationSec: 45,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ab_Crunch_Machine/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Extensions/0.jpg",
         anim: "crunch",
         cue: "Raise legs up, lower down over 4 seconds.",
         desc: "Eccentric overload on the abdominal wall."
@@ -3905,7 +3905,7 @@ export const MODULES: Module[] = [
         reps: "25 sec hold",
         durationSec: 25,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ab_Crunch_Machine/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Knee_Tuck_Jump/0.jpg",
         anim: "crunch",
         cue: "Hold knees pinned to chest until failure.",
         desc: "Completely exhausts the lower abs."
@@ -3921,7 +3921,7 @@ export const MODULES: Module[] = [
     level: "Beginner",
     durationMins: 15,
     calories: 135,
-    img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Anti-Gravity_Press/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -3931,7 +3931,7 @@ export const MODULES: Module[] = [
         reps: "12 reps each",
         durationSec: 45,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dead_Bug/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_Dead_Clean/0.jpg",
         anim: "plank",
         cue: "Opposite arm and leg reach out, back flat.",
         desc: "Safe for everyone, rehabilitates spine."
@@ -3943,7 +3943,7 @@ export const MODULES: Module[] = [
         reps: "10 reps each",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dead_Bug/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bench_Press_-_With_Bands/0.jpg",
         anim: "plank",
         cue: "Press hands hard into wall overhead while extending legs.",
         desc: "Forces intense transverse abdominis bracing."
@@ -3955,7 +3955,7 @@ export const MODULES: Module[] = [
         reps: "10 reps each",
         durationSec: 45,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Deadlift_with_Bands/0.jpg",
         anim: "plank",
         cue: "Hold full extension for 3 seconds.",
         desc: "Eliminates spinal twisting and sag."
@@ -3979,7 +3979,7 @@ export const MODULES: Module[] = [
         reps: "10 circles each",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/The_Straddle/0.jpg",
         anim: "plank",
         cue: "In plank, circle forearms in small loops.",
         desc: "Challenges core in 360 degrees."
@@ -3991,7 +3991,7 @@ export const MODULES: Module[] = [
         reps: "25 sec each",
         durationSec: 25,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pallof_Press_With_Rotation/0.jpg",
         anim: "plank",
         cue: "Resist rotational pull using towel or frame.",
         desc: "Prevents twisting force on lumbar discs."
@@ -4003,7 +4003,7 @@ export const MODULES: Module[] = [
         reps: "8 reps each",
         durationSec: 40,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Leg_Leg_Extension/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Leg_Stride_Jump/0.jpg",
         anim: "crunch",
         cue: "Keep lower back pressed into hand under back.",
         desc: "Guarantees proper pelvic positioning."
@@ -4015,7 +4015,7 @@ export const MODULES: Module[] = [
         reps: "25 sec each",
         durationSec: 25,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dead_Bug/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Isometric_Neck_Exercise_-_Sides/0.jpg",
         anim: "plank",
         cue: "Hold extended position without back lifting.",
         desc: "Builds endurance in deep core muscles."
@@ -4027,7 +4027,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 40,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chest_Stretch_on_Stability_Ball/1.jpg",
         anim: "plank",
         cue: "Alternate limbs in rhythmic precision.",
         desc: "Reinforces functional movement patterns."
@@ -4039,7 +4039,7 @@ export const MODULES: Module[] = [
         reps: "30 sec hold",
         durationSec: 30,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Medicine_Ball_Full_Twist/0.jpg",
         anim: "plank",
         cue: "Forearm plank with posterior pelvic tilt.",
         desc: "Leaves core rock solid and protected."
@@ -4055,7 +4055,7 @@ export const MODULES: Module[] = [
     level: "Advanced",
     durationMins: 30,
     calories: 340,
-    img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Body-Up/1.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -4077,7 +4077,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 50,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ankle_On_The_Knee/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Full_Squat/1.jpg",
         anim: "jump",
         cue: "Chest to floor, jump feet in, vertical jump.",
         desc: "Continuous floor to standing triple extension."
@@ -4089,7 +4089,7 @@ export const MODULES: Module[] = [
         reps: "30 sec",
         durationSec: 30,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Mountain_Climbers/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ab_Roller/0.jpg",
         anim: "plank",
         cue: "Drive knees alternately towards chest.",
         desc: "High plank position running knee drives."
@@ -4101,7 +4101,7 @@ export const MODULES: Module[] = [
         reps: "10 reps each",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Lunge/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Lunges/0.jpg",
         anim: "lunge",
         cue: "Switch leg position mid-air, absorb impact.",
         desc: "Plyometric split squat transitions."
@@ -4113,7 +4113,7 @@ export const MODULES: Module[] = [
         reps: "30 sec",
         durationSec: 30,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Knee_Circles/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/High_Cable_Curls/0.jpg",
         anim: "jump",
         cue: "Drive knees to hip height, coordinate arm drive.",
         desc: "In-place rapid knee elevation."
@@ -4125,7 +4125,7 @@ export const MODULES: Module[] = [
         reps: "8 reps",
         durationSec: 45,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Squat/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Power_Clean/0.jpg",
         anim: "squat",
         cue: "Swing arms, load hips, jump for distance.",
         desc: "Maximal effort horizontal broad jump."
@@ -4137,7 +4137,7 @@ export const MODULES: Module[] = [
         reps: "10 meters",
         durationSec: 45,
         restSec: 25,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bear_Crawl_Sled_Drags/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bear_Crawl_Sled_Drags/1.jpg",
         anim: "plank",
         cue: "Knees one inch off floor, coordinate limbs.",
         desc: "Quadrupedal crawl with low center of gravity."
@@ -4149,7 +4149,7 @@ export const MODULES: Module[] = [
         reps: "15 reps each",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Torso_Rotation/0.jpg",
         anim: "plank",
         cue: "Tap opposite shoulder without tilting hips.",
         desc: "Anti-rotation isometric core stability."
@@ -4161,7 +4161,7 @@ export const MODULES: Module[] = [
         reps: "16 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Speed_Squats/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Power_Jerk/0.jpg",
         anim: "lunge",
         cue: "Bound laterally from foot to foot, balance.",
         desc: "Side to side bounding working frontal plane."
@@ -4173,7 +4173,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ankle_On_The_Knee/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Advanced_Kettlebell_Windmill/0.jpg",
         anim: "jump",
         cue: "Drop hips to floor and snap back up.",
         desc: "Rapid sprawl with immediate athletic recovery."
@@ -4189,7 +4189,7 @@ export const MODULES: Module[] = [
     level: "Advanced",
     durationMins: 16,
     calories: 240,
-    img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Full_Squat/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -4199,7 +4199,7 @@ export const MODULES: Module[] = [
         reps: "20 sec max",
         durationSec: 20,
         restSec: 10,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ankle_On_The_Knee/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Power_Partials/0.jpg",
         anim: "jump",
         cue: "Max reps in 20 seconds, rest 10 seconds.",
         desc: "Classic Tabata interval protocol."
@@ -4211,7 +4211,7 @@ export const MODULES: Module[] = [
         reps: "20 sec sprint",
         durationSec: 20,
         restSec: 10,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Mountain_Climbers/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bench_Sprint/0.jpg",
         anim: "plank",
         cue: "Sprint knees to chest at maximum turnover.",
         desc: "High velocity anaerobic output."
@@ -4223,7 +4223,7 @@ export const MODULES: Module[] = [
         reps: "20 sec max",
         durationSec: 20,
         restSec: 10,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Freehand_Jump_Squat/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kneeling_Jump_Squat/0.jpg",
         anim: "squat",
         cue: "Continuous explosive jumps without pausing.",
         desc: "Lactic acid tolerance in quadriceps."
@@ -4235,7 +4235,7 @@ export const MODULES: Module[] = [
         reps: "20 sec sprint",
         durationSec: 20,
         restSec: 10,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ankle_On_The_Knee/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hang_Snatch_-_Below_Knees/0.jpg",
         anim: "jump",
         cue: "Sprint on balls of feet driving knees high.",
         desc: "Maximal heart rate elevation."
@@ -4247,7 +4247,7 @@ export const MODULES: Module[] = [
         reps: "20 sec max",
         durationSec: 20,
         restSec: 10,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chair_Upper_Body_Stretch/1.jpg",
         anim: "pushup",
         cue: "Rapid push-up reps with full chest extension.",
         desc: "Upper body anaerobic power."
@@ -4259,7 +4259,7 @@ export const MODULES: Module[] = [
         reps: "20 sec max",
         durationSec: 20,
         restSec: 10,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Speed_Squats/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lateral_Box_Jump/0.jpg",
         anim: "lunge",
         cue: "Bound explosively from left to right foot.",
         desc: "Lateral power and glute stabilizer test."
@@ -4271,7 +4271,7 @@ export const MODULES: Module[] = [
         reps: "20 sec max",
         durationSec: 20,
         restSec: 10,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Crunches/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crunch/0.jpg",
         anim: "crunch",
         cue: "Rapid abdominal rotation under time pressure.",
         desc: "Exhausts abdominal motor units."
@@ -4295,7 +4295,7 @@ export const MODULES: Module[] = [
         reps: "20 sec max",
         durationSec: 20,
         restSec: 10,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ankle_On_The_Knee/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Knee_Across_The_Body/1.jpg",
         anim: "jump",
         cue: "Drop hips, kick back, pop back to feet.",
         desc: "Combat conditioning benchmark."
@@ -4307,7 +4307,7 @@ export const MODULES: Module[] = [
         reps: "20 sec sprint",
         durationSec: 20,
         restSec: 10,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ankle_On_The_Knee/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lunge_Sprint/0.jpg",
         anim: "jump",
         cue: "Full effort sprint in place until timer rings.",
         desc: "Complete cardiovascular exhaustion."
@@ -4323,7 +4323,7 @@ export const MODULES: Module[] = [
     level: "Intermediate",
     durationMins: 22,
     calories: 250,
-    img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Speed_Squats/0.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -4333,7 +4333,7 @@ export const MODULES: Module[] = [
         reps: "30 sec",
         durationSec: 30,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ankle_On_The_Knee/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Fast_Skipping/0.jpg",
         anim: "jump",
         cue: "Tap feet as fast as possible on balls of toes.",
         desc: "Reduces ground contact time for athletes."
@@ -4357,7 +4357,7 @@ export const MODULES: Module[] = [
         reps: "10 reps each",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Leg_Leg_Extension/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Alternate_Leg_Diagonal_Bound/0.jpg",
         anim: "lunge",
         cue: "Bound forward on one leg, freeze 2 seconds.",
         desc: "Teaches safe athletic landing mechanics."
@@ -4369,7 +4369,7 @@ export const MODULES: Module[] = [
         reps: "10 reps",
         durationSec: 40,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ankle_On_The_Knee/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bench_Jump/0.jpg",
         anim: "jump",
         cue: "Jump, rotate 180 degrees mid-air, land softly.",
         desc: "Spatial awareness and rotational power."
@@ -4381,7 +4381,7 @@ export const MODULES: Module[] = [
         reps: "30 sec",
         durationSec: 30,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Lunge/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kneeling_Hip_Flexor/0.jpg",
         anim: "lunge",
         cue: "Rapidly scissor feet back and forth.",
         desc: "High speed hip extension and flexion."
@@ -4393,7 +4393,7 @@ export const MODULES: Module[] = [
         reps: "30 sec",
         durationSec: 30,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Squat/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Lateral_Stretch/0.jpg",
         anim: "squat",
         cue: "Stay low, shuffle left and right without crossing.",
         desc: "Basketball and tennis defensive footwork."
@@ -4405,7 +4405,7 @@ export const MODULES: Module[] = [
         reps: "8 reps",
         durationSec: 45,
         restSec: 20,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Elbow_to_Knee/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One_Knee_To_Chest/0.jpg",
         anim: "jump",
         cue: "5 seconds high knees, instantly drop to sprawl.",
         desc: "Simulates athletic scramble recovery."
@@ -4417,7 +4417,7 @@ export const MODULES: Module[] = [
         reps: "30 sec",
         durationSec: 30,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ankle_On_The_Knee/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Backward_Drag/0.jpg",
         anim: "jump",
         cue: "Step two feet forward, two feet back rapidly.",
         desc: "Agility ladder style footwork drill."
@@ -4429,7 +4429,7 @@ export const MODULES: Module[] = [
         reps: "30 sec",
         durationSec: 30,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ankle_On_The_Knee/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Hamstring/0.jpg",
         anim: "jump",
         cue: "Kick heels rapidly to glutes with forward lean.",
         desc: "Grooves sprinting recovery mechanics."
@@ -4441,7 +4441,7 @@ export const MODULES: Module[] = [
         reps: "30 sec max",
         durationSec: 30,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bench_Sprint/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Prowler_Sprint/0.jpg",
         anim: "jump",
         cue: "Max turnover cadence until final horn.",
         desc: "Finishes footwork conditioning with high heart rate."
@@ -4457,7 +4457,7 @@ export const MODULES: Module[] = [
     level: "Beginner",
     durationMins: 22,
     calories: 110,
-    img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Spinal_Stretch/1.jpg",
     color: "#0D2951",
     exercises: [
       {
@@ -4467,7 +4467,7 @@ export const MODULES: Module[] = [
         reps: "12 reps",
         durationSec: 45,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cat_Stretch/1.jpg",
         anim: "plank",
         cue: "Flow between arched back and rounded spine.",
         desc: "Restores cerebrospinal fluid circulation."
@@ -4491,7 +4491,7 @@ export const MODULES: Module[] = [
         reps: "8 flows",
         durationSec: 50,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chest_Push_from_3_point_stance/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Downward_Facing_Balance/0.jpg",
         anim: "pushup",
         cue: "Transition smoothly between dog and cobra.",
         desc: "Opens shoulders, hamstrings and abdominals."
@@ -4503,7 +4503,7 @@ export const MODULES: Module[] = [
         reps: "8 reps each",
         durationSec: 45,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/External_Rotation/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Internal_Rotation/0.jpg",
         anim: "squat",
         cue: "Rotate knees side to side from seated 90/90.",
         desc: "Increases internal and external hip rotation."
@@ -4515,7 +4515,7 @@ export const MODULES: Module[] = [
         reps: "8 reps each",
         durationSec: 45,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Shrug_Behind_The_Back/0.jpg",
         anim: "plank",
         cue: "Slide arm under chest, rest shoulder on floor.",
         desc: "Unlocks stiff thoracic spine and ribs."
@@ -4527,7 +4527,7 @@ export const MODULES: Module[] = [
         reps: "40 sec each",
         durationSec: 40,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Lunge/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Glute/0.jpg",
         anim: "lunge",
         cue: "Rest over front folded leg, breathe deeply.",
         desc: "Releases deep glute and sciatic tension."
@@ -4539,7 +4539,7 @@ export const MODULES: Module[] = [
         reps: "40 sec each",
         durationSec: 40,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Hip_Flexors/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Hip_Flexors/1.jpg",
         anim: "lunge",
         cue: "Rear foot up against wall or couch, kneel tall.",
         desc: "Antidote to tight hip flexors from sitting."
@@ -4551,7 +4551,7 @@ export const MODULES: Module[] = [
         reps: "45 sec hold",
         durationSec: 45,
         restSec: 15,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Squat/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Frankenstein_Squat/0.jpg",
         anim: "squat",
         cue: "Sit in deepest squat, use elbows to pry knees.",
         desc: "Restores natural primal squat range."
@@ -4575,7 +4575,7 @@ export const MODULES: Module[] = [
         reps: "60 sec reset",
         durationSec: 60,
         restSec: 10,
-        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+        img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Childs_Pose/1.jpg",
         anim: "plank",
         cue: "Lie flat, breathe into lower belly, reset.",
         desc: "Downregulates nervous system for recovery."
@@ -4591,18 +4591,18 @@ export const MODULES: Module[] = [
     level: "Beginner",
     durationMins: 20,
     calories: 140,
-    img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Adductor/0.jpg",
     color: "#0D2951",
     exercises: [
-      { id: "yg1_1", name: "Mountain Pose Nasal Breath", target: "Posture & Diaphragm", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Barbell_Twist/0.jpg", anim: "lotus", cue: "Stack ribs over pelvis, inhale through nose for 4 seconds.", desc: "Establishes spinal alignment and steady ujjayi breathing." },
-      { id: "yg1_2", name: "Standing Forward Fold", target: "Hamstrings & Lower Back", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Squat/0.jpg", anim: "squat", cue: "Hinge at hips, soften knees slightly, relax neck.", desc: "Releases posterior chain tension after sleep." },
-      { id: "yg1_3", name: "Halfway Lift Flat Back", target: "Thoracic Extensors", reps: "35 sec", durationSec: 35, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Squat/0.jpg", anim: "squat", cue: "Press fingertips to shins and lengthen crown forward.", desc: "Activates paraspinal muscles and opens chest." },
-      { id: "yg1_4", name: "High Plank Alignment", target: "Anterior Core & Shoulders", reps: "40 sec", durationSec: 40, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg", anim: "plank", cue: "Protract shoulder blades and brace lower abdominals.", desc: "Builds foundational upper body and core integration." },
-      { id: "yg1_5", name: "Chaturanga Slow Descent", target: "Triceps & Pectorals", reps: "30 sec", durationSec: 30, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chest_Push_from_3_point_stance/0.jpg", anim: "pushup", cue: "Elbows graze ribs as you lower with control.", desc: "Controlled eccentric push strength for Vinyasa transitions." },
+      { id: "yg1_1", name: "Mountain Pose Nasal Breath", target: "Posture & Diaphragm", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Air_Bike/0.jpg", anim: "lotus", cue: "Stack ribs over pelvis, inhale through nose for 4 seconds.", desc: "Establishes spinal alignment and steady ujjayi breathing." },
+      { id: "yg1_2", name: "Standing Forward Fold", target: "Hamstrings & Lower Back", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lower_Back_Curl/0.jpg", anim: "squat", cue: "Hinge at hips, soften knees slightly, relax neck.", desc: "Releases posterior chain tension after sleep." },
+      { id: "yg1_3", name: "Halfway Lift Flat Back", target: "Thoracic Extensors", reps: "35 sec", durationSec: 35, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Elbows_Back/0.jpg", anim: "squat", cue: "Press fingertips to shins and lengthen crown forward.", desc: "Activates paraspinal muscles and opens chest." },
+      { id: "yg1_4", name: "High Plank Alignment", target: "Anterior Core & Shoulders", reps: "40 sec", durationSec: 40, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_Sumo_High_Pull/0.jpg", anim: "plank", cue: "Protract shoulder blades and brace lower abdominals.", desc: "Builds foundational upper body and core integration." },
+      { id: "yg1_5", name: "Chaturanga Slow Descent", target: "Triceps & Pectorals", reps: "30 sec", durationSec: 30, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Triceps_Press/0.jpg", anim: "pushup", cue: "Elbows graze ribs as you lower with control.", desc: "Controlled eccentric push strength for Vinyasa transitions." },
       { id: "yg1_6", name: "Upward-Facing Dog", target: "Thoracic Spine & Hip Flexors", reps: "35 sec", durationSec: 35, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Upward_Stretch/0.jpg", anim: "plank", cue: "Press tops of feet down, lift sternum upward.", desc: "Opens anterior chest and counteracts desk posture." },
-      { id: "yg1_7", name: "Downward-Facing Dog", target: "Calves, Hamstrings & Shoulders", reps: "50 sec", durationSec: 50, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Downward_Facing_Balance/0.jpg", anim: "downdog", cue: "Press palms firmly, pedal heels alternately.", desc: "Full-body lengthening pose decompressing spine." },
+      { id: "yg1_7", name: "Downward-Facing Dog", target: "Calves, Hamstrings & Shoulders", reps: "50 sec", durationSec: 50, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Downward_Facing_Balance/1.jpg", anim: "downdog", cue: "Press palms firmly, pedal heels alternately.", desc: "Full-body lengthening pose decompressing spine." },
       { id: "yg1_8", name: "Low Crescent Lunge Right", target: "Right Hip Flexor & Quad", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Intermediate_Hip_Flexor_and_Quad_Stretch/0.jpg", anim: "warrior", cue: "Sink hips forward while keeping ribs knitted in.", desc: "Deeply lengthens psoas and improves hip extension." },
-      { id: "yg1_9", name: "Low Crescent Lunge Left", target: "Left Hip Flexor & Quad", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Intermediate_Hip_Flexor_and_Quad_Stretch/0.jpg", anim: "warrior", cue: "Draw tailbone slightly down, reach arms overhead.", desc: "Symmetrical hip flexor release for balanced gait." },
+      { id: "yg1_9", name: "Low Crescent Lunge Left", target: "Left Hip Flexor & Quad", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Intermediate_Hip_Flexor_and_Quad_Stretch/1.jpg", anim: "warrior", cue: "Draw tailbone slightly down, reach arms overhead.", desc: "Symmetrical hip flexor release for balanced gait." },
       { id: "yg1_10", name: "Seated Easy Twist", target: "Obliques & Thoracic Spine", reps: "50 sec", durationSec: 50, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Barbell_Twist/0.jpg", anim: "lotus", cue: "Grow tall on inhale, rotate gently on exhale.", desc: "Restores rotational thoracic mobility." },
     ]
   },
@@ -4615,19 +4615,19 @@ export const MODULES: Module[] = [
     level: "Beginner",
     durationMins: 22,
     calories: 120,
-    img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hamstring-SMR/0.jpg",
     color: "#1A3E72",
     exercises: [
-      { id: "yg2_1", name: "Garland Squat Hold", target: "Hips, Groin & Ankles", reps: "50 sec", durationSec: 50, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Squat/0.jpg", anim: "squat", cue: "Press elbows gently against inner knees, lift chest.", desc: "Opens deep hip capsule and ankle dorsiflexion." },
-      { id: "yg2_2", name: "Lizard Lunge Right", target: "Hip Rotators & Flexors", reps: "50 sec", durationSec: 50, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Lunge/0.jpg", anim: "lunge", cue: "Hands inside right foot, soften shoulders away from ears.", desc: "Targets deep hip capsule tightness." },
-      { id: "yg2_3", name: "Lizard Lunge Left", target: "Hip Rotators & Flexors", reps: "50 sec", durationSec: 50, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Lunge/0.jpg", anim: "lunge", cue: "Breathe steadily into the outer left hip.", desc: "Balances bilateral hip mobility." },
-      { id: "yg2_4", name: "Half Splits Hamstring Right", target: "Right Hamstrings & Calf", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Lunge/0.jpg", anim: "lunge", cue: "Flex front toes back, lengthen spine before folding.", desc: "Isolates hamstring extensibility safely." },
-      { id: "yg2_5", name: "Half Splits Hamstring Left", target: "Left Hamstrings & Calf", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Lunge/0.jpg", anim: "lunge", cue: "Keep hips square over the back knee.", desc: "Releases posterior thigh tension." },
-      { id: "yg2_6", name: "Pigeon Pose Right", target: "Piriformis & Glutes", reps: "60 sec", durationSec: 60, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg", anim: "plank", cue: "Square pelvis and relax torso onto forearms.", desc: "Deep external hip rotation release." },
-      { id: "yg2_7", name: "Pigeon Pose Left", target: "Piriformis & Glutes", reps: "60 sec", durationSec: 60, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg", anim: "plank", cue: "Slow nasal exhales to release glute guarding.", desc: "Alleviates sciatic and lower back stiffness." },
+      { id: "yg2_1", name: "Garland Squat Hold", target: "Hips, Groin & Ankles", reps: "50 sec", durationSec: 50, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/0.jpg", anim: "squat", cue: "Press elbows gently against inner knees, lift chest.", desc: "Opens deep hip capsule and ankle dorsiflexion." },
+      { id: "yg2_2", name: "Lizard Lunge Right", target: "Hip Rotators & Flexors", reps: "50 sec", durationSec: 50, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Hip_Adductions/0.jpg", anim: "lunge", cue: "Hands inside right foot, soften shoulders away from ears.", desc: "Targets deep hip capsule tightness." },
+      { id: "yg2_3", name: "Lizard Lunge Left", target: "Hip Rotators & Flexors", reps: "50 sec", durationSec: 50, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Hip_Thrust/0.jpg", anim: "lunge", cue: "Breathe steadily into the outer left hip.", desc: "Balances bilateral hip mobility." },
+      { id: "yg2_4", name: "Half Splits Hamstring Right", target: "Right Hamstrings & Calf", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Hamstring_and_Calf_Stretch/0.jpg", anim: "lunge", cue: "Flex front toes back, lengthen spine before folding.", desc: "Isolates hamstring extensibility safely." },
+      { id: "yg2_5", name: "Half Splits Hamstring Left", target: "Left Hamstrings & Calf", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Hamstring_and_Calf_Stretch/0.jpg", anim: "lunge", cue: "Keep hips square over the back knee.", desc: "Releases posterior thigh tension." },
+      { id: "yg2_6", name: "Pigeon Pose Right", target: "Piriformis & Glutes", reps: "60 sec", durationSec: 60, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Piriformis-SMR/0.jpg", anim: "plank", cue: "Square pelvis and relax torso onto forearms.", desc: "Deep external hip rotation release." },
+      { id: "yg2_7", name: "Pigeon Pose Left", target: "Piriformis & Glutes", reps: "60 sec", durationSec: 60, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Piriformis-SMR/1.jpg", anim: "plank", cue: "Slow nasal exhales to release glute guarding.", desc: "Alleviates sciatic and lower back stiffness." },
       { id: "yg2_8", name: "Bound Angle Butterfly", target: "Adductors & Inner Thigh", reps: "50 sec", durationSec: 50, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg", anim: "squat", cue: "Soles of feet together, hinge slightly forward.", desc: "Gently opens medial hip adductors." },
-      { id: "yg2_9", name: "Happy Baby Decompression", target: "Lumbar Spine & Groin", reps: "50 sec", durationSec: 50, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ab_Crunch_Machine/0.jpg", anim: "crunch", cue: "Hold outer edges of feet, draw knees toward ribs.", desc: "Flattens lower back safely against floor." },
-      { id: "yg2_10", name: "Supine Figure-Four Stretch", target: "Glutes & Sacrum", reps: "60 sec", durationSec: 60, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ab_Crunch_Machine/0.jpg", anim: "crunch", cue: "30 seconds per side, keep head relaxed.", desc: "Gentle closing release for pelvic stability." },
+      { id: "yg2_9", name: "Happy Baby Decompression", target: "Lumbar Spine & Groin", reps: "50 sec", durationSec: 50, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Intermediate_Groin_Stretch/0.jpg", anim: "crunch", cue: "Hold outer edges of feet, draw knees toward ribs.", desc: "Flattens lower back safely against floor." },
+      { id: "yg2_10", name: "Supine Figure-Four Stretch", target: "Glutes & Sacrum", reps: "60 sec", durationSec: 60, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Peroneals_Stretch/0.jpg", anim: "crunch", cue: "30 seconds per side, keep head relaxed.", desc: "Gentle closing release for pelvic stability." },
     ]
   },
   {
@@ -4639,19 +4639,19 @@ export const MODULES: Module[] = [
     level: "Intermediate",
     durationMins: 24,
     calories: 130,
-    img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Adductor_Groin/0.jpg",
     color: "#071A34",
     exercises: [
-      { id: "yg3_1", name: "Cat-Cow Segmental Wave", target: "Entire Vertebral Column", reps: "50 sec", durationSec: 50, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg", anim: "plank", cue: "Initiate movement from tailbone through neck.", desc: "Hydrates intervertebral discs and warms spine." },
-      { id: "yg3_2", name: "Thread the Needle Right", target: "Thoracic Spine & Rear Delt", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg", anim: "plank", cue: "Slide right arm under chest and rest temple gently.", desc: "Unlocks mid-back rotation stiffness." },
-      { id: "yg3_3", name: "Thread the Needle Left", target: "Thoracic Spine & Rear Delt", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg", anim: "plank", cue: "Breathe into upper back ribcage.", desc: "Balances thoracic rotational mobility." },
-      { id: "yg3_4", name: "Extended Puppy Pose", target: "Lats, Shoulders & T-Spine", reps: "50 sec", durationSec: 50, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg", anim: "plank", cue: "Keep hips stacked over knees, melt sternum down.", desc: "Reverses rounded upper-back posture." },
-      { id: "yg3_5", name: "Sphinx Pose Extension", target: "Lumbar & Abdominal Wall", reps: "45 sec", durationSec: 45, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg", anim: "plank", cue: "Press forearms down and pull chest forward.", desc: "Gentle passive spinal extension." },
-      { id: "yg3_6", name: "Locust Back Strengthening", target: "Erector Spinae & Glutes", reps: "40 sec", durationSec: 40, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Elbows_Back/0.jpg", anim: "plank", cue: "Lift chest and legs smoothly without jerking neck.", desc: "Strengthens postural back extensors." },
-      { id: "yg3_7", name: "Warrior I Overhead Reach", target: "Shoulders & Hip Flexors", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Lunge/0.jpg", anim: "lunge", cue: "Anchor back heel and draw shoulder blades down.", desc: "Builds upright postural endurance." },
-      { id: "yg3_8", name: "Wide-Legged Forward Fold", target: "Spine & Hamstrings", reps: "50 sec", durationSec: 50, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Squat/0.jpg", anim: "squat", cue: "Let gravity decompress cervical and lumbar spine.", desc: "Inversion decompression for spinal discs." },
+      { id: "yg3_1", name: "Cat-Cow Segmental Wave", target: "Entire Vertebral Column", reps: "50 sec", durationSec: 50, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Alternating_Cable_Shoulder_Press/0.jpg", anim: "plank", cue: "Initiate movement from tailbone through neck.", desc: "Hydrates intervertebral discs and warms spine." },
+      { id: "yg3_2", name: "Thread the Needle Right", target: "Thoracic Spine & Rear Delt", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Rear_Delt_Raise/0.jpg", anim: "plank", cue: "Slide right arm under chest and rest temple gently.", desc: "Unlocks mid-back rotation stiffness." },
+      { id: "yg3_3", name: "Thread the Needle Left", target: "Thoracic Spine & Rear Delt", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Rope_Rear-Delt_Rows/0.jpg", anim: "plank", cue: "Breathe into upper back ribcage.", desc: "Balances thoracic rotational mobility." },
+      { id: "yg3_4", name: "Extended Puppy Pose", target: "Lats, Shoulders & T-Spine", reps: "50 sec", durationSec: 50, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chair_Leg_Extended_Stretch/0.jpg", anim: "plank", cue: "Keep hips stacked over knees, melt sternum down.", desc: "Reverses rounded upper-back posture." },
+      { id: "yg3_5", name: "Sphinx Pose Extension", target: "Lumbar & Abdominal Wall", reps: "45 sec", durationSec: 45, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Incline_Triceps_Extension/0.jpg", anim: "plank", cue: "Press forearms down and pull chest forward.", desc: "Gentle passive spinal extension." },
+      { id: "yg3_6", name: "Locust Back Strengthening", target: "Erector Spinae & Glutes", reps: "40 sec", durationSec: 40, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dynamic_Back_Stretch/0.jpg", anim: "plank", cue: "Lift chest and legs smoothly without jerking neck.", desc: "Strengthens postural back extensors." },
+      { id: "yg3_7", name: "Warrior I Overhead Reach", target: "Shoulders & Hip Flexors", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Overhead_Slam/0.jpg", anim: "lunge", cue: "Anchor back heel and draw shoulder blades down.", desc: "Builds upright postural endurance." },
+      { id: "yg3_8", name: "Wide-Legged Forward Fold", target: "Spine & Hamstrings", reps: "50 sec", durationSec: 50, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Forward_Drag_with_Press/0.jpg", anim: "squat", cue: "Let gravity decompress cervical and lumbar spine.", desc: "Inversion decompression for spinal discs." },
       { id: "yg3_9", name: "Bridge Pose Thoracic Lift", target: "Glutes & Upper Back", reps: "45 sec", durationSec: 45, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butt_Lift_Bridge/0.jpg", anim: "crunch", cue: "Drive heels into mat, open collarbones.", desc: "Activates glutes while opening chest." },
-      { id: "yg3_10", name: "Supine Spinal Twist", target: "Obliques & Lower Back", reps: "60 sec", durationSec: 60, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plate_Twist/0.jpg", anim: "crunch", cue: "Drop knees to each side for 30 seconds.", desc: "Gently wrings out lower back tension." },
+      { id: "yg3_10", name: "Supine Spinal Twist", target: "Obliques & Lower Back", reps: "60 sec", durationSec: 60, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chair_Lower_Back_Stretch/0.jpg", anim: "crunch", cue: "Drop knees to each side for 30 seconds.", desc: "Gently wrings out lower back tension." },
     ]
   },
   {
@@ -4663,18 +4663,18 @@ export const MODULES: Module[] = [
     level: "Advanced",
     durationMins: 30,
     calories: 240,
-    img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/All_Fours_Quad_Stretch/0.jpg",
     color: "#0D2951",
     exercises: [
-      { id: "yg4_1", name: "Chair Pose Isometric Hold", target: "Quads, Glutes & Core", reps: "45 sec", durationSec: 45, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Squat/0.jpg", anim: "squat", cue: "Weight in heels, sink hips low, reach arms high.", desc: "Builds lower body isometric stamina." },
-      { id: "yg4_2", name: "Revolved Chair Twist", target: "Obliques & Thoracic Spine", reps: "45 sec", durationSec: 45, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chair_Squat/0.jpg", anim: "squat", cue: "Hook elbow outside knee while keeping knees level.", desc: "Combines leg tension with rotational bracing." },
-      { id: "yg4_3", name: "Three-Legged Dog Knee-to-Nose", target: "Lower Abs & Shoulders", reps: "45 sec", durationSec: 45, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Elbow_to_Knee/0.jpg", anim: "plank", cue: "Dome upper back and pull knee tightly to chest.", desc: "Dynamic core compression in plank." },
-      { id: "yg4_4", name: "Warrior II Deep Stance", target: "Quads, Adductors & Shoulders", reps: "50 sec", durationSec: 50, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Lunge/0.jpg", anim: "lunge", cue: "Track front knee over second toe, gaze steadily.", desc: "Sustained isometric leg endurance." },
-      { id: "yg4_5", name: "Side Angle Extended Reach", target: "Obliques & Lateral Chain", reps: "45 sec", durationSec: 45, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Lunge/0.jpg", anim: "lunge", cue: "Hover bottom hand off shin to fire obliques.", desc: "Strengthens lateral core without collapsing." },
-      { id: "yg4_6", name: "Side Plank Star Hold", target: "Obliques & Glute Medius", reps: "40 sec", durationSec: 40, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push_Up_to_Side_Plank/0.jpg", anim: "plank", cue: "Stack hips vertically and push floor away.", desc: "High-tension lateral pillar stability." },
-      { id: "yg4_7", name: "Warrior III Balance", target: "Hamstrings, Glutes & Core", reps: "40 sec", durationSec: 40, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Balance_Board/0.jpg", anim: "lunge", cue: "Keep pelvis level as back leg extends parallel.", desc: "Single-leg balance and posterior chain control." },
-      { id: "yg4_8", name: "Crow Pose Prep / Tuck", target: "Wrists, Core & Triceps", reps: "35 sec", durationSec: 35, restSec: 20, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chest_Push_from_3_point_stance/0.jpg", anim: "pushup", cue: "Gaze forward past fingertips, engage pelvic floor.", desc: "Builds arm balance proprioception." },
-      { id: "yg4_9", name: "Boat Pose Navasana", target: "Hip Flexors & Rectus Abdominis", reps: "45 sec", durationSec: 45, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ab_Crunch_Machine/0.jpg", anim: "crunch", cue: "Lift sternum, straighten legs if spine stays neutral.", desc: "Isometric V-sit core hold." },
+      { id: "yg4_1", name: "Chair Pose Isometric Hold", target: "Quads, Glutes & Core", reps: "45 sec", durationSec: 45, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chair_Squat/1.jpg", anim: "squat", cue: "Weight in heels, sink hips low, reach arms high.", desc: "Builds lower body isometric stamina." },
+      { id: "yg4_2", name: "Revolved Chair Twist", target: "Obliques & Thoracic Spine", reps: "45 sec", durationSec: 45, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plate_Twist/0.jpg", anim: "squat", cue: "Hook elbow outside knee while keeping knees level.", desc: "Combines leg tension with rotational bracing." },
+      { id: "yg4_3", name: "Three-Legged Dog Knee-to-Nose", target: "Lower Abs & Shoulders", reps: "45 sec", durationSec: 45, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Elbow_to_Knee/1.jpg", anim: "plank", cue: "Dome upper back and pull knee tightly to chest.", desc: "Dynamic core compression in plank." },
+      { id: "yg4_4", name: "Warrior II Deep Stance", target: "Quads, Adductors & Shoulders", reps: "50 sec", durationSec: 50, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Narrow_Stance_Hack_Squats/0.jpg", anim: "lunge", cue: "Track front knee over second toe, gaze steadily.", desc: "Sustained isometric leg endurance." },
+      { id: "yg4_5", name: "Side Angle Extended Reach", target: "Obliques & Lateral Chain", reps: "45 sec", durationSec: 45, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Side_Lateral_Raise/1.jpg", anim: "lunge", cue: "Hover bottom hand off shin to fire obliques.", desc: "Strengthens lateral core without collapsing." },
+      { id: "yg4_6", name: "Side Plank Star Hold", target: "Obliques & Glute Medius", reps: "40 sec", durationSec: 40, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Glute/0.jpg", anim: "plank", cue: "Stack hips vertically and push floor away.", desc: "High-tension lateral pillar stability." },
+      { id: "yg4_7", name: "Warrior III Balance", target: "Hamstrings, Glutes & Core", reps: "40 sec", durationSec: 40, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Jerk_Balance/0.jpg", anim: "lunge", cue: "Keep pelvis level as back leg extends parallel.", desc: "Single-leg balance and posterior chain control." },
+      { id: "yg4_8", name: "Crow Pose Prep / Tuck", target: "Wrists, Core & Triceps", reps: "35 sec", durationSec: 35, restSec: 20, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Triceps_Press/0.jpg", anim: "pushup", cue: "Gaze forward past fingertips, engage pelvic floor.", desc: "Builds arm balance proprioception." },
+      { id: "yg4_9", name: "Boat Pose Navasana", target: "Hip Flexors & Rectus Abdominis", reps: "45 sec", durationSec: 45, restSec: 15, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Hip_Adduction/0.jpg", anim: "crunch", cue: "Lift sternum, straighten legs if spine stays neutral.", desc: "Isometric V-sit core hold." },
       { id: "yg4_10", name: "Seated Forward Fold Cool-Down", target: "Back & Nervous System", reps: "55 sec", durationSec: 55, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Dumbbell_Palms-Down_Wrist_Curl/0.jpg", anim: "crunch", cue: "Slow exhales, drop heart rate smoothly.", desc: "Lowers cortisol after high-output flow." },
     ]
   },
@@ -4687,19 +4687,19 @@ export const MODULES: Module[] = [
     level: "Beginner",
     durationMins: 18,
     calories: 90,
-    img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ankle_On_The_Knee/0.jpg",
     color: "#1A3E72",
     exercises: [
-      { id: "yg5_1", name: "Child's Pose Wide-Knee", target: "Lower Back & Shoulders", reps: "60 sec", durationSec: 60, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Childs_Pose/0.jpg", anim: "plank", cue: "Forehead resting down, 4-second inhale, 6-second exhale.", desc: "Signals vagus nerve relaxation." },
+      { id: "yg5_1", name: "Child's Pose Wide-Knee", target: "Lower Back & Shoulders", reps: "60 sec", durationSec: 60, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lower_Back-SMR/1.jpg", anim: "plank", cue: "Forehead resting down, 4-second inhale, 6-second exhale.", desc: "Signals vagus nerve relaxation." },
       { id: "yg5_2", name: "Seated Neck & Trap Release", target: "Cervical Spine", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Head_Harness_Neck_Resistance/0.jpg", anim: "calf", cue: "Tilt ear gently toward shoulder without pulling.", desc: "Relieves upper trapezius tension." },
-      { id: "yg5_3", name: "Reclined Butterfly", target: "Hips & Chest", reps: "60 sec", durationSec: 60, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg", anim: "crunch", cue: "Let knees fall open naturally, palms facing up.", desc: "Passive pelvic and pectoral opening." },
+      { id: "yg5_3", name: "Reclined Butterfly", target: "Hips & Chest", reps: "60 sec", durationSec: 60, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg", anim: "crunch", cue: "Let knees fall open naturally, palms facing up.", desc: "Passive pelvic and pectoral opening." },
       { id: "yg5_4", name: "Knees-to-Chest Apanasana", target: "Lumbar Spine", reps: "50 sec", durationSec: 50, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hug_Knees_To_Chest/0.jpg", anim: "crunch", cue: "Rock gently side to side to massage sacrum.", desc: "Releases lower back compression." },
       { id: "yg5_5", name: "Legs Up the Wall Viparita", target: "Venous Return & Calves", reps: "75 sec", durationSec: 75, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_Pass_Between_The_Legs/0.jpg", anim: "crunch", cue: "Extend legs vertically, soften jaw and eyes.", desc: "Drains lower-limb fatigue and lowers heart rate." },
-      { id: "yg5_6", name: "Supine Hamstring Strapless", target: "Hamstrings", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/90_90_Hamstring/0.jpg", anim: "crunch", cue: "Hold behind thigh, relax shoulders to mat.", desc: "Gentle supine leg decompression." },
-      { id: "yg5_7", name: "Reclined Twist Right", target: "Spine & Obliques", reps: "50 sec", durationSec: 50, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plate_Twist/0.jpg", anim: "crunch", cue: "Anchor left shoulder blade down.", desc: "Restorative spinal rotation." },
-      { id: "yg5_8", name: "Reclined Twist Left", target: "Spine & Obliques", reps: "50 sec", durationSec: 50, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plate_Twist/0.jpg", anim: "crunch", cue: "Anchor right shoulder blade down.", desc: "Symmetrical evening spine release." },
+      { id: "yg5_6", name: "Supine Hamstring Strapless", target: "Hamstrings", reps: "45 sec", durationSec: 45, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Hamstring/0.jpg", anim: "crunch", cue: "Hold behind thigh, relax shoulders to mat.", desc: "Gentle supine leg decompression." },
+      { id: "yg5_7", name: "Reclined Twist Right", target: "Spine & Obliques", reps: "50 sec", durationSec: 50, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plate_Twist/1.jpg", anim: "crunch", cue: "Anchor left shoulder blade down.", desc: "Restorative spinal rotation." },
+      { id: "yg5_8", name: "Reclined Twist Left", target: "Spine & Obliques", reps: "50 sec", durationSec: 50, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Russian_Twist/1.jpg", anim: "crunch", cue: "Anchor right shoulder blade down.", desc: "Symmetrical evening spine release." },
       { id: "yg5_9", name: "Box Breathing 4-4-4-4", target: "Autonomic Nervous System", reps: "60 sec", durationSec: 60, restSec: 10, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Box_Skip/0.jpg", anim: "plank", cue: "Inhale 4s, hold 4s, exhale 4s, hold 4s.", desc: "Calms sympathetic drive before sleep." },
-      { id: "yg5_10", name: "Savasana Deep Rest", target: "Full Body Recovery", reps: "75 sec", durationSec: 75, restSec: 0, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg", anim: "plank", cue: "Release all muscular effort completely.", desc: "Integrates movement session for deep sleep." },
+      { id: "yg5_10", name: "Savasana Deep Rest", target: "Full Body Recovery", reps: "75 sec", durationSec: 75, restSec: 0, img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Medicine_Ball_Full_Twist/1.jpg", anim: "plank", cue: "Release all muscular effort completely.", desc: "Integrates movement session for deep sleep." },
     ]
   },
 ];
