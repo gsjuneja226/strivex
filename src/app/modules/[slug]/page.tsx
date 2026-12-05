@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { MODULES, Exercise } from "@/lib/modules";
 import { recordCompletedModule, recordPersonalRecord, loadProfile } from "@/lib/storage";
+import { downloadWorkoutFlexCard } from "@/lib/flexCard";
 import confetti from "canvas-confetti";
 import { CameraFormTracker } from "@/components/CameraFormTracker";
 import {
@@ -28,6 +29,7 @@ import {
   MicOff,
   Trophy,
   Share2,
+  Download,
 } from "lucide-react";
 
 function speakCue(text: string) {
@@ -399,6 +401,22 @@ export default function ModulePlayerPage() {
     };
   }, [voiceCmdActive, timerMode, currentIndex]);
 
+  const triggerFlexCard = () => {
+    const athlete = loadProfile()?.name || "Athlete";
+    downloadWorkoutFlexCard({
+      athleteName: athlete,
+      moduleTitle: mod.title,
+      category: mod.category,
+      level: mod.level,
+      durationMins: mod.durationMins,
+      calories: mod.calories,
+      drillsCompleted: Math.max(completedIds.length, 1),
+      totalDrills: exercises.length,
+      aiReps: sessionReps,
+      prHighlight: prBanner,
+    });
+  };
+
   const shareChallengeLink = () => {
     if (typeof window === "undefined") return;
     const athlete = loadProfile()?.name || "Athlete";
@@ -572,6 +590,14 @@ export default function ModulePlayerPage() {
             >
               {voiceCmdActive ? <Mic size={13} /> : <MicOff size={13} />}
               <span className="hidden lg:inline">{voiceCmdActive ? "Listening" : "Voice Cmd"}</span>
+            </button>
+            <button
+              onClick={triggerFlexCard}
+              className="px-2 sm:px-2.5 py-1.5 rounded-full border border-slate-200 text-navy bg-white hover:border-navy text-[10px] sm:text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors"
+              title="Download Workout Flex Card PNG"
+            >
+              <Download size={13} className="text-navy" />
+              <span className="hidden lg:inline">Flex Card</span>
             </button>
             <button
               onClick={shareChallengeLink}

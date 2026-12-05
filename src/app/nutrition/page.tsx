@@ -456,6 +456,25 @@ export default function NutritionPage() {
     scannedMeals.reduce((acc, m) => acc + m.fat, 0) +
     appliedEthnicMeals.reduce((acc, m) => acc + m.scaledFat, 0);
 
+  const remCal = Math.max(0, targets.calories - totalCalories);
+  const remProt = Math.max(0, targets.protein - totalProtein);
+  const remCarb = Math.max(0, targets.carbs - totalCarbs);
+  const remFat = Math.max(0, targets.fat - totalFat);
+
+  const gapRecommendations = useMemo(() => {
+    if (remCal <= 50 && remProt <= 5) return [];
+    return NUTRITION_ITEMS.filter((m) => !loggedMealIds.includes(m.id))
+      .map((m) => {
+        const calPenalty = m.calories > remCal + 100 ? (m.calories - remCal) * 1.5 : 0;
+        const protMatch = Math.min(m.protein, Math.max(10, remProt)) * 3;
+        const score = protMatch - calPenalty - Math.abs(m.calories - Math.min(remCal, 450)) * 0.15;
+        return { meal: m, score };
+      })
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3)
+      .map((x) => x.meal);
+  }, [remCal, remProt, loggedMealIds]);
+
   const toggleLogMeal = (id: string) => {
     setLoggedMealIds((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
@@ -1004,6 +1023,65 @@ export default function NutritionPage() {
               />
             </div>
           </div>
+        </div>
+
+        {/* Live Macro Gap Filler */}
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm space-y-3.5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-coral-dark">
+                Smart Macro Gap Filler
+              </span>
+              <h2 className="text-base sm:text-lg font-black uppercase tracking-tight text-navy">
+                {gapRecommendations.length > 0
+                  ? "Close Today's Remaining Targets"
+                  : "Daily Macro Targets Dialed In"}
+              </h2>
+            </div>
+
+            <div className={`flex flex-wrap items-center gap-2 text-[11px] font-mono ${edSafeMode ? "blur-sm select-none" : ""}`}>
+              <span className="px-2.5 py-1 rounded-full bg-slate-100 text-navy font-bold">
+                Left: {remCal} kcal
+              </span>
+              <span className="px-2.5 py-1 rounded-full bg-navy/5 text-navy font-bold">
+                +{remProt}g P
+              </span>
+              <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+                +{remCarb}g C
+              </span>
+              <span className="px-2.5 py-1 rounded-full bg-coral/10 text-coral-dark font-bold">
+                +{remFat}g F
+              </span>
+            </div>
+          </div>
+
+          {gapRecommendations.length > 0 && (
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {gapRecommendations.map((item) => (
+                <div
+                  key={item.id}
+                  className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3"
+                >
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-bold uppercase text-coral-dark">
+                      {item.category}
+                    </div>
+                    <div className="text-xs font-black text-navy truncate">{item.name}</div>
+                    <div className="text-[10px] font-mono text-slate-500 mt-0.5">
+                      <span className={edSafeMode ? "blur-sm select-none" : ""}>{item.calories} kcal</span> &bull; P:{item.protein}g &bull; C:{item.carbs}g
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => toggleLogMeal(item.id)}
+                    className="px-3 py-1.5 rounded-full bg-navy text-white text-[10px] font-bold uppercase tracking-wider hover:bg-coral transition-colors flex-shrink-0"
+                  >
+                    + Fill
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Hydration Bar */}
