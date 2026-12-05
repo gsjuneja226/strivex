@@ -26,6 +26,7 @@ const CoachPlanSchema = z.object({
     z.object({
       day: z.string(),
       session: z.string(),
+      slug: z.string(),
       rpeTarget: z.string(),
       rationale: z.string(),
     })
@@ -105,38 +106,7 @@ export async function POST(req: Request) {
         dailyCalories === minFloor
           ? `Caloric floor enforced at ${minFloor} kcal (${input.sex}) per clinical safety guidelines.`
           : undefined,
-      weeklyFocus: [
-        {
-          day: "Mon",
-          session: input.equipment === "bodyweight" ? "Chest Sculpt Protocol" : "Upper Push Hypertrophy",
-          rpeTarget: deloadRecommended ? "RPE 6" : "RPE 8",
-          rationale: "Primary horizontal press & scapular stability",
-        },
-        {
-          day: "Tue",
-          session: "Leg Power Squat",
-          rpeTarget: deloadRecommended ? "RPE 6" : "RPE 8.5",
-          rationale: "Lower-body mechanical tension & knee-dominant power",
-        },
-        {
-          day: "Wed",
-          session: "Pranayama & Spine Mobility Flow",
-          rpeTarget: "RPE 4",
-          rationale: "Vagal tone recovery & thoracic decompression",
-        },
-        {
-          day: "Thu",
-          session: "Back Lat Width & Rear Delt",
-          rpeTarget: deloadRecommended ? "RPE 6" : "RPE 8",
-          rationale: "Vertical & horizontal pull balance",
-        },
-        {
-          day: "Fri",
-          session: "Full Body Metabolic Ignition",
-          rpeTarget: "RPE 7.5",
-          rationale: "Zone 2–4 mitochondrial conditioning",
-        },
-      ],
+      weeklyFocus: buildCustomWeeklyFocus(input.goal, input.equipment, deloadRecommended, input.soreness),
     });
 
     return NextResponse.json({
@@ -194,4 +164,64 @@ function buildAdaptation(notes?: string, deloadRecommended?: boolean) {
         ? reasons.join(" ")
         : "Your current mesocycle volume and calorie targets are well balanced. Keep RPE at 7-8 and prioritize 7.5h+ sleep.",
   };
+}
+
+function buildCustomWeeklyFocus(
+  goal: "hypertrophy" | "fat_loss" | "longevity" | "athletic",
+  equipment: "bodyweight" | "dumbbells" | "mixed",
+  deload: boolean,
+  soreness: "low" | "moderate" | "high"
+) {
+  const bw = equipment === "bodyweight";
+  const rpeHigh = deload ? "RPE 6" : soreness === "low" ? "RPE 8.5" : "RPE 8";
+  const rpeMod = deload ? "RPE 5.5" : "RPE 7.5";
+
+  if (deload) {
+    return [
+      { day: "Mon", session: "Morning Sun Salutation Flow", slug: "yoga-morning-sun-salutation", rpeTarget: "RPE 5", rationale: "Gentle blood flow & nervous system reset" },
+      { day: "Tue", session: "Chest Bodyweight Sculpt", slug: "chest-bodyweight-sculpt", rpeTarget: "RPE 6", rationale: "Light technique sets, stop 3+ reps shy of failure" },
+      { day: "Wed", session: "Spinal Decompression & Posture", slug: "yoga-spinal-decompression", rpeTarget: "RPE 4", rationale: "Thoracic extension & recovery" },
+      { day: "Thu", session: "Leg Power Squat", slug: "leg-power-squat", rpeTarget: "RPE 6", rationale: "Controlled tempo lower-body flush" },
+      { day: "Fri", session: "Evening Parasympathetic Reset", slug: "yoga-evening-restorative", rpeTarget: "RPE 4", rationale: "Full CNS recovery before next mesocycle" },
+    ];
+  }
+
+  if (goal === "fat_loss") {
+    return [
+      { day: "Mon", session: "Full Body Metabolic Ignition", slug: "full-body-metabolic-ignition", rpeTarget: rpeHigh, rationale: "High-density circuit to spike daily burn" },
+      { day: "Tue", session: bw ? "Leg Power Squat" : "Bulgarian Split Squat", slug: bw ? "leg-power-squat" : "leg-bulgarian-split-squat", rpeTarget: rpeHigh, rationale: "Large lower-body muscle mass energy output" },
+      { day: "Wed", session: "Core Abs Shred", slug: "core-abs-shred", rpeTarget: rpeMod, rationale: "Active metabolic core & trunk conditioning" },
+      { day: "Thu", session: "Tabata Conditioning Burnout", slug: "conditioning-tabata-burnout", rpeTarget: rpeHigh, rationale: "20s/10s EPOC interval engine" },
+      { day: "Fri", session: "Deep Hip & Hamstring Release", slug: "yoga-deep-hip-hamstring", rpeTarget: "RPE 4.5", rationale: "Lower cortisol & restore joint mobility" },
+    ];
+  }
+
+  if (goal === "longevity") {
+    return [
+      { day: "Mon", session: "Morning Sun Salutation Flow", slug: "yoga-morning-sun-salutation", rpeTarget: "RPE 5.5", rationale: "Breath-synced full-body joint warm-up" },
+      { day: "Tue", session: "Deadbug Anti-Extension Core", slug: "core-deadbug-anti-extension", rpeTarget: "RPE 6.5", rationale: "Spine-safe deep transverse core bracing" },
+      { day: "Wed", session: "Spinal Decompression & Posture", slug: "yoga-spinal-decompression", rpeTarget: "RPE 5", rationale: "Counteracts sitting & thoracic stiffness" },
+      { day: "Thu", session: "Kinetic Recovery Mobility", slug: "mobility-kinetic-recovery", rpeTarget: "RPE 5.5", rationale: "Ankle, hip, and shoulder capsule health" },
+      { day: "Fri", session: "Evening Parasympathetic Reset", slug: "yoga-evening-restorative", rpeTarget: "RPE 4", rationale: "Vagal tone & deep sleep readiness" },
+    ];
+  }
+
+  if (goal === "athletic") {
+    return [
+      { day: "Mon", session: "Explosive Plyo Push Power", slug: "chest-explosive-plyo", rpeTarget: rpeHigh, rationale: "Upper-body rate of force development" },
+      { day: "Tue", session: "Pistol Squat Progression", slug: "leg-pistol-progression", rpeTarget: rpeHigh, rationale: "Unilateral leg power & balance" },
+      { day: "Wed", session: "Power Vinyasa Core Flow", slug: "yoga-power-vinyasa-core", rpeTarget: rpeMod, rationale: "Dynamic stability & rotational control" },
+      { day: "Thu", session: "Sprint Cadence Conditioning", slug: "conditioning-sprint-cadence", rpeTarget: rpeHigh, rationale: "Anaerobic speed & stride turnover" },
+      { day: "Fri", session: "Hollow Body Gymnastic Core", slug: "core-hollow-body-gymnastic", rpeTarget: rpeMod, rationale: "Midline tension transfer for sport" },
+    ];
+  }
+
+  // hypertrophy
+  return [
+    { day: "Mon", session: bw ? "Chest Bodyweight Sculpt" : "Chest Dumbbell Hypertrophy", slug: bw ? "chest-bodyweight-sculpt" : "chest-dumbbell-hypertrophy", rpeTarget: rpeHigh, rationale: "Primary pectoral mechanical tension" },
+    { day: "Tue", session: bw ? "Bodyweight Back Rows" : "Dumbbell Lat Density", slug: bw ? "back-bodyweight-rows" : "back-dumbbell-lat-density", rpeTarget: rpeHigh, rationale: "Scapular retraction & lat width" },
+    { day: "Wed", session: bw ? "Leg Power Squat" : "Bulgarian Split Squat", slug: bw ? "leg-power-squat" : "leg-bulgarian-split-squat", rpeTarget: rpeHigh, rationale: "Quad & glute hypertrophy stimulus" },
+    { day: "Thu", session: bw ? "Pike Handstand Shoulders" : "Overhead Shoulder Press", slug: bw ? "shoulders-pike-handstand" : "shoulders-overhead-press", rpeTarget: rpeMod, rationale: "3D deltoid cap & overhead strength" },
+    { day: "Fri", session: bw ? "Close-Grip Tricep Power" : "Bicep Peak Hypertrophy", slug: bw ? "triceps-close-grip-power" : "biceps-peak-hypertrophy", rpeTarget: rpeMod, rationale: "Arm volume & metabolic finisher" },
+  ];
 }

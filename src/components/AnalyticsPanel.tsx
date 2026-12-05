@@ -1,5 +1,6 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import {
   ResponsiveContainer,
   AreaChart,
@@ -9,8 +10,8 @@ import {
   Tooltip,
   CartesianGrid,
 } from "recharts";
-import { Sparkles, Flame, Trophy, ShieldAlert, Loader2 } from "lucide-react";
-import type { StoredHistory } from "@/lib/storage";
+import { Sparkles, Flame, Trophy, ShieldAlert, Loader2, Play } from "lucide-react";
+import { loadProfile, StoredHistory } from "@/lib/storage";
 
 const WEEKLY_TELEMETRY = [
   { day: "Mon", minutes: 42, calories: 380 },
@@ -38,6 +39,7 @@ interface CoachPlanResponse {
     weeklyFocus: {
       day: string;
       session: string;
+      slug?: string;
       rpeTarget: string;
       rationale: string;
     }[];
@@ -48,8 +50,23 @@ export function AnalyticsPanel({ history }: { history: StoredHistory }) {
   const [goal, setGoal] = useState<"hypertrophy" | "fat_loss" | "longevity" | "athletic">("hypertrophy");
   const [rpe, setRpe] = useState(8);
   const [soreness, setSoreness] = useState<"low" | "moderate" | "high">("moderate");
+  const [equipment, setEquipment] = useState<"bodyweight" | "dumbbells" | "mixed">("mixed");
   const [loading, setLoading] = useState(false);
   const [coachData, setCoachData] = useState<CoachPlanResponse | null>(null);
+
+  useEffect(() => {
+    const p = loadProfile();
+    if (p) {
+      if (p.equipPref === "without") setEquipment("bodyweight");
+      else if (p.equipPref === "with") setEquipment("dumbbells");
+      else setEquipment("mixed");
+
+      if (p.goal === "fat_loss") setGoal("fat_loss");
+      else if (p.goal === "mobility") setGoal("longevity");
+      else if (p.goal === "calisthenics") setGoal("athletic");
+      else setGoal("hypertrophy");
+    }
+  }, []);
 
   const prEntries = Object.entries(history.personalRecords || {});
   const activityMap = history.dailyActivity || {};
@@ -66,18 +83,23 @@ export function AnalyticsPanel({ history }: { history: StoredHistory }) {
   const runAiCoach = async () => {
     setLoading(true);
     try {
+      const profile = loadProfile();
+      const weightKg = profile ? Math.min(250, Math.max(35, Math.round(parseFloat(profile.weight) || 75))) : 75;
+      const heightCm = profile ? Math.min(230, Math.max(120, Math.round(parseFloat(profile.height) || 178))) : 178;
+      const age = profile ? Math.min(95, Math.max(16, parseInt(profile.age, 10) || 27)) : 27;
+
       const res = await fetch("/api/coach", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           goal,
-          sex: "male",
-          weightKg: 75,
-          heightCm: 178,
-          age: 27,
+          sex: profile?.sex || "male",
+          weightKg,
+          heightCm,
+          age,
           rpeLastWeek: rpe,
           soreness,
-          equipment: "mixed",
+          equipment,
         }),
       });
       const json = (await res.json()) as CoachPlanResponse;
@@ -223,7 +245,7 @@ export function AnalyticsPanel({ history }: { history: StoredHistory }) {
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-1.5">
             <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
               Primary Goal
@@ -237,6 +259,21 @@ export function AnalyticsPanel({ history }: { history: StoredHistory }) {
               <option value="fat_loss">Body Recomposition</option>
               <option value="longevity">Longevity &amp; Mobility</option>
               <option value="athletic">Athletic Conditioning</option>
+            </select>
+          </div>
+
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-1.5">
+            <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+              Equipment
+            </label>
+            <select
+              value={equipment}
+              onChange={(e) => setEquipment(e.target.value as typeof equipment)}
+              className="w-full bg-white text-navy text-xs font-bold rounded-xl px-3 py-2 border border-slate-200 focus:outline-none focus:border-navy"
+            >
+              <option value="mixed">Mixed / Full</option>
+              <option value="bodyweight">No Equipment</option>
+              <option value="dumbbells">Dumbbells Only</option>
             </select>
           </div>
 
@@ -301,13 +338,22 @@ export function AnalyticsPanel({ history }: { history: StoredHistory }) {
 
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
               {coachData.plan.weeklyFocus.map((d) => (
-                <div key={d.day} className="bg-white border border-slate-200 rounded-xl p-3 space-y-1 shadow-sm">
-                  <div className="flex items-center justify-between text-[10px] font-mono text-coral-dark font-bold">
-                    <span>{d.day}</span>
-                    <span>{d.rpeTarget}</span>
+                <div key={d.day} className="bg-white border border-slate-200 rounded-xl p-3 flex flex-col justify-between gap-2.5 shadow-sm">
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between text-[10px] font-mono text-coral-dark font-bold">
+                      <span>{d.day}</span>
+                      <span>{d.rpeTarget}</span>
+                    </div>
+                    <div className="text-xs font-bold text-navy leading-snug">{d.session}</div>
+                    <div className="text-[10px] text-slate-500 leading-snug">{d.rationale}</div>
                   </div>
-                  <div className="text-xs font-bold text-navy leading-snug">{d.session}</div>
-                  <div className="text-[10px] text-slate-500 leading-snug">{d.rationale}</div>
+                  <Link
+                    href={`/modules/${d.slug || "chest-bodyweight-sculpt"}`}
+                    className="w-full py-1.5 rounded-lg bg-navy hover:bg-coral text-white text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1 transition-colors"
+                  >
+                    <Play size={10} fill="currentColor" />
+                    <span>Start</span>
+                  </Link>
                 </div>
               ))}
             </div>
