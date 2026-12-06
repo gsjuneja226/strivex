@@ -1,14 +1,20 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Play, Clock, Flame, Wind } from "lucide-react";
+import { Play, Clock, Flame, Wind, Heart } from "lucide-react";
 import { MODULES } from "@/lib/modules";
 import { PranayamaSanctuary } from "@/components/PranayamaSanctuary";
+import { loadFavorites, toggleFavoriteSlug } from "@/lib/storage";
 
 const LEVELS = ["All", "Beginner", "Intermediate", "Advanced"];
 
 export default function YogaPage() {
   const [selectedLevel, setSelectedLevel] = useState("All");
+  const [favorites, setFavorites] = useState<string[]>([]);
+
+  useEffect(() => {
+    setFavorites(loadFavorites());
+  }, []);
 
   const yogaModules = MODULES.filter(
     (m) =>
@@ -99,8 +105,22 @@ export default function YogaPage() {
                   <div className="absolute top-3 left-3 bg-navy text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded">
                     Yoga Flow
                   </div>
-                  <div className="absolute top-3 right-3 bg-white text-navy text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded border border-slate-200">
-                    {m.level}
+                  <div className="absolute top-3 right-3 flex items-center gap-1.5">
+                    <span className="bg-white text-navy text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded border border-slate-200">
+                      {m.level}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setFavorites(toggleFavoriteSlug(m.slug))}
+                      className={`p-1.5 rounded-full border transition-colors shadow-sm ${
+                        favorites.includes(m.slug)
+                          ? "bg-coral text-white border-coral"
+                          : "bg-white/95 text-navy border-slate-200 hover:border-coral"
+                      }`}
+                      aria-label={favorites.includes(m.slug) ? "Remove from saved" : "Save flow"}
+                    >
+                      <Heart size={13} fill={favorites.includes(m.slug) ? "white" : "none"} />
+                    </button>
                   </div>
                 </div>
 

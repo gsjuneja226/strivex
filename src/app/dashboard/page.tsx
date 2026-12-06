@@ -2,7 +2,19 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { loadProfile, loadNutrition, loadHistory, StoredProfile, StoredNutrition, StoredHistory } from "@/lib/storage";
+import {
+  loadProfile,
+  loadNutrition,
+  loadHistory,
+  loadWeightLogs,
+  logDailyWeight,
+  loadDailyChecklist,
+  toggleDailyChecklistItem,
+  StoredProfile,
+  StoredNutrition,
+  StoredHistory,
+  WeightEntry,
+} from "@/lib/storage";
 import { AnalyticsPanel } from "@/components/AnalyticsPanel";
 import { AnatomyMap } from "@/components/AnatomyMap";
 import {
@@ -158,12 +170,36 @@ export default function DashboardPage() {
     totalMinutes: 0,
     totalCalories: 0,
   });
+  const [weightLogs, setWeightLogs] = useState<WeightEntry[]>([]);
+  const [weightInput, setWeightInput] = useState("75");
+  const [checklist, setChecklist] = useState<string[]>([]);
 
   useEffect(() => {
-    setProfile(loadProfile());
-    setNutrition(loadNutrition());
-    setHistory(loadHistory());
+    const p = loadProfile();
+    const n = loadNutrition();
+    const h = loadHistory();
+    const wLogs = loadWeightLogs();
+    setProfile(p);
+    setNutrition(n);
+    setHistory(h);
+    setWeightLogs(wLogs);
+    if (wLogs.length > 0) {
+      setWeightInput(String(wLogs[wLogs.length - 1].weightKg));
+    } else if (p?.weight) {
+      setWeightInput(p.weight);
+    }
+    setChecklist(loadDailyChecklist());
   }, []);
+
+  const todayKey = new Date().toISOString().slice(0, 10);
+  const autoWorkoutDone = (history.dailyActivity?.[todayKey] || 0) > 0;
+  const autoWaterDone = (nutrition?.waterMl ?? 0) >= 2500;
+  const autoMealsDone = (nutrition?.loggedMealIds.length ?? 0) >= 3;
+
+  const isChecked = (id: string, auto: boolean) => checklist.includes(id) || auto;
+  const latestWeight = weightLogs.length > 0 ? weightLogs[weightLogs.length - 1].weightKg : parseFloat(profile?.weight || "75");
+  const firstWeight = weightLogs.length > 1 ? weightLogs[0].weightKg : latestWeight;
+  const weightDelta = Number((latestWeight - firstWeight).toFixed(1));
 
   const athleteName = profile?.name || "Athlete";
   const waterLiters = ((nutrition?.waterMl ?? 1750) / 1000).toFixed(1);
@@ -306,6 +342,66 @@ export default function DashboardPage() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* 3-Item Today's Simple Checklist */}
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-coral-dark">
+                Daily Habits
+              </span>
+              <h2 className="text-sm sm:text-base font-black uppercase tracking-tight text-navy">
+                Today&apos;s Simple Checklist
+              </h2>
+            </div>
+            <span className="text-[11px] font-mono text-slate-500">
+              {[
+                isChecked("workout", autoWorkoutDone),
+                isChecked("water", autoWaterDone),
+                isChecked("meals", autoMealsDone),
+              ].filter(Boolean).length}
+              /3 Done Today
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            {[
+              { id: "workout", label: "Complete Today's Workout", auto: autoWorkoutDone, href: todayScheduled ? `/modules/${todayScheduled.slug}` : "/modules" },
+              { id: "water", label: "Drink 2.5L–3L Water", auto: autoWaterDone, href: "/nutrition" },
+              { id: "meals", label: "Hit Daily Protein & Meals", auto: autoMealsDone, href: "/nutrition" },
+            ].map((item) => {
+              const done = isChecked(item.id, item.auto);
+              return (
+                <div
+                  key={item.id}
+                  onClick={() => setChecklist(toggleDailyChecklistItem(item.id))}
+                  className={`p-3 rounded-xl border cursor-pointer transition-all flex items-center justify-between gap-2 ${
+                    done
+                      ? "bg-emerald-50 border-emerald-200 text-emerald-900"
+                      : "bg-slate-50 border-slate-200 text-navy hover:border-navy"
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <CheckCircle2
+                      size={18}
+                      className={done ? "text-emerald-600 flex-shrink-0" : "text-slate-300 flex-shrink-0"}
+                    />
+                    <span className={`text-xs font-bold truncate ${done ? "line-through opacity-75" : ""}`}>
+                      {item.label}
+                    </span>
+                  </div>
+                  <Link
+                    href={item.href}
+                    onClick={(e) => e.stopPropagation()}
+                    className="text-[10px] font-bold uppercase text-coral-dark hover:underline flex-shrink-0"
+                  >
+                    Go &rarr;
+                  </Link>
+                </div>
+              );
+            })}
           </div>
         </div>
 
@@ -923,14 +1019,40 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            {/* Goal 3: Weight */}
-            <div className="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 shadow-sm space-y-2">
+            {/* Goal 3: Interactive Today's Weight Log */}
+            <div className="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 shadow-sm space-y-2 col-span-2 sm:col-span-1">
               <div className="flex items-center justify-between text-xs font-bold text-slate-500">
-                <span>Weight</span>
-                <span className="text-[10px] font-mono text-slate-400">59/55 kg</span>
+                <span>Body Weight</span>
+                <span className="text-[10px] font-mono text-navy font-bold">
+                  {latestWeight} kg{" "}
+                  {weightLogs.length > 1 && (
+                    <span className={weightDelta <= 0 ? "text-emerald-600" : "text-coral-dark"}>
+                      ({weightDelta > 0 ? `+${weightDelta}` : weightDelta})
+                    </span>
+                  )}
+                </span>
               </div>
-              <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                <div className="h-full bg-emerald-500 w-[78%] rounded-full" />
+              <div className="flex items-center gap-1.5">
+                <input
+                  type="number"
+                  step="0.1"
+                  value={weightInput}
+                  onChange={(e) => setWeightInput(e.target.value)}
+                  className="w-full px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold text-navy focus:outline-none focus:border-navy"
+                  aria-label="Today's weight in kg"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    const val = parseFloat(weightInput);
+                    if (val > 25 && val < 300) {
+                      setWeightLogs(logDailyWeight(val));
+                    }
+                  }}
+                  className="px-2.5 py-1 rounded-lg bg-navy text-white text-[10px] font-bold uppercase tracking-wider hover:bg-coral transition-colors flex-shrink-0"
+                >
+                  Log
+                </button>
               </div>
             </div>
 

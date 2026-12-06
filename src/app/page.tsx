@@ -268,7 +268,7 @@ export default function HomePage() {
               <div className="lg:col-span-6 space-y-6">
                 <div>
                   <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400">
-                    Mifflin-St Jeor Calibration
+                    Science-Backed Calorie Estimator
                   </span>
                   <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black uppercase tracking-tight text-navy mt-1">
                     Instant Schedule & Metabolic Estimator
@@ -351,15 +351,15 @@ export default function HomePage() {
                 </div>
 
                 <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-1">
-                  <div className="text-[10px] font-bold uppercase text-slate-400">Resting BMR</div>
-                  <div className="text-3xl font-black text-navy">{bmr}</div>
-                  <div className="text-[11px] text-slate-400">kcal/day baseline</div>
+                  <div className="text-[10px] font-bold uppercase text-slate-400">Resting Burn (BMR)</div>
+                  <div className="text-2xl sm:text-3xl font-black text-navy">{bmr}</div>
+                  <div className="text-[11px] text-slate-400">kcal/day at rest</div>
                 </div>
 
                 <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-1">
-                  <div className="text-[10px] font-bold uppercase text-slate-400">Active TDEE</div>
-                  <div className="text-3xl font-black text-navy">{tdee}</div>
-                  <div className="text-[11px] text-slate-400">kcal/day demand</div>
+                  <div className="text-[10px] font-bold uppercase text-slate-400">Daily Calorie Burn</div>
+                  <div className="text-2xl sm:text-3xl font-black text-navy">{tdee}</div>
+                  <div className="text-[11px] text-slate-400">kcal/day active target</div>
                 </div>
 
                 <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-1">

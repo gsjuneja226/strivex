@@ -317,6 +317,7 @@ export default function ModulePlayerPage() {
   const [completedIds, setCompletedIds] = useState<string[]>([]);
   const [isFinished, setIsFinished] = useState(false);
   const [viewMode, setViewMode] = useState<"diagram" | "photo" | "camera">("photo");
+  const [easyMode, setEasyMode] = useState(false);
   const [voiceCmdActive, setVoiceCmdActive] = useState(false);
   const [lastVoiceCmd, setLastVoiceCmd] = useState<string | null>(null);
   const [challengeTarget, setChallengeTarget] = useState<{ name: string; reps: number } | null>(null);
@@ -400,6 +401,35 @@ export default function ModulePlayerPage() {
       }
     };
   }, [voiceCmdActive, timerMode, currentIndex]);
+
+  const getEasyTip = (anim: Exercise["anim"]) => {
+    switch (anim) {
+      case "pushup":
+        return "Easier: Drop to your knees or place hands on a sturdy bench/wall.";
+      case "squat":
+      case "lunge":
+        return "Easier: Hold a chair or wall for balance and squat halfway down.";
+      case "plank":
+      case "downdog":
+        return "Easier: Lower your knees to the mat and hold a steady breath.";
+      case "dip":
+        return "Easier: Bend your knees with feet flat on the floor to take off weight.";
+      default:
+        return "Easier: Slow down the pace, use lighter resistance, and shorten the hold.";
+    }
+  };
+
+  const toggleEasyMode = () => {
+    const next = !easyMode;
+    setEasyMode(next);
+    if (timerMode === "work" && !isPlaying) {
+      setTimeLeft(
+        next
+          ? Math.max(15, Math.round(currentExercise.durationSec * 0.65))
+          : currentExercise.durationSec
+      );
+    }
+  };
 
   const triggerFlexCard = () => {
     const athlete = loadProfile()?.name || "Athlete";
@@ -819,28 +849,47 @@ export default function ModulePlayerPage() {
               />
             </div>
 
-            {/* Voice Coaching Guidance Cue Bar */}
-            <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-start justify-between gap-3">
-              <div className="flex items-start gap-2.5">
-                <Volume2 size={16} className="text-emerald-600 mt-0.5 flex-shrink-0" />
-                <p className="text-xs text-slate-700 leading-relaxed font-medium">
-                  &ldquo;{currentExercise.cue}&rdquo;
-                </p>
+            {/* Voice Coaching Guidance Cue Bar + Make Easier Toggle */}
+            <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 space-y-2.5">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-start gap-2.5">
+                  <Volume2 size={16} className="text-emerald-600 mt-0.5 flex-shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed font-medium">
+                    &ldquo;{currentExercise.cue}&rdquo;
+                  </p>
+                </div>
+                <button
+                  onClick={() => speakCue(currentExercise.cue)}
+                  className="text-[10px] font-bold uppercase tracking-wider text-navy hover:text-emerald-600 flex-shrink-0 pt-0.5"
+                >
+                  Replay Cue
+                </button>
               </div>
-              <button
-                onClick={() => speakCue(currentExercise.cue)}
-                className="text-[10px] font-bold uppercase tracking-wider text-navy hover:text-emerald-600 flex-shrink-0 pt-0.5"
-              >
-                Replay Cue
-              </button>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
+                <span className="text-[11px] text-slate-500">
+                  {easyMode ? getEasyTip(currentExercise.anim) : "Feeling too hard? Switch to a beginner-friendly version."}
+                </span>
+                <button
+                  type="button"
+                  onClick={toggleEasyMode}
+                  className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-colors flex-shrink-0 ${
+                    easyMode
+                      ? "bg-coral text-white"
+                      : "bg-white border border-slate-200 text-navy hover:border-navy"
+                  }`}
+                >
+                  {easyMode ? "Easier Mode: On" : "Make Easier"}
+                </button>
+              </div>
             </div>
 
-            {/* Live Set & PR Logger (Epley 1RM Detection) */}
+            {/* Live Set & Strength Score Logger */}
             <div className="p-3.5 rounded-2xl bg-navy/5 border border-navy/10 space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-navy flex items-center gap-1.5">
                   <Dumbbell size={12} className="text-coral" />
-                  Live Set &amp; PR Logger (Epley e1RM)
+                  Log Your Set &amp; Best Lift (Strength Score)
                 </span>
                 {prBanner && (
                   <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">

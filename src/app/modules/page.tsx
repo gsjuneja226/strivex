@@ -1,8 +1,10 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { MODULES, Module } from "@/lib/modules";
+import { Heart, Search } from "lucide-react";
+import { MODULES } from "@/lib/modules";
 import { AnatomyMap } from "@/components/AnatomyMap";
+import { loadFavorites, toggleFavoriteSlug } from "@/lib/storage";
 
 const CATEGORIES = ["All", "Chest", "Biceps", "Triceps", "Shoulders", "Back", "Legs", "Core", "Conditioning", "Mobility", "Yoga"];
 const EQUIPMENT_TOGGLE = [
@@ -15,7 +17,14 @@ export default function ModulesPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [equipmentMode, setEquipmentMode] = useState<"All" | "without" | "with">("All");
   const [selectedLevel, setSelectedLevel] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [onlyFavorites, setOnlyFavorites] = useState(false);
+  const [favorites, setFavorites] = useState<string[]>([]);
   const [showAnatomy, setShowAnatomy] = useState(false);
+
+  useEffect(() => {
+    setFavorites(loadFavorites());
+  }, []);
 
   const filtered = MODULES.filter((m) => {
     const matchesCat = selectedCategory === "All" || m.category === selectedCategory;
@@ -24,7 +33,15 @@ export default function ModulesPage() {
       (equipmentMode === "without" && m.equipment === "bodyweight") ||
       (equipmentMode === "with" && (m.equipment === "dumbbells" || m.equipment === "mixed"));
     const matchesLevel = selectedLevel === "All" || m.level === selectedLevel;
-    return matchesCat && matchesEquip && matchesLevel;
+    const matchesFav = !onlyFavorites || favorites.includes(m.slug);
+    const q = searchQuery.trim().toLowerCase();
+    const matchesSearch =
+      !q ||
+      m.title.toLowerCase().includes(q) ||
+      m.subtitle.toLowerCase().includes(q) ||
+      m.category.toLowerCase().includes(q) ||
+      m.exercises.some((ex) => ex.name.toLowerCase().includes(q));
+    return matchesCat && matchesEquip && matchesLevel && matchesFav && matchesSearch;
   });
 
   return (
@@ -87,34 +104,63 @@ export default function ModulesPage() {
       )}
       <div className="bg-white border-b border-slate-200 sticky top-14 sm:top-16 z-30 px-4 sm:px-6 py-2.5 sm:py-3.5 shadow-sm">
         <div className="max-w-7xl mx-auto space-y-2.5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            {/* Equipment Toggle (Without Equipment vs With Equipment) */}
-            <div className="inline-flex items-center bg-slate-100 p-1 rounded-full border border-slate-200 self-start">
-              {EQUIPMENT_TOGGLE.map((eq) => (
-                <button
-                  key={eq.id}
-                  onClick={() => setEquipmentMode(eq.id as "All" | "without" | "with")}
-                  className={`px-3 sm:px-4 py-1.5 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-all ${
-                    equipmentMode === eq.id
-                      ? "bg-navy text-white shadow-sm"
-                      : "text-slate-600 hover:text-navy"
-                  }`}
-                >
-                  {eq.label}
-                </button>
-              ))}
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
+              {/* Equipment Toggle (Without Equipment vs With Equipment) */}
+              <div className="inline-flex items-center bg-slate-100 p-1 rounded-full border border-slate-200">
+                {EQUIPMENT_TOGGLE.map((eq) => (
+                  <button
+                    key={eq.id}
+                    onClick={() => setEquipmentMode(eq.id as "All" | "without" | "with")}
+                    className={`px-3 sm:px-3.5 py-1.5 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-all ${
+                      equipmentMode === eq.id
+                        ? "bg-navy text-white shadow-sm"
+                        : "text-slate-600 hover:text-navy"
+                    }`}
+                  >
+                    {eq.label}
+                  </button>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setOnlyFavorites((f) => !f)}
+                className={`px-3 py-1.5 rounded-full border text-[10px] sm:text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors ${
+                  onlyFavorites
+                    ? "bg-coral text-white border-coral"
+                    : "bg-white text-navy border-slate-200 hover:border-navy"
+                }`}
+              >
+                <Heart size={12} fill={onlyFavorites ? "white" : "none"} />
+                <span>Saved ({favorites.length})</span>
+              </button>
             </div>
 
-            <div className="flex items-center justify-between sm:justify-end gap-3 text-[11px] sm:text-xs font-semibold text-slate-500">
-              <span>Showing {filtered.length} Modules</span>
-              {(selectedCategory !== "All" || equipmentMode !== "All" || selectedLevel !== "All") && (
+            <div className="flex items-center gap-2.5">
+              <div className="relative flex-1 sm:w-64">
+                <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder='Search "pushup", "abs", "back"...'
+                  className="w-full pl-8 pr-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 text-xs text-navy focus:outline-none focus:border-navy"
+                />
+              </div>
+              <span className="text-[11px] font-semibold text-slate-500 flex-shrink-0">
+                {filtered.length} Shown
+              </span>
+              {(selectedCategory !== "All" || equipmentMode !== "All" || selectedLevel !== "All" || searchQuery || onlyFavorites) && (
                 <button
                   onClick={() => {
                     setSelectedCategory("All");
                     setEquipmentMode("All");
                     setSelectedLevel("All");
+                    setSearchQuery("");
+                    setOnlyFavorites(false);
                   }}
-                  className="underline text-navy font-bold"
+                  className="underline text-navy font-bold text-xs flex-shrink-0"
                 >
                   Reset
                 </button>
@@ -175,8 +221,22 @@ export default function ModulesPage() {
                     <div className="absolute top-3 left-3 bg-navy text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded">
                       {m.category}
                     </div>
-                    <div className="absolute top-3 right-3 bg-white text-navy text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded border border-slate-200">
-                      {m.level}
+                    <div className="absolute top-3 right-3 flex items-center gap-1.5">
+                      <span className="bg-white text-navy text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded border border-slate-200">
+                        {m.level}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setFavorites(toggleFavoriteSlug(m.slug))}
+                        className={`p-1.5 rounded-full border transition-colors shadow-sm ${
+                          favorites.includes(m.slug)
+                            ? "bg-coral text-white border-coral"
+                            : "bg-white/95 text-navy border-slate-200 hover:border-coral"
+                        }`}
+                        aria-label={favorites.includes(m.slug) ? "Remove from saved" : "Save workout"}
+                      >
+                        <Heart size={13} fill={favorites.includes(m.slug) ? "white" : "none"} />
+                      </button>
                     </div>
                   </div>
 

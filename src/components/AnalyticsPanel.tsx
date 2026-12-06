@@ -198,7 +198,7 @@ export function AnalyticsPanel({ history }: { history: StoredHistory }) {
             <div className="flex items-center justify-between text-xs font-bold text-navy mb-2">
               <span className="flex items-center gap-1.5 uppercase tracking-wider text-[11px]">
                 <Trophy size={13} className="text-coral" />
-                Personal Records (e1RM)
+                Personal Bests (Strength Score)
               </span>
               <span className="font-mono text-slate-400">{prEntries.length} Logged</span>
             </div>
@@ -227,10 +227,10 @@ export function AnalyticsPanel({ history }: { history: StoredHistory }) {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <span className="text-[10px] font-bold uppercase tracking-widest text-coral-dark">
-              Autoregulated Programming
+              Smart Weekly Split
             </span>
             <h3 className="text-lg sm:text-2xl font-black uppercase tracking-tight text-navy">
-              Adaptive Mesocycle Coach
+              Adaptive Weekly Coach
             </h3>
           </div>
 
@@ -279,7 +279,7 @@ export function AnalyticsPanel({ history }: { history: StoredHistory }) {
 
           <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-1.5">
             <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-              Last Week Avg RPE ({rpe}/10)
+              Effort Level ({rpe}/10 {rpe >= 9 ? "• Very Hard" : rpe >= 7 ? "• Hard" : "• Moderate"})
             </label>
             <input
               type="range"

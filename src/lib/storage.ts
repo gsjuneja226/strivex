@@ -190,3 +190,84 @@ export function recordPersonalRecord(
   }
   return { isNewPr, e1rm, previousBest: prev };
 }
+
+export function loadFavorites(): string[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = localStorage.getItem("strivexis_favorites_v1");
+    return raw ? (JSON.parse(raw) as string[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function toggleFavoriteSlug(slug: string): string[] {
+  const current = loadFavorites();
+  const next = current.includes(slug)
+    ? current.filter((s) => s !== slug)
+    : [...current, slug];
+  if (typeof window !== "undefined") {
+    try {
+      localStorage.setItem("strivexis_favorites_v1", JSON.stringify(next));
+    } catch {
+      // ignore
+    }
+  }
+  return next;
+}
+
+export interface WeightEntry {
+  date: string;
+  weightKg: number;
+}
+
+export function loadWeightLogs(): WeightEntry[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = localStorage.getItem("strivexis_weights_v1");
+    return raw ? (JSON.parse(raw) as WeightEntry[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function logDailyWeight(weightKg: number): WeightEntry[] {
+  const today = new Date().toISOString().slice(0, 10);
+  const current = loadWeightLogs().filter((w) => w.date !== today);
+  const next = [...current, { date: today, weightKg }].slice(-14);
+  if (typeof window !== "undefined") {
+    try {
+      localStorage.setItem("strivexis_weights_v1", JSON.stringify(next));
+    } catch {
+      // ignore
+    }
+  }
+  return next;
+}
+
+export function loadDailyChecklist(): string[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const today = new Date().toISOString().slice(0, 10);
+    const raw = localStorage.getItem(`strivexis_checklist_${today}`);
+    return raw ? (JSON.parse(raw) as string[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function toggleDailyChecklistItem(id: string): string[] {
+  const current = loadDailyChecklist();
+  const next = current.includes(id)
+    ? current.filter((x) => x !== id)
+    : [...current, id];
+  if (typeof window !== "undefined") {
+    try {
+      const today = new Date().toISOString().slice(0, 10);
+      localStorage.setItem(`strivexis_checklist_${today}`, JSON.stringify(next));
+    } catch {
+      // ignore
+    }
+  }
+  return next;
+}
