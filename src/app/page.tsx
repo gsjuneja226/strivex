@@ -6,12 +6,10 @@ import {
   ArrowRight,
   Clock,
   Flame,
-  Sparkles,
 } from "lucide-react";
 import { MODULES } from "@/lib/modules";
 import { AnatomyMap } from "@/components/AnatomyMap";
 import { InfoTip } from "@/components/InfoTip";
-import { OnboardingWizard } from "@/components/OnboardingWizard";
 import {
   UnitSystem,
   loadUnitSystem,
@@ -39,7 +37,6 @@ export default function HomePage() {
   const [calcWeight, setCalcWeight] = useState("75");
   const [calcAge, setCalcAge] = useState("26");
   const [calcSex, setCalcSex] = useState<"male" | "female">("male");
-  const [showWizard, setShowWizard] = useState(false);
 
   useEffect(() => {
     const savedUnit = loadUnitSystem();
@@ -145,14 +142,6 @@ export default function HomePage() {
                 <span>Build Schedule</span>
                 <ArrowRight size={13} />
               </Link>
-              <button
-                type="button"
-                onClick={() => setShowWizard(true)}
-                className="inline-flex items-center gap-1.5 px-5 py-3 sm:py-3.5 rounded-full bg-coral/15 border border-coral/40 text-navy text-xs font-black uppercase tracking-wider hover:bg-coral hover:text-white transition-colors"
-              >
-                <Sparkles size={13} className="text-coral-dark" />
-                <span>Start Here (30s Quiz)</span>
-              </button>
             </div>
           </div>
         </div>
@@ -170,9 +159,6 @@ export default function HomePage() {
           />
         </div>
       </section>
-
-      {/* Guided Start Here Onboarding (auto-shows for new users or on quiz click) */}
-      <OnboardingWizard forceOpen={showWizard} onClose={() => setShowWizard(false)} />
 
       {/* 
         ==================================================
