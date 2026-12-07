@@ -1,9 +1,21 @@
 "use client";
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { Plus, Check, Globe2, Sparkles, Utensils, ShoppingCart, Copy, ChefHat, X, Refrigerator } from "lucide-react";
-import { loadNutrition, saveNutrition, loadProfile, MacroTargets } from "@/lib/storage";
+import { Plus, Check, Globe2, Sparkles, Utensils, ShoppingCart, Copy, ChefHat, X, Refrigerator, Trash2 } from "lucide-react";
+import {
+  loadNutrition,
+  saveNutrition,
+  loadProfile,
+  MacroTargets,
+  GroceryItem,
+  loadGroceryList,
+  addGroceryItems,
+  toggleGroceryItem,
+  removeGroceryItem,
+  clearCheckedGroceryItems,
+} from "@/lib/storage";
 import { MealScanner, ScannedMeal } from "@/components/MealScanner";
+import { InfoTip } from "@/components/InfoTip";
 import {
   ETHNICITIES,
   EthnicityId,
@@ -331,6 +343,14 @@ export default function NutritionPage() {
   const [activePrepMeal, setActivePrepMeal] = useState<ScaledPlanMeal | null>(null);
   const [pantryInput, setPantryInput] = useState("Eggs, Spinach, Oats");
   const [pantryLogged, setPantryLogged] = useState(false);
+  const [groceryItems, setGroceryItems] = useState<GroceryItem[]>([]);
+  const [newGroceryInput, setNewGroceryInput] = useState("");
+  const [groceryFeedback, setGroceryFeedback] = useState<string | null>(null);
+
+  const showGroceryFeedback = (msg: string) => {
+    setGroceryFeedback(msg);
+    setTimeout(() => setGroceryFeedback((prev) => (prev === msg ? null : prev)), 2500);
+  };
 
   const pantryMeal = useMemo(() => {
     const tokens = pantryInput.split(",").map((s) => s.trim()).filter(Boolean);
@@ -363,6 +383,7 @@ export default function NutritionPage() {
     if (profile?.targets) {
       setTargets(profile.targets);
     }
+    setGroceryItems(loadGroceryList());
     setHydrated(true);
   }, []);
 
@@ -939,7 +960,166 @@ export default function NutritionPage() {
                   {pantryLogged ? <Check size={13} /> : <Plus size={13} />}
                   <span>{pantryLogged ? "Logged to Today's Macros" : "Log This Meal Today"}</span>
                 </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const ingredients = pantryInput
+                      .split(",")
+                      .map((x) => x.trim())
+                      .filter(Boolean);
+                    const next = addGroceryItems(
+                      ingredients.length > 0 ? ingredients : [pantryMeal.name]
+                    );
+                    setGroceryItems(next);
+                    showGroceryFeedback("Added ingredients to your Grocery List!");
+                  }}
+                  className="w-full py-2 rounded-full border border-slate-200 bg-slate-50 text-navy text-[11px] font-bold uppercase tracking-wider hover:border-navy transition-colors flex items-center justify-center gap-1.5"
+                >
+                  <ShoppingCart size={12} className="text-coral-dark" />
+                  <span>Add Ingredients to Grocery List</span>
+                </button>
               </div>
+            </div>
+          )}
+        </div>
+
+        {/* Personal Weekly Grocery List */}
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-coral-dark flex items-center gap-1.5">
+                <ShoppingCart size={12} />
+                Shopping Checklist
+              </span>
+              <h2 className="text-base sm:text-lg font-black uppercase tracking-tight text-navy">
+                Weekly Grocery List ({groceryItems.filter((i) => !i.checked).length} remaining)
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {groceryItems.some((i) => i.checked) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setGroceryItems(clearCheckedGroceryItems());
+                    showGroceryFeedback("Cleared checked items.");
+                  }}
+                  className="px-3 py-1.5 rounded-full border border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600 hover:border-navy hover:text-navy transition-colors"
+                >
+                  Clear Checked
+                </button>
+              )}
+              {groceryItems.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const text = groceryItems
+                      .map((i) => `${i.checked ? "[x]" : "[ ]"} ${i.name}`)
+                      .join("\n");
+                    navigator.clipboard?.writeText(text);
+                    showGroceryFeedback("Grocery list copied to clipboard!");
+                  }}
+                  className="px-3 py-1.5 rounded-full bg-navy text-white text-[11px] font-bold uppercase tracking-wider hover:bg-navy-light transition-colors inline-flex items-center gap-1.5"
+                >
+                  <Copy size={12} />
+                  <span>Copy List</span>
+                </button>
+              )}
+            </div>
+          </div>
+
+          {groceryFeedback && (
+            <div className="px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+              {groceryFeedback}
+            </div>
+          )}
+
+          <div className="flex items-center gap-2">
+            <input
+              type="text"
+              value={newGroceryInput}
+              onChange={(e) => setNewGroceryInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && newGroceryInput.trim()) {
+                  e.preventDefault();
+                  setGroceryItems(addGroceryItems([newGroceryInput]));
+                  setNewGroceryInput("");
+                }
+              }}
+              placeholder="Add missing ingredient (e.g. Greek Yogurt, Spinach, Oats)..."
+              className="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm text-navy focus:outline-none focus:border-navy"
+            />
+            <button
+              type="button"
+              onClick={() => {
+                if (!newGroceryInput.trim()) {
+                  showGroceryFeedback("Type an ingredient name first.");
+                  return;
+                }
+                setGroceryItems(addGroceryItems([newGroceryInput]));
+                setNewGroceryInput("");
+              }}
+              className="px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold uppercase tracking-wider hover:bg-coral transition-colors shrink-0"
+            >
+              Add
+            </button>
+          </div>
+
+          {groceryItems.length === 0 ? (
+            <div className="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center space-y-2">
+              <p className="text-xs text-slate-500">
+                Your grocery list is empty. Add missing items above or tap <strong>Add Ingredients to Grocery List</strong> on any meal.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setGroceryItems(
+                    addGroceryItems(["Eggs", "Chicken Breast", "Greek Yogurt", "Rolled Oats", "Spinach", "Avocado"])
+                  );
+                  showGroceryFeedback("Loaded 6 high-protein staple groceries!");
+                }}
+                className="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-navy text-[11px] font-bold uppercase tracking-wider hover:border-navy transition-colors"
+              >
+                Load Starter Staples
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+              {groceryItems.map((item) => (
+                <div
+                  key={item.id}
+                  className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl border transition-colors ${
+                    item.checked
+                      ? "bg-emerald-50/70 border-emerald-200 text-slate-400"
+                      : "bg-slate-50 border-slate-200 text-navy"
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setGroceryItems(toggleGroceryItem(item.id))}
+                    className="flex items-center gap-2 text-left flex-1 min-w-0"
+                  >
+                    <span
+                      className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 ${
+                        item.checked ? "bg-emerald-500 border-emerald-500 text-white" : "bg-white border-slate-300"
+                      }`}
+                    >
+                      {item.checked && <Check size={11} strokeWidth={3} />}
+                    </span>
+                    <span className={`text-xs font-bold truncate ${item.checked ? "line-through" : ""}`}>
+                      {item.name}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setGroceryItems(removeGroceryItem(item.id))}
+                    className="p-1 text-slate-400 hover:text-red-500 transition-colors shrink-0"
+                    aria-label={`Remove ${item.name}`}
+                  >
+                    <Trash2 size={12} />
+                  </button>
+                </div>
+              ))}
             </div>
           )}
         </div>
@@ -950,11 +1130,41 @@ export default function NutritionPage() {
           onAddScannedMeal={(meal) => setScannedMeals((prev) => [...prev, meal])}
         />
 
+        {/* Friendly Empty State when no meals logged yet */}
+        {loggedMeals.length === 0 && scannedMeals.length === 0 && appliedEthnicMeals.length === 0 && (
+          <div className="bg-amber-50/80 border border-amber-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div className="text-xs font-black uppercase text-navy">
+                No Meals Logged Today Yet
+              </div>
+              <p className="text-xs text-slate-600 mt-0.5">
+                Tap <strong>Log Meal</strong> on any recipe below, use the <strong>Pantry Meal Generator</strong>, or load a balanced starter day.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setLoggedMealIds(["meal-1", "meal-7"]);
+                showGroceryFeedback("Loaded 2 starter meals into today's macros!");
+              }}
+              className="px-4 py-2 rounded-full bg-navy text-white text-xs font-bold uppercase tracking-wider hover:bg-coral transition-colors shrink-0"
+            >
+              Load Starter Day
+            </button>
+          </div>
+        )}
+
         {/* Daily Macros Grid */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-2 sm:space-y-3 shadow-sm">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">Calories</span>
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">
+                Calories
+                <InfoTip
+                  label="Calories"
+                  text="Daily energy budget calculated from your height, weight, age, and goal."
+                />
+              </span>
               <span className="text-[9px] sm:text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 hidden sm:inline">Daily Target</span>
             </div>
             <div className="flex items-baseline gap-1.5 sm:gap-2">

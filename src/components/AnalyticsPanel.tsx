@@ -12,6 +12,7 @@ import {
 } from "recharts";
 import { Sparkles, Flame, Trophy, ShieldAlert, Loader2, Play } from "lucide-react";
 import { loadProfile, StoredHistory } from "@/lib/storage";
+import { InfoTip } from "@/components/InfoTip";
 
 const WEEKLY_TELEMETRY = [
   { day: "Mon", minutes: 42, calories: 380 },
@@ -280,6 +281,10 @@ export function AnalyticsPanel({ history }: { history: StoredHistory }) {
           <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-1.5">
             <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
               Effort Level ({rpe}/10 {rpe >= 9 ? "• Very Hard" : rpe >= 7 ? "• Hard" : "• Moderate"})
+              <InfoTip
+                label="Effort Level"
+                text="How hard the session feels from 5 (moderate) to 10 (max effort). The coach adjusts your weekly volume automatically."
+              />
             </label>
             <input
               type="range"

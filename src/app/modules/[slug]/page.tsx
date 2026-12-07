@@ -8,6 +8,7 @@ import { downloadWorkoutFlexCard } from "@/lib/flexCard";
 import confetti from "canvas-confetti";
 import { CameraFormTracker } from "@/components/CameraFormTracker";
 import { MotivationQuoteBanner } from "@/components/MotivationQuoteBanner";
+import { InfoTip } from "@/components/InfoTip";
 import {
   Play,
   Pause,
@@ -31,6 +32,7 @@ import {
   Trophy,
   Share2,
   Download,
+  RefreshCw,
 } from "lucide-react";
 
 function speakCue(text: string) {
@@ -305,7 +307,8 @@ export default function ModulePlayerPage() {
   const params = useParams();
   const slug = params?.slug as string;
   const mod = MODULES.find((m) => m.slug === slug) ?? MODULES[0];
-  const exercises = mod.exercises;
+  const [swappedExercises, setSwappedExercises] = useState<Record<string, Exercise>>({});
+  const exercises = mod.exercises.map((ex) => swappedExercises[ex.id] ?? ex);
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -456,6 +459,46 @@ export default function ModulePlayerPage() {
     navigator.clipboard?.writeText(url);
     setCopiedChallenge(true);
     setTimeout(() => setCopiedChallenge(false), 2500);
+  };
+
+  const swapCurrentExercise = () => {
+    const baseEx = mod.exercises[currentIndex];
+    const currentEx = swappedExercises[baseEx.id] ?? baseEx;
+    const pool = MODULES.filter((m) => m.category === mod.category || m.slug === mod.slug)
+      .flatMap((m) => m.exercises)
+      .filter((ex) => ex.id !== currentEx.id && ex.name !== currentEx.name);
+
+    const uniquePool: Exercise[] = [];
+    const seen = new Set<string>();
+    for (const ex of pool) {
+      if (!seen.has(ex.name)) {
+        seen.add(ex.name);
+        uniquePool.push(ex);
+      }
+    }
+
+    if (uniquePool.length === 0) return;
+    const alt = uniquePool[Math.floor(Math.random() * uniquePool.length)];
+    setSwappedExercises((prev) => ({ ...prev, [baseEx.id]: alt }));
+    if (!isPlaying && timerMode === "work") {
+      setTimeLeft(easyMode ? Math.max(15, Math.round(alt.durationSec * 0.65)) : alt.durationSec);
+    }
+    if (voiceEnabled) {
+      speakCue(`Swapped to ${alt.name}. ${alt.cue}`);
+    }
+  };
+
+  const resetSwappedExercise = () => {
+    const baseEx = mod.exercises[currentIndex];
+    if (!swappedExercises[baseEx.id]) return;
+    setSwappedExercises((prev) => {
+      const next = { ...prev };
+      delete next[baseEx.id];
+      return next;
+    });
+    if (!isPlaying && timerMode === "work") {
+      setTimeLeft(easyMode ? Math.max(15, Math.round(baseEx.durationSec * 0.65)) : baseEx.durationSec);
+    }
   };
 
   const currentExercise = exercises[currentIndex];
@@ -872,28 +915,52 @@ export default function ModulePlayerPage() {
 
               <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
                 <span className="text-[11px] text-slate-500">
-                  {easyMode ? getEasyTip(currentExercise.anim) : "Feeling too hard? Switch to a beginner-friendly version."}
+                  {easyMode ? getEasyTip(currentExercise.anim) : "Feeling too hard or joint discomfort? Modify or swap."}
                 </span>
-                <button
-                  type="button"
-                  onClick={toggleEasyMode}
-                  className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-colors flex-shrink-0 ${
-                    easyMode
-                      ? "bg-coral text-white"
-                      : "bg-white border border-slate-200 text-navy hover:border-navy"
-                  }`}
-                >
-                  {easyMode ? "Easier Mode: On" : "Make Easier"}
-                </button>
+                <div className="flex items-center gap-1.5 flex-shrink-0">
+                  <button
+                    type="button"
+                    onClick={swapCurrentExercise}
+                    className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white border border-slate-200 text-navy hover:border-navy transition-colors inline-flex items-center gap-1"
+                    title="Swap to an alternative exercise for this muscle group"
+                  >
+                    <RefreshCw size={11} />
+                    <span>Swap Exercise</span>
+                  </button>
+                  {swappedExercises[mod.exercises[currentIndex].id] && (
+                    <button
+                      type="button"
+                      onClick={resetSwappedExercise}
+                      className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-200 text-navy hover:bg-slate-300 transition-colors"
+                    >
+                      Restore
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={toggleEasyMode}
+                    className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-colors flex-shrink-0 ${
+                      easyMode
+                        ? "bg-coral text-white"
+                        : "bg-white border border-slate-200 text-navy hover:border-navy"
+                    }`}
+                  >
+                    {easyMode ? "Easier Mode: On" : "Make Easier"}
+                  </button>
+                </div>
               </div>
             </div>
 
             {/* Live Set & Strength Score Logger */}
             <div className="p-3.5 rounded-2xl bg-navy/5 border border-navy/10 space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-navy flex items-center gap-1.5">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-navy flex items-center gap-1">
                   <Dumbbell size={12} className="text-coral" />
-                  Log Your Set &amp; Best Lift (Strength Score)
+                  <span>Log Your Set &amp; Best Lift (Strength Score)</span>
+                  <InfoTip
+                    label="Strength Score"
+                    text="Your estimated 1-rep max (e1RM) calculated from the weight and reps you log."
+                  />
                 </span>
                 {prBanner && (
                   <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
@@ -928,15 +995,19 @@ export default function ModulePlayerPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    const w = parseFloat(prWeight) || 0;
-                    const r = parseInt(prReps, 10) || 0;
+                    const w = parseFloat(prWeight);
+                    const r = parseInt(prReps, 10);
+                    if (isNaN(w) || w <= 0 || isNaN(r) || r <= 0) {
+                      setPrBanner("Enter weight & reps > 0");
+                      return;
+                    }
                     const res = recordPersonalRecord(currentExercise.id, w, r);
                     if (res.isNewPr) {
-                      setPrBanner(`NEW PR! ${res.e1rm} kg e1RM`);
+                      setPrBanner(`NEW PR! ${res.e1rm} kg Strength Score`);
                       confetti({ particleCount: 70, spread: 60, origin: { y: 0.7 } });
-                      if (voiceEnabled) speakCue(`New personal record! ${res.e1rm} kilograms estimated one rep max.`);
+                      if (voiceEnabled) speakCue(`New personal record! ${res.e1rm} kilograms strength score.`);
                     } else {
-                      setPrBanner(`Logged ${res.e1rm} kg e1RM`);
+                      setPrBanner(`Logged ${res.e1rm} kg Strength Score`);
                     }
                   }}
                   className="px-4 py-2 rounded-xl bg-navy text-white text-[11px] font-bold uppercase tracking-wider hover:bg-coral transition-colors ml-auto"

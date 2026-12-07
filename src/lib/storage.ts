@@ -271,3 +271,96 @@ export function toggleDailyChecklistItem(id: string): string[] {
   }
   return next;
 }
+
+export interface GroceryItem {
+  id: string;
+  name: string;
+  checked: boolean;
+}
+
+const GROCERY_KEY = "strivexis_grocery_v1";
+
+export function loadGroceryList(): GroceryItem[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = localStorage.getItem(GROCERY_KEY);
+    return raw ? (JSON.parse(raw) as GroceryItem[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveGroceryList(items: GroceryItem[]) {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.setItem(GROCERY_KEY, JSON.stringify(items));
+  } catch {
+    // ignore
+  }
+}
+
+export function addGroceryItems(names: string[]): GroceryItem[] {
+  const current = loadGroceryList();
+  const existingNames = new Set(current.map((i) => i.name.trim().toLowerCase()));
+  const additions: GroceryItem[] = [];
+  for (const raw of names) {
+    const clean = raw.trim();
+    if (!clean) continue;
+    if (!existingNames.has(clean.toLowerCase())) {
+      existingNames.add(clean.toLowerCase());
+      additions.push({
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        name: clean,
+        checked: false,
+      });
+    }
+  }
+  const next = [...additions, ...current];
+  saveGroceryList(next);
+  return next;
+}
+
+export function toggleGroceryItem(id: string): GroceryItem[] {
+  const next = loadGroceryList().map((i) => (i.id === id ? { ...i, checked: !i.checked } : i));
+  saveGroceryList(next);
+  return next;
+}
+
+export function removeGroceryItem(id: string): GroceryItem[] {
+  const next = loadGroceryList().filter((i) => i.id !== id);
+  saveGroceryList(next);
+  return next;
+}
+
+export function clearCheckedGroceryItems(): GroceryItem[] {
+  const next = loadGroceryList().filter((i) => !i.checked);
+  saveGroceryList(next);
+  return next;
+}
+
+export function applyStarterSetup(): StoredProfile {
+  const starter: StoredProfile = {
+    name: "Starter Athlete",
+    height: "174",
+    weight: "72",
+    age: "27",
+    sex: "male",
+    goal: "Lean Muscle & Energy",
+    activityIdx: 2,
+    equipPref: "without",
+    units: { height: "cm", weight: "kg" },
+    targets: { calories: 2350, protein: 145, carbs: 265, fat: 72 },
+    schedule: [
+      { day: "Mon", name: "Monday", moduleTitle: "Chest Bodyweight Sculpt", slug: "chest-bodyweight-sculpt", category: "Chest", duration: "18 min", durationMins: 18, calories: 190, equipment: "No Equipment", level: "Beginner", focus: "Push endurance & upper body tone" },
+      { day: "Tue", name: "Tuesday", moduleTitle: "Leg Power Squat", slug: "leg-power-squat", category: "Legs", duration: "22 min", durationMins: 22, calories: 240, equipment: "No Equipment", level: "Beginner", focus: "Glutes, quads & athletic base" },
+      { day: "Wed", name: "Wednesday", moduleTitle: "Morning Breath & Spine Flow", slug: "morning-breath-spine-flow", category: "Yoga", duration: "15 min", durationMins: 15, calories: 85, equipment: "No Equipment", level: "Beginner", focus: "Recovery & mobility", isRest: true },
+      { day: "Thu", name: "Thursday", moduleTitle: "Back Lat Width & Posture", slug: "back-bodyweight-posture", category: "Back", duration: "18 min", durationMins: 18, calories: 175, equipment: "No Equipment", level: "Beginner", focus: "Upper back & posture strength" },
+      { day: "Fri", name: "Friday", moduleTitle: "Full Body Metabolic Ignition", slug: "full-body-metabolic-ignition", category: "Conditioning", duration: "20 min", durationMins: 20, calories: 260, equipment: "No Equipment", level: "Intermediate", focus: "Stamina & fat burn" },
+      { day: "Sat", name: "Saturday", moduleTitle: "Core & Abs Shred", slug: "core-abs-shred", category: "Core", duration: "15 min", durationMins: 15, calories: 155, equipment: "No Equipment", level: "Beginner", focus: "Midsection stability" },
+      { day: "Sun", name: "Sunday", moduleTitle: "Deep Rest & Hydration", slug: "morning-breath-spine-flow", category: "Yoga", duration: "10 min", durationMins: 10, calories: 50, equipment: "No Equipment", level: "Beginner", focus: "Full recovery day", isRest: true },
+    ],
+  };
+  saveProfile(starter);
+  logDailyWeight(72);
+  return starter;
+}

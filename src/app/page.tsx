@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { MODULES } from "@/lib/modules";
 import { AnatomyMap } from "@/components/AnatomyMap";
+import { InfoTip } from "@/components/InfoTip";
 
 // Curated 6 featured protocols across categories for the homepage preview
 const FEATURED_MODULE_SLUGS = [
@@ -351,13 +352,25 @@ export default function HomePage() {
                 </div>
 
                 <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-1">
-                  <div className="text-[10px] font-bold uppercase text-slate-400">Resting Burn (BMR)</div>
+                  <div className="text-[10px] font-bold uppercase text-slate-400">
+                    Resting Burn (BMR)
+                    <InfoTip
+                      label="Resting Burn"
+                      text="Calories your body burns each day just keeping you alive at complete rest."
+                    />
+                  </div>
                   <div className="text-2xl sm:text-3xl font-black text-navy">{bmr}</div>
                   <div className="text-[11px] text-slate-400">kcal/day at rest</div>
                 </div>
 
                 <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-1">
-                  <div className="text-[10px] font-bold uppercase text-slate-400">Daily Calorie Burn</div>
+                  <div className="text-[10px] font-bold uppercase text-slate-400">
+                    Daily Calorie Burn
+                    <InfoTip
+                      label="Daily Calorie Burn"
+                      text="Total calories you burn per day including your activity level. Eat near this to maintain weight, or ~400 less to lose fat."
+                    />
+                  </div>
                   <div className="text-2xl sm:text-3xl font-black text-navy">{tdee}</div>
                   <div className="text-[11px] text-slate-400">kcal/day active target</div>
                 </div>

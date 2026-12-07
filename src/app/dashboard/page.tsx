@@ -10,6 +10,7 @@ import {
   logDailyWeight,
   loadDailyChecklist,
   toggleDailyChecklistItem,
+  applyStarterSetup,
   StoredProfile,
   StoredNutrition,
   StoredHistory,
@@ -17,6 +18,7 @@ import {
 } from "@/lib/storage";
 import { AnalyticsPanel } from "@/components/AnalyticsPanel";
 import { AnatomyMap } from "@/components/AnatomyMap";
+import { InfoTip } from "@/components/InfoTip";
 import {
   Heart,
   Activity,
@@ -176,6 +178,7 @@ export default function DashboardPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [unreadMessages, setUnreadMessages] = useState(2);
   const [unreadAlerts, setUnreadAlerts] = useState(3);
+  const [hydrated, setHydrated] = useState(false);
   const [toast, setToast] = useState<{ type: "success" | "error"; message: string } | null>(null);
 
   const showToast = (type: "success" | "error", message: string) => {
@@ -200,6 +203,7 @@ export default function DashboardPage() {
       setWeightInput(p.weight);
     }
     setChecklist(loadDailyChecklist());
+    setHydrated(true);
   }, []);
 
   const todayKey = new Date().toISOString().slice(0, 10);
@@ -403,6 +407,43 @@ export default function DashboardPage() {
             >
               Dismiss
             </button>
+          </div>
+        )}
+
+        {hydrated && !profile && (
+          <div className="bg-gradient-to-r from-navy to-navy-light text-white rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="text-[10px] font-bold uppercase tracking-widest text-coral">
+                Quick Start
+              </div>
+              <h2 className="text-sm sm:text-base font-black uppercase tracking-tight">
+                No Personal Plan Saved Yet
+              </h2>
+              <p className="text-xs text-slate-200 max-w-xl">
+                Load a balanced 7-day starter plan with 1 click, or customize your own body stats and schedule.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  const starter = applyStarterSetup();
+                  setProfile(starter);
+                  setWeightLogs(loadWeightLogs());
+                  setWeightInput(starter.weight);
+                  showToast("success", "Starter Plan loaded! Your 7-day schedule and targets are ready.");
+                }}
+                className="px-4 py-2 rounded-full bg-coral text-white text-xs font-bold uppercase tracking-wider hover:bg-coral-dark transition-colors"
+              >
+                Load Starter Setup
+              </button>
+              <Link
+                href="/scheduler"
+                className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider transition-colors"
+              >
+                Customize Plan
+              </Link>
+            </div>
           </div>
         )}
 
@@ -1085,7 +1126,13 @@ export default function DashboardPage() {
             {/* Goal 3: Interactive Today's Weight Log */}
             <div className="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 shadow-sm space-y-2 col-span-2 sm:col-span-1">
               <div className="flex items-center justify-between text-xs font-bold text-slate-500">
-                <span>Body Weight</span>
+                <span>
+                  Body Weight
+                  <InfoTip
+                    label="Body Weight"
+                    text="Log your weight at the same time each morning to track your weekly trend."
+                  />
+                </span>
                 <span className="text-[10px] font-mono text-navy font-bold">
                   {latestWeight} kg{" "}
                   {weightLogs.length > 1 && (
@@ -1125,7 +1172,13 @@ export default function DashboardPage() {
             {/* Goal 4: Fat */}
             <div className="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 shadow-sm space-y-2">
               <div className="flex items-center justify-between text-xs font-bold text-slate-500">
-                <span>Body Fat</span>
+                <span>
+                  Body Fat
+                  <InfoTip
+                    label="Body Fat"
+                    text="Estimated percentage of body weight that comes from fat tissue."
+                  />
+                </span>
                 <span className="text-[10px] font-mono text-slate-400">12/9.5%</span>
               </div>
               <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
@@ -1136,7 +1189,13 @@ export default function DashboardPage() {
             {/* Goal 5: SMM (Skeletal Muscle Mass) */}
             <div className="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 shadow-sm space-y-2 col-span-2 sm:col-span-1">
               <div className="flex items-center justify-between text-xs font-bold text-slate-500">
-                <span>SMM</span>
+                <span>
+                  SMM
+                  <InfoTip
+                    label="Skeletal Muscle Mass"
+                    text="Skeletal Muscle Mass — the muscles attached to your bones that drive strength and metabolism."
+                  />
+                </span>
                 <span className="text-[10px] font-mono text-slate-400">22/28 kg</span>
               </div>
               <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
