@@ -18,6 +18,13 @@ import { CameraFormTracker } from "@/components/CameraFormTracker";
 import { MotivationQuoteBanner } from "@/components/MotivationQuoteBanner";
 import { InfoTip } from "@/components/InfoTip";
 import {
+  speakCue as baseSpeakCue,
+  VoicePreset,
+  VOICE_PRESETS,
+  loadVoicePreset,
+  saveVoicePreset,
+} from "@/lib/voice";
+import {
   Play,
   Pause,
   SkipForward,
@@ -42,16 +49,6 @@ import {
   Download,
   RefreshCw,
 } from "lucide-react";
-
-function speakCue(text: string) {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.rate = 1.0;
-  utterance.pitch = 1.0;
-  utterance.volume = 1.0;
-  window.speechSynthesis.speak(utterance);
-}
 
 function playCountdownBeep(freq = 660) {
   if (typeof window === "undefined") return;
@@ -323,6 +320,10 @@ export default function ModulePlayerPage() {
   const [timerMode, setTimerMode] = useState<"work" | "rest" | "done">("work");
   const [timeLeft, setTimeLeft] = useState(exercises[0].durationSec);
   const [voiceEnabled, setVoiceEnabled] = useState(true);
+  const [voicePreset, setVoicePreset] = useState<VoicePreset>("auto");
+  const isYogaModule = mod.category === "Yoga" || mod.category === "Mobility";
+  const speakCue = (text: string) =>
+    baseSpeakCue(text, { isYoga: isYogaModule, preset: voicePreset });
   const [prWeight, setPrWeight] = useState("20");
   const [prReps, setPrReps] = useState("10");
   const [unitSystem, setUnitSystem] = useState<UnitSystem>("metric");
@@ -343,6 +344,7 @@ export default function ModulePlayerPage() {
     const u = loadUnitSystem();
     setUnitSystem(u);
     if (u === "imperial") setPrWeight("45");
+    setVoicePreset(loadVoicePreset());
     const rawBeat = new URLSearchParams(window.location.search).get("beat");
     if (rawBeat) {
       const match = rawBeat.match(/^(?:([^:]+):)?(\d+)/);
@@ -705,6 +707,31 @@ export default function ModulePlayerPage() {
               <Camera size={13} />
               <span className="hidden sm:inline">AI Camera</span>
             </button>
+            <select
+              value={voicePreset}
+              onChange={(e) => {
+                const next = e.target.value as VoicePreset;
+                setVoicePreset(next);
+                saveVoicePreset(next);
+                if (voiceEnabled) {
+                  baseSpeakCue(
+                    isYogaModule
+                      ? "Breathe steady. Yoga voice updated."
+                      : "Voice coach updated. Let's move.",
+                    { isYoga: isYogaModule, preset: next }
+                  );
+                }
+              }}
+              aria-label="Select coaching voice style"
+              title="Change coaching voice style"
+              className="hidden sm:inline-block px-2 py-1.5 rounded-full border border-slate-200 bg-white text-[10px] font-bold uppercase tracking-wider text-navy focus:outline-none focus:border-navy cursor-pointer"
+            >
+              {VOICE_PRESETS.map((v) => (
+                <option key={v.id} value={v.id}>
+                  {v.label}
+                </option>
+              ))}
+            </select>
             <button
               onClick={() => setVoiceEnabled(!voiceEnabled)}
               className={`p-1.5 sm:p-2 rounded-full border transition-colors ${

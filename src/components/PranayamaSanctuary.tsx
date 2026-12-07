@@ -2,6 +2,13 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Play, Pause, Volume2, VolumeX, Wind, Sparkles } from "lucide-react";
+import {
+  speakCue,
+  VoicePreset,
+  VOICE_PRESETS,
+  loadVoicePreset,
+  saveVoicePreset,
+} from "@/lib/voice";
 
 interface BreathPattern {
   id: string;
@@ -47,6 +54,8 @@ export function PranayamaSanctuary() {
   const [patternId, setPatternId] = useState<string>("box");
   const [isRunning, setIsRunning] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(true);
+  const [voiceGuide, setVoiceGuide] = useState(true);
+  const [voicePreset, setVoicePreset] = useState<VoicePreset>("calm");
   const [phaseIdx, setPhaseIdx] = useState(0);
   const [secondsLeft, setSecondsLeft] = useState<number>(4);
   const [cyclesCompleted, setCyclesCompleted] = useState(0);
@@ -152,6 +161,11 @@ export function PranayamaSanctuary() {
     stopAudio();
   }, [patternId]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  useEffect(() => {
+    const saved = loadVoicePreset();
+    setVoicePreset(saved === "auto" ? "calm" : saved);
+  }, []);
+
   // Breathing timer tick (0.5s precision for 5.5s coherent mode)
   useEffect(() => {
     if (!isRunning) return;
@@ -161,20 +175,38 @@ export function PranayamaSanctuary() {
           const nextIdx = (phaseIdx + 1) % pattern.phases.length;
           if (nextIdx === 0) setCyclesCompleted((c) => c + 1);
           setPhaseIdx(nextIdx);
+          if (voiceGuide) {
+            const label = pattern.phases[nextIdx].label;
+            const phrase =
+              label === "Inhale"
+                ? "Inhale slowly"
+                : label === "Hold"
+                ? "Hold gently"
+                : label === "Exhale"
+                ? "Exhale softly"
+                : "Rest";
+            speakCue(phrase, { isYoga: true, preset: voicePreset });
+          }
           return pattern.phases[nextIdx].seconds;
         }
         return Number((prev - 0.5).toFixed(1));
       });
     }, 500);
     return () => clearInterval(timer);
-  }, [isRunning, phaseIdx, pattern.phases]);
+  }, [isRunning, phaseIdx, pattern.phases, voiceGuide, voicePreset]);
 
   const toggleRun = () => {
     if (!isRunning) {
       startAudio();
+      if (voiceGuide) {
+        speakCue(`${pattern.phases[0].label} slowly`, { isYoga: true, preset: voicePreset });
+      }
       setIsRunning(true);
     } else {
       stopAudio();
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
       setIsRunning(false);
     }
   };
@@ -193,19 +225,51 @@ export function PranayamaSanctuary() {
       <div className="flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-8">
         {/* LEFT: Controls & Pattern Selection */}
         <div className="flex-1 space-y-4 w-full">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="px-2.5 py-1 rounded-full bg-navy/5 text-navy text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5">
               <Wind size={12} className="text-coral" />
               Pranayama Sanctuary
             </span>
-            <button
-              type="button"
-              onClick={() => setSoundEnabled((s) => !s)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 text-navy hover:border-navy text-[11px] font-bold transition-colors"
-            >
-              {soundEnabled ? <Volume2 size={13} className="text-coral" /> : <VolumeX size={13} className="text-slate-400" />}
-              <span>{soundEnabled ? "432Hz On" : "Muted"}</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <select
+                value={voicePreset}
+                onChange={(e) => {
+                  const next = e.target.value as VoicePreset;
+                  setVoicePreset(next);
+                  saveVoicePreset(next);
+                  if (voiceGuide) {
+                    speakCue("Breathe deeply. Yoga voice updated.", { isYoga: true, preset: next });
+                  }
+                }}
+                aria-label="Yoga voice style"
+                className="px-2.5 py-1.5 rounded-full border border-slate-200 bg-slate-50 text-navy text-[10px] font-bold uppercase tracking-wider focus:outline-none focus:border-navy cursor-pointer"
+              >
+                {VOICE_PRESETS.map((v) => (
+                  <option key={v.id} value={v.id}>
+                    {v.label}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="button"
+                onClick={() => setVoiceGuide((v) => !v)}
+                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full border text-[11px] font-bold transition-colors ${
+                  voiceGuide
+                    ? "border-navy bg-navy text-white"
+                    : "border-slate-200 bg-slate-50 text-slate-500"
+                }`}
+              >
+                <span>{voiceGuide ? "Voice Cues On" : "Voice Off"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setSoundEnabled((s) => !s)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 text-navy hover:border-navy text-[11px] font-bold transition-colors"
+              >
+                {soundEnabled ? <Volume2 size={13} className="text-coral" /> : <VolumeX size={13} className="text-slate-400" />}
+                <span>{soundEnabled ? "432Hz On" : "Muted"}</span>
+              </button>
+            </div>
           </div>
 
           <div>
