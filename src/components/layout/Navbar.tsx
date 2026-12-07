@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
 const NAV = [
@@ -14,6 +15,7 @@ const NAV = [
 ];
 
 export function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -22,6 +24,10 @@ export function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   return (
     <header
@@ -53,16 +59,21 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
-          {NAV.map((n) => (
-            <Link
-              key={n.href}
-              href={n.href}
-              className="text-xs font-bold uppercase tracking-wider text-slate-600 hover:text-navy transition-colors"
-            >
-              {n.label}
-            </Link>
-          ))}
+        <nav className="hidden md:flex items-center gap-7">
+          {NAV.map((n) => {
+            const active = pathname === n.href || (n.href !== "/" && pathname.startsWith(n.href + "/"));
+            return (
+              <Link
+                key={n.href}
+                href={n.href}
+                className={`text-xs font-bold uppercase tracking-wider transition-colors ${
+                  active ? "text-navy border-b-2 border-coral pb-0.5" : "text-slate-600 hover:text-navy"
+                }`}
+              >
+                {n.label}
+              </Link>
+            );
+          })}
           <Link
             href="/scheduler"
             className="px-5 py-2.5 rounded-full bg-navy text-white text-xs font-bold uppercase tracking-wider hover:bg-navy-light transition-colors"
@@ -73,9 +84,11 @@ export function Navbar() {
 
         {/* Mobile Toggle */}
         <button
+          type="button"
           onClick={() => setOpen(!open)}
-          className="md:hidden p-2 text-navy"
+          className="md:hidden p-2 rounded-lg text-navy hover:bg-slate-100 transition-colors"
           aria-label="Toggle menu"
+          aria-expanded={open}
         >
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>
@@ -83,17 +96,22 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {open && (
-        <div className="md:hidden bg-white border-b border-slate-200 px-6 py-4 space-y-3">
-          {NAV.map((n) => (
-            <Link
-              key={n.href}
-              href={n.href}
-              onClick={() => setOpen(false)}
-              className="block py-2 text-sm font-bold uppercase tracking-wider text-navy border-b border-slate-50"
-            >
-              {n.label}
-            </Link>
-          ))}
+        <div className="md:hidden bg-white border-b border-slate-200 px-5 py-4 space-y-2 shadow-lg">
+          {NAV.map((n) => {
+            const active = pathname === n.href || (n.href !== "/" && pathname.startsWith(n.href + "/"));
+            return (
+              <Link
+                key={n.href}
+                href={n.href}
+                onClick={() => setOpen(false)}
+                className={`block py-2.5 px-3 rounded-xl text-sm font-bold uppercase tracking-wider transition-colors ${
+                  active ? "bg-navy/5 text-navy" : "text-slate-700 hover:bg-slate-50"
+                }`}
+              >
+                {n.label}
+              </Link>
+            );
+          })}
           <Link
             href="/scheduler"
             onClick={() => setOpen(false)}

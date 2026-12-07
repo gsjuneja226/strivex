@@ -81,7 +81,7 @@ export default function SportsScienceLabPage() {
 
       {/* Lab Selector Bar */}
       <div className="bg-white border-b border-slate-200 sticky top-14 sm:top-16 z-30 px-4 sm:px-6 py-3">
-        <div className="max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto scrollbar-none">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center gap-2">
           {TABS.map((t) => (
             <button
               key={t.id}

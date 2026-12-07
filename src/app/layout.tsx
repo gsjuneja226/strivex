@@ -19,10 +19,17 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Strivexis | Performance Training & Workout Modules",
+  title: {
+    default: "Strivexis | Performance Training & Workout Modules",
+    template: "%s | Strivexis",
+  },
   description:
     "Structured workout modules with live movement cadence, interval timers, hands-free voice guidance, and weekly schedule planner.",
   keywords: ["fitness", "workout", "strength", "mobility", "nutrition", "training modules"],
+  icons: {
+    icon: "/icon.png",
+    apple: "/apple-icon.png",
+  },
   openGraph: {
     title: "Strivexis | Performance Training & Workout Modules",
     description: "Structured workout modules with live movement cadence and interval timers.",
@@ -36,10 +43,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${instrumentSerif.variable}`}>
-      <body className="min-h-screen flex flex-col justify-between font-sans bg-grain">
+    <html lang="en" className={`${spaceGrotesk.variable} ${instrumentSerif.variable} overflow-x-hidden`}>
+      <body className="min-h-screen flex flex-col justify-between font-sans bg-grain overflow-x-hidden">
         <Navbar />
-        <main className="flex-1 pb-16 md:pb-0">{children}</main>
+        <main className="flex-1 pb-16 md:pb-0 overflow-x-hidden">{children}</main>
         <Footer />
         <MobileNav />
       </body>

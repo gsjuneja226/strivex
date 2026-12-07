@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
 import { ShieldCheck, ArrowLeft } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "How Strivexis handles local-first storage, AI camera pose estimation, and browser privacy.",
+};
 
 export default function PrivacyPage() {
   return (

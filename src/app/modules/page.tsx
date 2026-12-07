@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Heart, Search } from "lucide-react";
 import { MODULES } from "@/lib/modules";
 import { AnatomyMap } from "@/components/AnatomyMap";
+import { MotivationQuoteBanner } from "@/components/MotivationQuoteBanner";
 import { loadFavorites, toggleFavoriteSlug } from "@/lib/storage";
 
 const CATEGORIES = ["All", "Chest", "Biceps", "Triceps", "Shoulders", "Back", "Legs", "Core", "Conditioning", "Mobility", "Yoga"];
@@ -169,7 +170,7 @@ export default function ModulesPage() {
           </div>
 
           {/* Category Filter */}
-          <div className="flex items-center gap-1.5 overflow-x-auto flex-nowrap w-full pb-0.5 scrollbar-none">
+          <div className="flex items-center gap-1.5 flex-wrap w-full">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
@@ -188,7 +189,8 @@ export default function ModulesPage() {
       </div>
 
       {/* Modules List Grid */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-12 sm:py-10 space-y-6">
+        <MotivationQuoteBanner seed="modules-index" />
         {filtered.length === 0 ? (
           <div className="bg-white p-10 sm:p-16 rounded-2xl border border-slate-200 text-center space-y-4">
             <h3 className="text-lg font-black uppercase text-navy">No Modules Found</h3>

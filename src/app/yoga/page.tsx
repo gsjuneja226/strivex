@@ -65,7 +65,7 @@ export default function YogaPage() {
       {/* Level Filter */}
       <div className="bg-white border-b border-slate-200 sticky top-14 sm:top-16 z-30 px-4 sm:px-6 py-2.5 sm:py-3 shadow-sm">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
-          <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+          <div className="flex flex-wrap items-center gap-1.5">
             {LEVELS.map((lvl) => (
               <button
                 key={lvl}

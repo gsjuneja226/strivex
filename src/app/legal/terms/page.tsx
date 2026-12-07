@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
 import { FileText, ArrowLeft } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Terms of Service",
+  description: "Terms of Service governing use of Strivexis workout protocols, scheduler, and nutrition tools.",
+};
 
 export default function TermsPage() {
   return (

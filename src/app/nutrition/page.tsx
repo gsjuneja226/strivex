@@ -843,7 +843,7 @@ export default function NutritionPage() {
               className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-semibold text-navy focus:outline-none focus:border-navy"
             />
 
-            <div className="flex items-center gap-1.5 overflow-x-auto flex-nowrap pb-1 scrollbar-none">
+            <div className="flex flex-wrap items-center gap-1.5 pb-1">
               {PANTRY_QUICK_PICKS.map((item) => {
                 const active = pantryInput
                   .split(",")
@@ -1150,8 +1150,8 @@ export default function NutritionPage() {
             </div>
           </div>
 
-          {/* Category Tabs (single-row scroll on mobile) */}
-          <div className="flex items-center gap-1.5 overflow-x-auto flex-nowrap pb-1 border-t border-slate-100 pt-3 scrollbar-none">
+          {/* Category Tabs */}
+          <div className="flex flex-wrap items-center gap-1.5 pb-1 border-t border-slate-100 pt-3">
             {["All", "Breakfast", "Lunch", "Dinner", "Snack"].map((cat) => (
               <button
                 key={cat}

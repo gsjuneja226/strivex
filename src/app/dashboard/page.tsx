@@ -154,7 +154,7 @@ const TRENDING_EXERCISES = [
   {
     title: "Lower Body Compound Power",
     count: "8 Articles",
-    img: "https://images.unsplash.com/photo-1434682966998-f22ad47bfa8f?q=80&w=400&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=400&auto=format&fit=crop",
     slug: "leg-power-squat",
   },
 ];
@@ -173,6 +173,17 @@ export default function DashboardPage() {
   const [weightLogs, setWeightLogs] = useState<WeightEntry[]>([]);
   const [weightInput, setWeightInput] = useState("75");
   const [checklist, setChecklist] = useState<string[]>([]);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [unreadMessages, setUnreadMessages] = useState(2);
+  const [unreadAlerts, setUnreadAlerts] = useState(3);
+  const [toast, setToast] = useState<{ type: "success" | "error"; message: string } | null>(null);
+
+  const showToast = (type: "success" | "error", message: string) => {
+    setToast({ type, message });
+    setTimeout(() => {
+      setToast((prev) => (prev?.message === message ? null : prev));
+    }, 3500);
+  };
 
   useEffect(() => {
     const p = loadProfile();
@@ -197,6 +208,11 @@ export default function DashboardPage() {
   const autoMealsDone = (nutrition?.loggedMealIds.length ?? 0) >= 3;
 
   const isChecked = (id: string, auto: boolean) => checklist.includes(id) || auto;
+  const completedChecklistCount = [
+    isChecked("workout", autoWorkoutDone),
+    isChecked("water", autoWaterDone),
+    isChecked("meals", autoMealsDone),
+  ].filter(Boolean).length;
   const latestWeight = weightLogs.length > 0 ? weightLogs[weightLogs.length - 1].weightKg : parseFloat(profile?.weight || "75");
   const firstWeight = weightLogs.length > 1 ? weightLogs[0].weightKg : latestWeight;
   const weightDelta = Number((latestWeight - firstWeight).toFixed(1));
@@ -275,12 +291,14 @@ export default function DashboardPage() {
           >
             <Heart size={18} />
           </Link>
-          <button
+          <Link
+            href="/scheduler"
             className="p-2.5 rounded-xl text-slate-400 hover:text-navy hover:bg-slate-100 transition-colors"
-            title="Settings"
+            title="Plan & Profile Settings"
+            aria-label="Plan and Profile Settings"
           >
             <Settings size={18} />
-          </button>
+          </Link>
         </div>
       </aside>
 
@@ -306,24 +324,47 @@ export default function DashboardPage() {
               <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
               <input
                 type="text"
-                placeholder="Type To Search..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search activities..."
+                aria-label="Search dashboard activities"
                 className="pl-8 pr-3 py-2 rounded-full border border-slate-200 bg-slate-50 text-xs w-full sm:w-56 focus:outline-none focus:border-navy text-navy transition-colors"
               />
             </div>
 
             {/* Notification & Message Badges */}
-            <button className="relative p-2 rounded-full border border-slate-200 text-slate-600 hover:text-navy hover:bg-slate-50 transition-colors">
+            <button
+              type="button"
+              onClick={() => {
+                setUnreadMessages(0);
+                showToast("success", "Coach Tip: Stay hydrated (2.5L–3L) and hit your protein target today.");
+              }}
+              aria-label="Coach messages"
+              className="relative p-2 rounded-full border border-slate-200 text-slate-600 hover:text-navy hover:bg-slate-50 transition-colors"
+            >
               <Mail size={16} />
-              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-navy text-white text-[9px] font-bold flex items-center justify-center">
-                10
-              </span>
+              {unreadMessages > 0 && (
+                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-navy text-white text-[9px] font-bold flex items-center justify-center">
+                  {unreadMessages}
+                </span>
+              )}
             </button>
 
-            <button className="relative p-2 rounded-full border border-slate-200 text-slate-600 hover:text-navy hover:bg-slate-50 transition-colors">
+            <button
+              type="button"
+              onClick={() => {
+                setUnreadAlerts(0);
+                showToast("success", `Daily Reminder: ${completedChecklistCount}/3 checklist goals completed today.`);
+              }}
+              aria-label="Daily reminders"
+              className="relative p-2 rounded-full border border-slate-200 text-slate-600 hover:text-navy hover:bg-slate-50 transition-colors"
+            >
               <Bell size={16} />
-              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-coral text-white text-[9px] font-bold flex items-center justify-center">
-                3
-              </span>
+              {unreadAlerts > 0 && (
+                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-coral text-white text-[9px] font-bold flex items-center justify-center">
+                  {unreadAlerts}
+                </span>
+              )}
             </button>
 
             {/* User Avatar */}
@@ -331,7 +372,7 @@ export default function DashboardPage() {
               <div className="w-9 h-9 rounded-full overflow-hidden border border-slate-200 flex-shrink-0">
                 <img
                   src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop"
-                  alt="Donal Fred"
+                  alt={athleteName}
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -344,6 +385,26 @@ export default function DashboardPage() {
             </div>
           </div>
         </div>
+
+        {toast && (
+          <div
+            role="status"
+            className={`rounded-2xl px-4 py-3 text-xs font-bold flex items-center justify-between gap-3 border shadow-sm ${
+              toast.type === "error"
+                ? "bg-red-50 border-red-200 text-red-700"
+                : "bg-emerald-50 border-emerald-200 text-emerald-800"
+            }`}
+          >
+            <span>{toast.message}</span>
+            <button
+              type="button"
+              onClick={() => setToast(null)}
+              className="text-[10px] uppercase tracking-wider opacity-70 hover:opacity-100"
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
 
         {/* 3-Item Today's Simple Checklist */}
         <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
@@ -705,7 +766,7 @@ export default function DashboardPage() {
                   <span>05 - 11 (7 Days) January</span>
                   <span className="text-navy font-black">&bull;&bull;&bull;</span>
                 </div>
-                <div className="flex items-center justify-between gap-1 overflow-x-auto pb-1">
+                <div className="flex items-center justify-between gap-1 flex-wrap pb-1">
                   {WEEK_DAYS.map((item) => (
                     <button
                       key={item.day}
@@ -772,7 +833,7 @@ export default function DashboardPage() {
                   <span>Category</span>
                   <ChevronRight size={14} />
                 </div>
-                <div className="flex items-center gap-2 overflow-x-auto pb-1">
+                <div className="flex items-center gap-2 flex-wrap pb-1">
                   {["All Type", "Cardio", "Muscle", "Weight"].map((cat) => (
                     <button
                       key={cat}
@@ -795,7 +856,9 @@ export default function DashboardPage() {
                   Timeline Schedule
                 </div>
                 <div className="space-y-3">
-                  {DAILY_ACTIVITIES.map((act) => (
+                  {DAILY_ACTIVITIES.filter((act) =>
+                    !searchQuery.trim() || act.title.toLowerCase().includes(searchQuery.trim().toLowerCase())
+                  ).map((act) => (
                     <div
                       key={act.id}
                       className="flex items-start gap-3 p-3 rounded-xl border border-slate-100 hover:border-slate-200 bg-slate-50/50 transition-colors"
@@ -1045,9 +1108,12 @@ export default function DashboardPage() {
                   type="button"
                   onClick={() => {
                     const val = parseFloat(weightInput);
-                    if (val > 25 && val < 300) {
-                      setWeightLogs(logDailyWeight(val));
+                    if (isNaN(val) || val < 25 || val > 300) {
+                      showToast("error", "Please enter a valid body weight between 25 and 300 kg.");
+                      return;
                     }
+                    setWeightLogs(logDailyWeight(val));
+                    showToast("success", `Logged today's weight: ${val} kg!`);
                   }}
                   className="px-2.5 py-1 rounded-lg bg-navy text-white text-[10px] font-bold uppercase tracking-wider hover:bg-coral transition-colors flex-shrink-0"
                 >

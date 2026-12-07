@@ -27,6 +27,8 @@ html {
   -moz-osx-font-smoothing: grayscale;
   background-color: var(--bg);
   color: var(--fg);
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -34,6 +36,7 @@ body {
   background-color: var(--bg);
   color: var(--fg);
   overflow-x: hidden;
+  max-width: 100%;
   line-height: 1.5;
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
@@ -170,5 +173,13 @@ svg g, svg path, svg line, svg circle {
 ::-webkit-scrollbar-track { background: #F1F5F9; }
 ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
 ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
 
 *:focus-visible { outline: 2px solid #0D2951; outline-offset: 2px; }

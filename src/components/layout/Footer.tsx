@@ -1,29 +1,47 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { Mail, Phone } from "lucide-react";
 
 export function Footer() {
+  const year = new Date().getFullYear();
   return (
     <footer className="bg-navy-dark text-slate-400 py-10 sm:py-14 px-4 sm:px-6 pb-24 md:pb-14 border-t border-navy">
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 mb-8 sm:mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 mb-8 sm:mb-12">
           {/* Brand Column */}
           <div className="space-y-4">
-            <div className="flex items-center gap-3">
+            <Link href="/" className="inline-flex items-center gap-3 group no-underline">
               <Image
                 src="/logo-symbol.png"
                 alt="Strivexis Logo"
                 width={40}
                 height={32}
-                className="w-auto h-9 object-contain brightness-150"
+                className="w-auto h-9 object-contain brightness-150 transition-transform group-hover:scale-105"
               />
               <span className="text-white font-black text-xl tracking-tight uppercase">
                 Strivexis
               </span>
-            </div>
+            </Link>
             <p className="text-xs text-slate-400 leading-relaxed max-w-xs">
               Evidence-based workout protocols, live cadence pacing, and automated weekly schedule calibration.
             </p>
+            <div className="space-y-1.5 pt-1 text-xs">
+              <a
+                href="mailto:support@strivexis.com"
+                className="flex items-center gap-2 text-slate-300 hover:text-coral transition-colors"
+              >
+                <Mail size={13} className="text-coral shrink-0" />
+                <span>support@strivexis.com</span>
+              </a>
+              <a
+                href="tel:+18005550199"
+                className="flex items-center gap-2 text-slate-300 hover:text-coral transition-colors"
+              >
+                <Phone size={13} className="text-coral shrink-0" />
+                <span>+1 (800) 555-0199</span>
+              </a>
+            </div>
           </div>
 
           {/* Training */}
@@ -59,8 +77,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 border-t border-navy/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>&copy; 2026 Strivexis. All rights reserved.</p>
+        <div className="pt-8 border-t border-navy/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 text-center sm:text-left">
+          <p>&copy; {year} Strivexis. All rights reserved.</p>
           <p>Informational physical conditioning protocols. Consult a physician before beginning any exercise regimen.</p>
         </div>
       </div>

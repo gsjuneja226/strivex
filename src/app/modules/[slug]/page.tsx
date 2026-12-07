@@ -7,6 +7,7 @@ import { recordCompletedModule, recordPersonalRecord, loadProfile } from "@/lib/
 import { downloadWorkoutFlexCard } from "@/lib/flexCard";
 import confetti from "canvas-confetti";
 import { CameraFormTracker } from "@/components/CameraFormTracker";
+import { MotivationQuoteBanner } from "@/components/MotivationQuoteBanner";
 import {
   Play,
   Pause,
@@ -672,6 +673,9 @@ export default function ModulePlayerPage() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
+        <div className="lg:col-span-12">
+          <MotivationQuoteBanner seed={`${mod.slug}-${currentIndex}`} />
+        </div>
         {(challengeTarget || (voiceCmdActive && lastVoiceCmd)) && (
           <div className="lg:col-span-12 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-navy text-white rounded-2xl px-4 py-3 shadow-sm">
             {challengeTarget && (

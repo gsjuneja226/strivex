@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
 import { AlertTriangle, ArrowLeft } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Medical Disclaimer",
+  description: "Important health and safety disclaimer for Strivexis exercise and nutrition protocols.",
+};
 
 export default function MedicalPage() {
   return (
