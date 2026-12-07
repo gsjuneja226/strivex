@@ -1,15 +1,26 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   Play,
   ArrowRight,
   Clock,
   Flame,
+  Sparkles,
 } from "lucide-react";
 import { MODULES } from "@/lib/modules";
 import { AnatomyMap } from "@/components/AnatomyMap";
 import { InfoTip } from "@/components/InfoTip";
+import { OnboardingWizard } from "@/components/OnboardingWizard";
+import {
+  UnitSystem,
+  loadUnitSystem,
+  saveUnitSystem,
+  kgToLbs,
+  lbsToKg,
+  cmToInches,
+  inchesToCm,
+} from "@/lib/storage";
 
 // Curated 6 featured protocols across categories for the homepage preview
 const FEATURED_MODULE_SLUGS = [
@@ -23,19 +34,43 @@ const FEATURED_MODULE_SLUGS = [
 
 export default function HomePage() {
   // Mini-calculator interactive state
+  const [unitSystem, setUnitSystem] = useState<UnitSystem>("metric");
   const [calcHeight, setCalcHeight] = useState("178");
   const [calcWeight, setCalcWeight] = useState("75");
   const [calcAge, setCalcAge] = useState("26");
   const [calcSex, setCalcSex] = useState<"male" | "female">("male");
+  const [showWizard, setShowWizard] = useState(false);
+
+  useEffect(() => {
+    const savedUnit = loadUnitSystem();
+    if (savedUnit === "imperial") {
+      setUnitSystem("imperial");
+      setCalcHeight("70");
+      setCalcWeight("165");
+    }
+  }, []);
+
+  const handleUnitToggle = (next: UnitSystem) => {
+    if (next === unitSystem) return;
+    const hNum = parseFloat(calcHeight) || (unitSystem === "metric" ? 178 : 70);
+    const wNum = parseFloat(calcWeight) || (unitSystem === "metric" ? 75 : 165);
+    setCalcHeight(String(Math.round(next === "imperial" ? cmToInches(hNum) : inchesToCm(hNum))));
+    setCalcWeight(String(Math.round(next === "imperial" ? kgToLbs(wNum) : lbsToKg(wNum))));
+    setUnitSystem(next);
+    saveUnitSystem(next);
+  };
+
+  const weightKg = unitSystem === "imperial" ? lbsToKg(parseFloat(calcWeight) || 165) : (parseFloat(calcWeight) || 75);
+  const heightCm = unitSystem === "imperial" ? inchesToCm(parseFloat(calcHeight) || 70) : (parseFloat(calcHeight) || 178);
 
   // Real-time BMR calculation
   const bmr = Math.round(
     calcSex === "male"
-      ? 10 * (parseFloat(calcWeight) || 75) + 6.25 * (parseFloat(calcHeight) || 178) - 5 * (parseInt(calcAge) || 26) + 5
-      : 10 * (parseFloat(calcWeight) || 75) + 6.25 * (parseFloat(calcHeight) || 178) - 5 * (parseInt(calcAge) || 26) - 161
+      ? 10 * weightKg + 6.25 * heightCm - 5 * (parseInt(calcAge) || 26) + 5
+      : 10 * weightKg + 6.25 * heightCm - 5 * (parseInt(calcAge) || 26) - 161
   );
   const tdee = Math.round(bmr * 1.55);
-  const bmi = ((parseFloat(calcWeight) || 75) / Math.pow((parseFloat(calcHeight) || 178) / 100, 2)).toFixed(1);
+  const bmi = (weightKg / Math.pow(heightCm / 100, 2)).toFixed(1);
 
   const featuredModules = MODULES.filter((m) => FEATURED_MODULE_SLUGS.includes(m.slug));
   const displayModules = featuredModules.length >= 4 ? featuredModules : MODULES.slice(0, 6);
@@ -110,6 +145,14 @@ export default function HomePage() {
                 <span>Build Schedule</span>
                 <ArrowRight size={13} />
               </Link>
+              <button
+                type="button"
+                onClick={() => setShowWizard(true)}
+                className="inline-flex items-center gap-1.5 px-5 py-3 sm:py-3.5 rounded-full bg-coral/15 border border-coral/40 text-navy text-xs font-black uppercase tracking-wider hover:bg-coral hover:text-white transition-colors"
+              >
+                <Sparkles size={13} className="text-coral-dark" />
+                <span>Start Here (30s Quiz)</span>
+              </button>
             </div>
           </div>
         </div>
@@ -127,6 +170,9 @@ export default function HomePage() {
           />
         </div>
       </section>
+
+      {/* Guided Start Here Onboarding (auto-shows for new users or on quiz click) */}
+      <OnboardingWizard forceOpen={showWizard} onClose={() => setShowWizard(false)} />
 
       {/* 
         ==================================================
@@ -279,10 +325,36 @@ export default function HomePage() {
                   </p>
                 </div>
 
-                {/* 4 Interactive Sliders/Inputs */}
+                {/* Unit Toggle + 4 Interactive Inputs */}
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Units:</span>
+                  <div className="inline-flex bg-white p-0.5 rounded-full border border-slate-200">
+                    <button
+                      type="button"
+                      onClick={() => handleUnitToggle("metric")}
+                      className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase transition-colors ${
+                        unitSystem === "metric" ? "bg-navy text-white" : "text-slate-500 hover:text-navy"
+                      }`}
+                    >
+                      cm / kg
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleUnitToggle("imperial")}
+                      className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase transition-colors ${
+                        unitSystem === "imperial" ? "bg-navy text-white" : "text-slate-500 hover:text-navy"
+                      }`}
+                    >
+                      in / lbs
+                    </button>
+                  </div>
+                </div>
+
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
                   <div className="space-y-1">
-                    <label className="text-[11px] font-bold text-slate-600 uppercase">Height (cm)</label>
+                    <label className="text-[11px] font-bold text-slate-600 uppercase">
+                      Height ({unitSystem === "metric" ? "cm" : "in"})
+                    </label>
                     <input
                       type="number"
                       value={calcHeight}
@@ -292,7 +364,9 @@ export default function HomePage() {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-[11px] font-bold text-slate-600 uppercase">Weight (kg)</label>
+                    <label className="text-[11px] font-bold text-slate-600 uppercase">
+                      Weight ({unitSystem === "metric" ? "kg" : "lbs"})
+                    </label>
                     <input
                       type="number"
                       value={calcWeight}

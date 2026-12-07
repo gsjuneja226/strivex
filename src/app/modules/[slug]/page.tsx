@@ -3,7 +3,15 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { MODULES, Exercise } from "@/lib/modules";
-import { recordCompletedModule, recordPersonalRecord, loadProfile } from "@/lib/storage";
+import {
+  recordCompletedModule,
+  recordPersonalRecord,
+  loadProfile,
+  UnitSystem,
+  loadUnitSystem,
+  saveUnitSystem,
+  lbsToKg,
+} from "@/lib/storage";
 import { downloadWorkoutFlexCard } from "@/lib/flexCard";
 import confetti from "canvas-confetti";
 import { CameraFormTracker } from "@/components/CameraFormTracker";
@@ -317,6 +325,7 @@ export default function ModulePlayerPage() {
   const [voiceEnabled, setVoiceEnabled] = useState(true);
   const [prWeight, setPrWeight] = useState("20");
   const [prReps, setPrReps] = useState("10");
+  const [unitSystem, setUnitSystem] = useState<UnitSystem>("metric");
   const [prBanner, setPrBanner] = useState<string | null>(null);
   const [completedIds, setCompletedIds] = useState<string[]>([]);
   const [isFinished, setIsFinished] = useState(false);
@@ -328,9 +337,12 @@ export default function ModulePlayerPage() {
   const [sessionReps, setSessionReps] = useState(0);
   const [copiedChallenge, setCopiedChallenge] = useState(false);
 
-  // Parse ?beat=Name:42reps challenge URL parameter
+  // Parse ?beat=Name:42reps challenge URL parameter & unit preference
   useEffect(() => {
     if (typeof window === "undefined") return;
+    const u = loadUnitSystem();
+    setUnitSystem(u);
+    if (u === "imperial") setPrWeight("45");
     const rawBeat = new URLSearchParams(window.location.search).get("beat");
     if (rawBeat) {
       const match = rawBeat.match(/^(?:([^:]+):)?(\d+)/);
@@ -976,9 +988,26 @@ export default function ModulePlayerPage() {
                     value={prWeight}
                     onChange={(e) => setPrWeight(e.target.value)}
                     className="w-14 text-xs font-mono font-bold text-navy focus:outline-none"
-                    aria-label="Weight in kg"
+                    aria-label={`Weight in ${unitSystem === "imperial" ? "lbs" : "kg"}`}
                   />
-                  <span className="text-[10px] font-bold text-slate-400">kg</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const next: UnitSystem = unitSystem === "metric" ? "imperial" : "metric";
+                      const num = parseFloat(prWeight) || 20;
+                      setPrWeight(
+                        next === "imperial"
+                          ? String(Math.round(num * 2.20462))
+                          : String(Math.round(num / 2.20462))
+                      );
+                      setUnitSystem(next);
+                      saveUnitSystem(next);
+                    }}
+                    className="text-[10px] font-bold text-navy bg-slate-100 hover:bg-slate-200 px-1.5 py-0.5 rounded transition-colors"
+                    title="Switch between kg and lbs"
+                  >
+                    {unitSystem === "imperial" ? "lbs" : "kg"}
+                  </button>
                 </div>
                 <span className="text-xs font-bold text-slate-400">&times;</span>
                 <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5">
@@ -995,7 +1024,8 @@ export default function ModulePlayerPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    const w = parseFloat(prWeight);
+                    const rawW = parseFloat(prWeight);
+                    const w = unitSystem === "imperial" ? lbsToKg(rawW) : rawW;
                     const r = parseInt(prReps, 10);
                     if (isNaN(w) || w <= 0 || isNaN(r) || r <= 0) {
                       setPrBanner("Enter weight & reps > 0");

@@ -11,6 +11,11 @@ import {
   loadDailyChecklist,
   toggleDailyChecklistItem,
   applyStarterSetup,
+  UnitSystem,
+  loadUnitSystem,
+  saveUnitSystem,
+  kgToLbs,
+  lbsToKg,
   StoredProfile,
   StoredNutrition,
   StoredHistory,
@@ -174,6 +179,7 @@ export default function DashboardPage() {
   });
   const [weightLogs, setWeightLogs] = useState<WeightEntry[]>([]);
   const [weightInput, setWeightInput] = useState("75");
+  const [unitSystem, setUnitSystem] = useState<UnitSystem>("metric");
   const [checklist, setChecklist] = useState<string[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [unreadMessages, setUnreadMessages] = useState(2);
@@ -193,15 +199,14 @@ export default function DashboardPage() {
     const n = loadNutrition();
     const h = loadHistory();
     const wLogs = loadWeightLogs();
+    const u = loadUnitSystem();
     setProfile(p);
     setNutrition(n);
     setHistory(h);
     setWeightLogs(wLogs);
-    if (wLogs.length > 0) {
-      setWeightInput(String(wLogs[wLogs.length - 1].weightKg));
-    } else if (p?.weight) {
-      setWeightInput(p.weight);
-    }
+    setUnitSystem(u);
+    const initialKg = wLogs.length > 0 ? wLogs[wLogs.length - 1].weightKg : parseFloat(p?.weight || "75");
+    setWeightInput(String(u === "imperial" ? kgToLbs(initialKg) : initialKg));
     setChecklist(loadDailyChecklist());
     setHydrated(true);
   }, []);
@@ -1125,22 +1130,54 @@ export default function DashboardPage() {
 
             {/* Goal 3: Interactive Today's Weight Log */}
             <div className="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 shadow-sm space-y-2 col-span-2 sm:col-span-1">
-              <div className="flex items-center justify-between text-xs font-bold text-slate-500">
-                <span>
+              <div className="flex items-center justify-between text-xs font-bold text-slate-500 gap-1">
+                <span className="flex items-center">
                   Body Weight
                   <InfoTip
                     label="Body Weight"
                     text="Log your weight at the same time each morning to track your weekly trend."
                   />
                 </span>
-                <span className="text-[10px] font-mono text-navy font-bold">
-                  {latestWeight} kg{" "}
-                  {weightLogs.length > 1 && (
-                    <span className={weightDelta <= 0 ? "text-emerald-600" : "text-coral-dark"}>
-                      ({weightDelta > 0 ? `+${weightDelta}` : weightDelta})
-                    </span>
-                  )}
-                </span>
+                <div className="inline-flex bg-slate-100 p-0.5 rounded-md border border-slate-200">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (unitSystem === "metric") return;
+                      const num = parseFloat(weightInput) || kgToLbs(latestWeight);
+                      setWeightInput(String(lbsToKg(num)));
+                      setUnitSystem("metric");
+                      saveUnitSystem("metric");
+                    }}
+                    className={`px-1.5 py-0.5 rounded text-[9px] font-bold uppercase ${
+                      unitSystem === "metric" ? "bg-navy text-white" : "text-slate-500"
+                    }`}
+                  >
+                    kg
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (unitSystem === "imperial") return;
+                      const num = parseFloat(weightInput) || latestWeight;
+                      setWeightInput(String(kgToLbs(num)));
+                      setUnitSystem("imperial");
+                      saveUnitSystem("imperial");
+                    }}
+                    className={`px-1.5 py-0.5 rounded text-[9px] font-bold uppercase ${
+                      unitSystem === "imperial" ? "bg-navy text-white" : "text-slate-500"
+                    }`}
+                  >
+                    lbs
+                  </button>
+                </div>
+              </div>
+              <div className="text-[10px] font-mono text-navy font-bold">
+                Current: {unitSystem === "imperial" ? `${kgToLbs(latestWeight)} lbs` : `${latestWeight} kg`}{" "}
+                {weightLogs.length > 1 && (
+                  <span className={weightDelta <= 0 ? "text-emerald-600" : "text-coral-dark"}>
+                    ({weightDelta > 0 ? `+${unitSystem === "imperial" ? kgToLbs(weightDelta) : weightDelta}` : unitSystem === "imperial" ? kgToLbs(weightDelta) : weightDelta})
+                  </span>
+                )}
               </div>
               <div className="flex items-center gap-1.5">
                 <input
@@ -1149,18 +1186,27 @@ export default function DashboardPage() {
                   value={weightInput}
                   onChange={(e) => setWeightInput(e.target.value)}
                   className="w-full px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold text-navy focus:outline-none focus:border-navy"
-                  aria-label="Today's weight in kg"
+                  aria-label={`Today's weight in ${unitSystem === "imperial" ? "lbs" : "kg"}`}
                 />
                 <button
                   type="button"
                   onClick={() => {
-                    const val = parseFloat(weightInput);
-                    if (isNaN(val) || val < 25 || val > 300) {
-                      showToast("error", "Please enter a valid body weight between 25 and 300 kg.");
+                    const raw = parseFloat(weightInput);
+                    const valKg = unitSystem === "imperial" ? lbsToKg(raw) : raw;
+                    if (isNaN(valKg) || valKg < 25 || valKg > 300) {
+                      showToast(
+                        "error",
+                        unitSystem === "imperial"
+                          ? "Please enter a valid weight between 55 and 660 lbs."
+                          : "Please enter a valid body weight between 25 and 300 kg."
+                      );
                       return;
                     }
-                    setWeightLogs(logDailyWeight(val));
-                    showToast("success", `Logged today's weight: ${val} kg!`);
+                    setWeightLogs(logDailyWeight(valKg));
+                    showToast(
+                      "success",
+                      `Logged today's weight: ${raw} ${unitSystem === "imperial" ? "lbs" : "kg"}!`
+                    );
                   }}
                   className="px-2.5 py-1 rounded-lg bg-navy text-white text-[10px] font-bold uppercase tracking-wider hover:bg-coral transition-colors flex-shrink-0"
                 >

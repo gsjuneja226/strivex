@@ -364,3 +364,42 @@ export function applyStarterSetup(): StoredProfile {
   logDailyWeight(72);
   return starter;
 }
+
+export type UnitSystem = "metric" | "imperial";
+
+const UNIT_KEY = "strivexis_units_v1";
+
+export function loadUnitSystem(): UnitSystem {
+  if (typeof window === "undefined") return "metric";
+  try {
+    const raw = localStorage.getItem(UNIT_KEY);
+    return raw === "imperial" ? "imperial" : "metric";
+  } catch {
+    return "metric";
+  }
+}
+
+export function saveUnitSystem(unit: UnitSystem) {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.setItem(UNIT_KEY, unit);
+  } catch {
+    // ignore
+  }
+}
+
+export function kgToLbs(kg: number): number {
+  return Number((kg * 2.20462).toFixed(1));
+}
+
+export function lbsToKg(lbs: number): number {
+  return Number((lbs / 2.20462).toFixed(1));
+}
+
+export function cmToInches(cm: number): number {
+  return Number((cm / 2.54).toFixed(1));
+}
+
+export function inchesToCm(inches: number): number {
+  return Number((inches * 2.54).toFixed(1));
+}
