@@ -4,20 +4,40 @@ let cachedVoices: SpeechSynthesisVoice[] = [];
 let activeUtterance: SpeechSynthesisUtterance | null = null;
 
 const PREFERRED_VOICES = [
-  "microsoft aria online",
-  "microsoft jenny online",
-  "microsoft sonia online",
-  "microsoft libby online",
-  "google uk english female",
+  "microsoft guy online",
+  "microsoft ryan online",
+  "microsoft christopher online",
+  "microsoft eric online",
+  "microsoft andrew online",
+  "microsoft brian online",
+  "google uk english male",
+  "daniel",
+  "alex",
+  "oliver",
+  "george",
+  "arthur",
+  "microsoft david",
+  "microsoft mark",
+  "male",
   "google us english",
+];
+
+const FEMALE_KEYWORDS = [
+  "female",
+  "aria",
+  "jenny",
+  "sonia",
+  "libby",
+  "zira",
   "samantha",
   "serena",
   "karen",
   "moira",
-  "aria",
-  "jenny",
-  "natural",
-  "neural",
+  "victoria",
+  "hazel",
+  "susan",
+  "eva",
+  "natasha",
 ];
 
 function getAvailableVoices(): SpeechSynthesisVoice[] {
@@ -48,7 +68,10 @@ function pickSingleBestVoice(): SpeechSynthesisVoice | null {
     if (match) return match;
   }
 
-  return pool[0] || null;
+  const nonFemale = pool.find(
+    (v) => !FEMALE_KEYWORDS.some((fk) => v.name.toLowerCase().includes(fk))
+  );
+  return nonFemale || pool[0] || null;
 }
 
 export function stopSpeech() {
@@ -70,8 +93,8 @@ export function speakCue(text: string) {
     if (chosen) {
       utterance.voice = chosen;
     }
-    utterance.rate = 0.94;
-    utterance.pitch = 0.98;
+    utterance.rate = 0.96;
+    utterance.pitch = 0.92;
     utterance.volume = 1.0;
     utterance.onend = () => {
       if (activeUtterance === utterance) activeUtterance = null;
