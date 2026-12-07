@@ -17,13 +17,7 @@ import confetti from "canvas-confetti";
 import { CameraFormTracker } from "@/components/CameraFormTracker";
 import { MotivationQuoteBanner } from "@/components/MotivationQuoteBanner";
 import { InfoTip } from "@/components/InfoTip";
-import {
-  speakCue as baseSpeakCue,
-  VoicePreset,
-  VOICE_PRESETS,
-  loadVoicePreset,
-  saveVoicePreset,
-} from "@/lib/voice";
+import { speakCue, stopSpeech } from "@/lib/voice";
 import {
   Play,
   Pause,
@@ -320,10 +314,6 @@ export default function ModulePlayerPage() {
   const [timerMode, setTimerMode] = useState<"work" | "rest" | "done">("work");
   const [timeLeft, setTimeLeft] = useState(exercises[0].durationSec);
   const [voiceEnabled, setVoiceEnabled] = useState(true);
-  const [voicePreset, setVoicePreset] = useState<VoicePreset>("auto");
-  const isYogaModule = mod.category === "Yoga" || mod.category === "Mobility";
-  const speakCue = (text: string) =>
-    baseSpeakCue(text, { isYoga: isYogaModule, preset: voicePreset });
   const [prWeight, setPrWeight] = useState("20");
   const [prReps, setPrReps] = useState("10");
   const [unitSystem, setUnitSystem] = useState<UnitSystem>("metric");
@@ -344,7 +334,6 @@ export default function ModulePlayerPage() {
     const u = loadUnitSystem();
     setUnitSystem(u);
     if (u === "imperial") setPrWeight("45");
-    setVoicePreset(loadVoicePreset());
     const rawBeat = new URLSearchParams(window.location.search).get("beat");
     if (rawBeat) {
       const match = rawBeat.match(/^(?:([^:]+):)?(\d+)/);
@@ -519,11 +508,19 @@ export default function ModulePlayerPage() {
   const totalSeconds = timerMode === "work" ? currentExercise.durationSec : currentExercise.restSec;
   const progressPercent = Math.round(((totalSeconds - timeLeft) / totalSeconds) * 100);
 
-  // Announce first exercise once ready
+  // Announce first exercise once ready & stop speech automatically when exiting module
   useEffect(() => {
     if (voiceEnabled) {
       speakCue(`Starting ${mod.title}. First exercise is ${exercises[0].name}. ${exercises[0].cue}`);
     }
+    const handleUnload = () => stopSpeech();
+    window.addEventListener("pagehide", handleUnload);
+    window.addEventListener("beforeunload", handleUnload);
+    return () => {
+      window.removeEventListener("pagehide", handleUnload);
+      window.removeEventListener("beforeunload", handleUnload);
+      stopSpeech();
+    };
   }, []);
 
   // Timer logic
@@ -579,7 +576,11 @@ export default function ModulePlayerPage() {
   const togglePlay = () => {
     const nextState = !isPlaying;
     setIsPlaying(nextState);
-    if (nextState && voiceEnabled) {
+    if (!nextState) {
+      stopSpeech();
+      return;
+    }
+    if (voiceEnabled) {
       speakCue(
         timerMode === "work"
           ? `Resuming ${currentExercise.name}. ${currentExercise.cue}`
@@ -616,6 +617,10 @@ export default function ModulePlayerPage() {
         setIsPlaying(false);
         setTimerMode("done");
         setIsFinished(true);
+        recordCompletedModule(mod.slug, mod.title, mod.durationMins, mod.calories, mod.category);
+        if (voiceEnabled) {
+          speakCue(`Module finished! All ${exercises.length} movements completed.`);
+        }
       }
     }
   };
@@ -650,6 +655,7 @@ export default function ModulePlayerPage() {
           <div className="flex items-center gap-2.5 min-w-0">
             <Link
               href="/modules"
+              onClick={stopSpeech}
               className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-slate-200 flex items-center justify-center text-navy hover:bg-slate-100 transition-colors flex-shrink-0"
               aria-label="Back to modules"
             >
@@ -707,33 +713,16 @@ export default function ModulePlayerPage() {
               <Camera size={13} />
               <span className="hidden sm:inline">AI Camera</span>
             </button>
-            <select
-              value={voicePreset}
-              onChange={(e) => {
-                const next = e.target.value as VoicePreset;
-                setVoicePreset(next);
-                saveVoicePreset(next);
-                if (voiceEnabled) {
-                  baseSpeakCue(
-                    isYogaModule
-                      ? "Breathe steady. Yoga voice updated."
-                      : "Voice coach updated. Let's move.",
-                    { isYoga: isYogaModule, preset: next }
-                  );
+            <button
+              onClick={() => {
+                const next = !voiceEnabled;
+                setVoiceEnabled(next);
+                if (!next) {
+                  stopSpeech();
+                } else {
+                  speakCue(`${currentExercise.name}. ${currentExercise.cue}`);
                 }
               }}
-              aria-label="Select coaching voice style"
-              title="Change coaching voice style"
-              className="hidden sm:inline-block px-2 py-1.5 rounded-full border border-slate-200 bg-white text-[10px] font-bold uppercase tracking-wider text-navy focus:outline-none focus:border-navy cursor-pointer"
-            >
-              {VOICE_PRESETS.map((v) => (
-                <option key={v.id} value={v.id}>
-                  {v.label}
-                </option>
-              ))}
-            </select>
-            <button
-              onClick={() => setVoiceEnabled(!voiceEnabled)}
               className={`p-1.5 sm:p-2 rounded-full border transition-colors ${
                 voiceEnabled
                   ? "border-navy text-navy bg-navy/5"

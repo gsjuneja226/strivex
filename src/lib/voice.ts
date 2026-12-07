@@ -1,53 +1,49 @@
 "use client";
 
-export type VoicePreset = "auto" | "calm" | "coach" | "steady";
+let cachedVoices: SpeechSynthesisVoice[] = [];
+let activeUtterance: SpeechSynthesisUtterance | null = null;
 
-const VOICE_PRESET_KEY = "strivexis_voice_preset_v1";
-
-export const VOICE_PRESETS: { id: VoicePreset; label: string }[] = [
-  { id: "auto", label: "Auto (Smart)" },
-  { id: "calm", label: "Calm Yoga" },
-  { id: "coach", label: "Athletic Coach" },
-  { id: "steady", label: "Deep Steady" },
+const PREFERRED_VOICES = [
+  "microsoft aria online",
+  "microsoft jenny online",
+  "microsoft sonia online",
+  "microsoft libby online",
+  "google uk english female",
+  "google us english",
+  "samantha",
+  "serena",
+  "karen",
+  "moira",
+  "aria",
+  "jenny",
+  "natural",
+  "neural",
 ];
 
-export function loadVoicePreset(): VoicePreset {
-  if (typeof window === "undefined") return "auto";
-  try {
-    const raw = localStorage.getItem(VOICE_PRESET_KEY);
-    if (raw === "calm" || raw === "coach" || raw === "steady" || raw === "auto") {
-      return raw;
-    }
-    return "auto";
-  } catch {
-    return "auto";
+function getAvailableVoices(): SpeechSynthesisVoice[] {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return [];
+  const list = window.speechSynthesis.getVoices();
+  if (list.length > 0) {
+    cachedVoices = list;
   }
+  return cachedVoices;
 }
 
-export function saveVoicePreset(preset: VoicePreset) {
-  if (typeof window === "undefined") return;
-  try {
-    localStorage.setItem(VOICE_PRESET_KEY, preset);
-  } catch {
-    // ignore
-  }
+if (typeof window !== "undefined" && "speechSynthesis" in window) {
+  getAvailableVoices();
+  window.speechSynthesis.addEventListener?.("voiceschanged", () => {
+    getAvailableVoices();
+  });
 }
 
-function pickBestVoice(
-  voices: SpeechSynthesisVoice[],
-  mode: "calm" | "coach" | "steady"
-): SpeechSynthesisVoice | null {
+function pickSingleBestVoice(): SpeechSynthesisVoice | null {
+  const voices = getAvailableVoices();
   if (!voices.length) return null;
+
   const english = voices.filter((v) => v.lang.toLowerCase().startsWith("en"));
   const pool = english.length > 0 ? english : voices;
 
-  const calmPrefs = ["samantha", "aria", "jenny", "serena", "libby", "sonia", "uk english female", "zira", "victoria", "karen", "moira", "natural"];
-  const coachPrefs = ["guy", "daniel", "ryan", "christopher", "david", "alex", "us english", "uk english male", "natural"];
-  const steadyPrefs = ["daniel", "george", "arthur", "oliver", "david", "mark", "natural"];
-
-  const prefs = mode === "calm" ? calmPrefs : mode === "steady" ? steadyPrefs : coachPrefs;
-
-  for (const kw of prefs) {
+  for (const kw of PREFERRED_VOICES) {
     const match = pool.find((v) => v.name.toLowerCase().includes(kw));
     if (match) return match;
   }
@@ -55,37 +51,37 @@ function pickBestVoice(
   return pool[0] || null;
 }
 
-export function speakCue(
-  text: string,
-  options?: { isYoga?: boolean; preset?: VoicePreset }
-) {
+export function stopSpeech() {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-
-  const preset = options?.preset ?? loadVoicePreset();
-  const effectiveMode: "calm" | "coach" | "steady" =
-    preset === "auto" ? (options?.isYoga ? "calm" : "coach") : preset;
-
-  const utterance = new SpeechSynthesisUtterance(text);
-  const voices = window.speechSynthesis.getVoices();
-  const chosen = pickBestVoice(voices, effectiveMode);
-  if (chosen) {
-    utterance.voice = chosen;
+  try {
+    activeUtterance = null;
+    window.speechSynthesis.cancel();
+  } catch {
+    // ignore
   }
+}
 
-  if (effectiveMode === "calm") {
-    utterance.rate = 0.86;
-    utterance.pitch = 0.96;
-    utterance.volume = 0.92;
-  } else if (effectiveMode === "steady") {
+export function speakCue(text: string) {
+  if (typeof window === "undefined" || !("speechSynthesis" in window) || !text.trim()) return;
+  try {
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    const chosen = pickSingleBestVoice();
+    if (chosen) {
+      utterance.voice = chosen;
+    }
     utterance.rate = 0.94;
-    utterance.pitch = 0.88;
+    utterance.pitch = 0.98;
     utterance.volume = 1.0;
-  } else {
-    utterance.rate = 1.04;
-    utterance.pitch = 1.02;
-    utterance.volume = 1.0;
+    utterance.onend = () => {
+      if (activeUtterance === utterance) activeUtterance = null;
+    };
+    utterance.onerror = () => {
+      if (activeUtterance === utterance) activeUtterance = null;
+    };
+    activeUtterance = utterance;
+    window.speechSynthesis.speak(utterance);
+  } catch {
+    // ignore speech synthesis errors
   }
-
-  window.speechSynthesis.speak(utterance);
 }

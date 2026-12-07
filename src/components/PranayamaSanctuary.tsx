@@ -2,13 +2,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Play, Pause, Volume2, VolumeX, Wind, Sparkles } from "lucide-react";
-import {
-  speakCue,
-  VoicePreset,
-  VOICE_PRESETS,
-  loadVoicePreset,
-  saveVoicePreset,
-} from "@/lib/voice";
+import { speakCue, stopSpeech } from "@/lib/voice";
 
 interface BreathPattern {
   id: string;
@@ -55,7 +49,6 @@ export function PranayamaSanctuary() {
   const [isRunning, setIsRunning] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [voiceGuide, setVoiceGuide] = useState(true);
-  const [voicePreset, setVoicePreset] = useState<VoicePreset>("calm");
   const [phaseIdx, setPhaseIdx] = useState(0);
   const [secondsLeft, setSecondsLeft] = useState<number>(4);
   const [cyclesCompleted, setCyclesCompleted] = useState(0);
@@ -161,9 +154,16 @@ export function PranayamaSanctuary() {
     stopAudio();
   }, [patternId]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Stop voice & audio automatically when leaving Yoga Pranayama
   useEffect(() => {
-    const saved = loadVoicePreset();
-    setVoicePreset(saved === "auto" ? "calm" : saved);
+    const handleUnload = () => stopSpeech();
+    window.addEventListener("pagehide", handleUnload);
+    window.addEventListener("beforeunload", handleUnload);
+    return () => {
+      window.removeEventListener("pagehide", handleUnload);
+      window.removeEventListener("beforeunload", handleUnload);
+      stopSpeech();
+    };
   }, []);
 
   // Breathing timer tick (0.5s precision for 5.5s coherent mode)
@@ -185,7 +185,7 @@ export function PranayamaSanctuary() {
                 : label === "Exhale"
                 ? "Exhale softly"
                 : "Rest";
-            speakCue(phrase, { isYoga: true, preset: voicePreset });
+            speakCue(phrase);
           }
           return pattern.phases[nextIdx].seconds;
         }
@@ -193,20 +193,18 @@ export function PranayamaSanctuary() {
       });
     }, 500);
     return () => clearInterval(timer);
-  }, [isRunning, phaseIdx, pattern.phases, voiceGuide, voicePreset]);
+  }, [isRunning, phaseIdx, pattern.phases, voiceGuide]);
 
   const toggleRun = () => {
     if (!isRunning) {
       startAudio();
       if (voiceGuide) {
-        speakCue(`${pattern.phases[0].label} slowly`, { isYoga: true, preset: voicePreset });
+        speakCue(`${pattern.phases[0].label} slowly`);
       }
       setIsRunning(true);
     } else {
       stopAudio();
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
+      stopSpeech();
       setIsRunning(false);
     }
   };
@@ -231,28 +229,13 @@ export function PranayamaSanctuary() {
               Pranayama Sanctuary
             </span>
             <div className="flex flex-wrap items-center gap-1.5">
-              <select
-                value={voicePreset}
-                onChange={(e) => {
-                  const next = e.target.value as VoicePreset;
-                  setVoicePreset(next);
-                  saveVoicePreset(next);
-                  if (voiceGuide) {
-                    speakCue("Breathe deeply. Yoga voice updated.", { isYoga: true, preset: next });
-                  }
-                }}
-                aria-label="Yoga voice style"
-                className="px-2.5 py-1.5 rounded-full border border-slate-200 bg-slate-50 text-navy text-[10px] font-bold uppercase tracking-wider focus:outline-none focus:border-navy cursor-pointer"
-              >
-                {VOICE_PRESETS.map((v) => (
-                  <option key={v.id} value={v.id}>
-                    {v.label}
-                  </option>
-                ))}
-              </select>
               <button
                 type="button"
-                onClick={() => setVoiceGuide((v) => !v)}
+                onClick={() => {
+                  const next = !voiceGuide;
+                  setVoiceGuide(next);
+                  if (!next) stopSpeech();
+                }}
                 className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full border text-[11px] font-bold transition-colors ${
                   voiceGuide
                     ? "border-navy bg-navy text-white"
