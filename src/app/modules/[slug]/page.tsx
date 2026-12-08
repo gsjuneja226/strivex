@@ -675,11 +675,10 @@ export default function ModulePlayerPage() {
           <div className="flex items-center gap-1 sm:gap-1.5 flex-shrink-0">
             <button
               onClick={() => setVoiceCmdActive((v) => !v)}
-              className={`px-2 sm:px-2.5 py-1.5 rounded-full border text-[10px] sm:text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${
-                voiceCmdActive
-                  ? "bg-emerald-500 text-white border-emerald-500 animate-pulse"
-                  : "border-slate-200 text-navy bg-white hover:border-navy"
-              }`}
+              className={`px-2 sm:px-2.5 py-1.5 rounded-full border text-[10px] sm:text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${voiceCmdActive
+                ? "bg-emerald-500 text-white border-emerald-500 animate-pulse"
+                : "border-slate-200 text-navy bg-white hover:border-navy"
+                }`}
               title='Hands-free voice commands: say "Pause", "Resume", or "Skip"'
             >
               {voiceCmdActive ? <Mic size={13} /> : <MicOff size={13} />}
@@ -703,11 +702,10 @@ export default function ModulePlayerPage() {
             </button>
             <button
               onClick={() => setViewMode(viewMode === "camera" ? "photo" : "camera")}
-              className={`px-2.5 sm:px-3 py-1.5 rounded-full border text-[10px] sm:text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${
-                viewMode === "camera"
-                  ? "bg-coral-dark text-white border-coral-dark"
-                  : "border-navy text-navy bg-white hover:bg-navy hover:text-white"
-              }`}
+              className={`px-2.5 sm:px-3 py-1.5 rounded-full border text-[10px] sm:text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${viewMode === "camera"
+                ? "bg-coral-dark text-white border-coral-dark"
+                : "border-navy text-navy bg-white hover:bg-navy hover:text-white"
+                }`}
               title="Toggle AI Camera Rep Counter"
             >
               <Camera size={13} />
@@ -723,11 +721,10 @@ export default function ModulePlayerPage() {
                   speakCue(`${currentExercise.name}. ${currentExercise.cue}`);
                 }
               }}
-              className={`p-1.5 sm:p-2 rounded-full border transition-colors ${
-                voiceEnabled
-                  ? "border-navy text-navy bg-navy/5"
-                  : "border-slate-200 text-slate-400 hover:text-navy"
-              }`}
+              className={`p-1.5 sm:p-2 rounded-full border transition-colors ${voiceEnabled
+                ? "border-navy text-navy bg-navy/5"
+                : "border-slate-200 text-slate-400 hover:text-navy"
+                }`}
               title={voiceEnabled ? "Voice Cues Enabled" : "Voice Cues Muted"}
             >
               {voiceEnabled ? <Volume2 size={15} /> : <VolumeX size={15} />}
@@ -791,27 +788,24 @@ export default function ModulePlayerPage() {
             <div className="flex items-center gap-1">
               <button
                 onClick={() => setViewMode("photo")}
-                className={`px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-colors ${
-                  viewMode === "photo" ? "bg-navy text-white" : "text-slate-600 hover:text-navy"
-                }`}
+                className={`px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-colors ${viewMode === "photo" ? "bg-navy text-white" : "text-slate-600 hover:text-navy"
+                  }`}
               >
                 Form Photo
               </button>
               <button
                 onClick={() => setViewMode("diagram")}
-                className={`px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-colors ${
-                  viewMode === "diagram" ? "bg-navy text-white" : "text-slate-600 hover:text-navy"
-                }`}
+                className={`px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-colors ${viewMode === "diagram" ? "bg-navy text-white" : "text-slate-600 hover:text-navy"
+                  }`}
               >
                 Cadence
               </button>
               <button
                 onClick={() => setViewMode("camera")}
-                className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors ${
-                  viewMode === "camera"
-                    ? "bg-coral-dark text-white"
-                    : "bg-coral-light text-coral-dark hover:bg-coral-dark hover:text-white"
-                }`}
+                className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors ${viewMode === "camera"
+                  ? "bg-coral-dark text-white"
+                  : "bg-coral-light text-coral-dark hover:bg-coral-dark hover:text-white"
+                  }`}
               >
                 <Camera size={13} />
                 <span className="sm:hidden">AI Camera</span>
@@ -836,12 +830,20 @@ export default function ModulePlayerPage() {
               <div className="w-full">
                 <CameraFormTracker
                   exercise={currentExercise}
+                  autoStart={viewMode === "camera"}
+                  timerMode={timerMode}
+                  isPlaying={isPlaying}
+                  onAutoStartWorkout={() => {
+                    if (!isPlaying && timerMode === "work") {
+                      setIsPlaying(true);
+                    }
+                  }}
+                  onVoiceFeedback={(cue) => {
+                    if (voiceEnabled) speakCue(cue);
+                  }}
                   onRepCounted={(r) => {
                     setPrReps(String(r));
                     setSessionReps((prev) => prev + 1);
-                    if (voiceEnabled && r % 5 === 0) {
-                      speakCue(`${r} reps completed. Keep crisp form.`);
-                    }
                   }}
                 />
               </div>
@@ -967,11 +969,10 @@ export default function ModulePlayerPage() {
                   <button
                     type="button"
                     onClick={toggleEasyMode}
-                    className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-colors flex-shrink-0 ${
-                      easyMode
-                        ? "bg-coral text-white"
-                        : "bg-white border border-slate-200 text-navy hover:border-navy"
-                    }`}
+                    className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-colors flex-shrink-0 ${easyMode
+                      ? "bg-coral text-white"
+                      : "bg-white border border-slate-200 text-navy hover:border-navy"
+                      }`}
                   >
                     {easyMode ? "Easier Mode: On" : "Make Easier"}
                   </button>
@@ -1123,23 +1124,21 @@ export default function ModulePlayerPage() {
                 <button
                   key={item.id}
                   onClick={() => goToExercise(idx)}
-                  className={`w-full text-left p-3 rounded-2xl border transition-all flex items-center justify-between gap-3 ${
-                    isCurrent
-                      ? "bg-navy text-white border-navy shadow-sm"
-                      : isDone
+                  className={`w-full text-left p-3 rounded-2xl border transition-all flex items-center justify-between gap-3 ${isCurrent
+                    ? "bg-navy text-white border-navy shadow-sm"
+                    : isDone
                       ? "bg-emerald-50/60 border-emerald-200 text-slate-600"
                       : "bg-slate-50/50 border-slate-100 text-slate-700 hover:border-slate-300"
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span
-                      className={`w-7 h-7 rounded-full text-[11px] font-black flex items-center justify-center flex-shrink-0 ${
-                        isCurrent
-                          ? "bg-white text-navy"
-                          : isDone
+                      className={`w-7 h-7 rounded-full text-[11px] font-black flex items-center justify-center flex-shrink-0 ${isCurrent
+                        ? "bg-white text-navy"
+                        : isDone
                           ? "bg-emerald-500 text-white"
                           : "bg-white border border-slate-200 text-slate-500"
-                      }`}
+                        }`}
                     >
                       {isDone ? <CheckCircle2 size={14} /> : idx + 1}
                     </span>
@@ -1148,9 +1147,8 @@ export default function ModulePlayerPage() {
                         {item.name}
                       </div>
                       <div
-                        className={`text-[10px] truncate ${
-                          isCurrent ? "text-slate-200" : "text-slate-400"
-                        }`}
+                        className={`text-[10px] truncate ${isCurrent ? "text-slate-200" : "text-slate-400"
+                          }`}
                       >
                         {item.target}
                       </div>
@@ -1158,9 +1156,8 @@ export default function ModulePlayerPage() {
                   </div>
 
                   <span
-                    className={`text-xs font-mono font-bold flex-shrink-0 ${
-                      isCurrent ? "text-slate-200" : "text-slate-400"
-                    }`}
+                    className={`text-xs font-mono font-bold flex-shrink-0 ${isCurrent ? "text-slate-200" : "text-slate-400"
+                      }`}
                   >
                     {item.durationSec}s
                   </span>
