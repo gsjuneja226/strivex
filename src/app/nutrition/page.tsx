@@ -330,6 +330,7 @@ export default function NutritionPage() {
   });
   const [hydrated, setHydrated] = useState(false);
   const [edSafeMode, setEdSafeMode] = useState(false);
+  const [mobileTab, setMobileTab] = useState<"macros" | "fridge" | "diet">("macros");
   const [scannedMeals, setScannedMeals] = useState<ScannedMeal[]>([]);
   const [ethnicity, setEthnicity] = useState<EthnicityId>("indian");
   const [dietStyle, setDietStyle] = useState<DietStyle>("all");
@@ -550,9 +551,29 @@ export default function NutritionPage() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6 sm:space-y-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-10 space-y-5 sm:space-y-8">
+        {/* Mobile Focus Switcher */}
+        <div className="md:hidden grid grid-cols-3 gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
+          {[
+            { id: "macros", label: "Macros & Meals" },
+            { id: "fridge", label: "Fridge & Shop" },
+            { id: "diet", label: "Custom Diet" },
+          ].map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setMobileTab(t.id as "macros" | "fridge" | "diet")}
+              className={`py-2 px-2 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-colors ${
+                mobileTab === t.id ? "bg-navy text-white shadow-sm" : "text-slate-600 hover:text-navy"
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+
         {/* Ethnicity-Based Nutrition Plan Maker */}
-        <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm space-y-5">
+        <div className={`${mobileTab === "diet" ? "block" : "hidden md:block"} bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm space-y-5`}>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
@@ -834,7 +855,7 @@ export default function NutritionPage() {
         </div>
 
         {/* What's in My Fridge? Pantry Meal Generator */}
-        <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm space-y-4">
+        <div className={`${mobileTab === "fridge" ? "block" : "hidden md:block"} bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm space-y-4`}>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
               <div className="flex items-center gap-2">
@@ -984,7 +1005,7 @@ export default function NutritionPage() {
         </div>
 
         {/* Personal Weekly Grocery List */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+        <div className={`${mobileTab === "fridge" ? "block" : "hidden md:block"} bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm space-y-4`}>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <span className="text-[10px] font-bold uppercase tracking-widest text-coral-dark flex items-center gap-1.5">
@@ -1124,6 +1145,7 @@ export default function NutritionPage() {
           )}
         </div>
 
+        <div className={`${mobileTab === "macros" ? "block" : "hidden md:block"} space-y-6 sm:space-y-8`}>
         {/* Snap-a-Meal Scanner */}
         <MealScanner
           edSafeMode={edSafeMode}
@@ -1427,6 +1449,7 @@ export default function NutritionPage() {
             })}
           </div>
         </div>
+      </div>
       </div>
       {/* Cultural Prep Guide Modal */}
       {activePrepMeal && (() => {

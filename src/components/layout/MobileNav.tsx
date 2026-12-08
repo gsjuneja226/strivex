@@ -2,7 +2,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, FlaskConical, Dumbbell, Apple, Calendar } from "lucide-react";
+import { Activity, Wind, Dumbbell, Apple, Calendar } from "lucide-react";
 
 export function MobileNav() {
   const pathname = usePathname();
@@ -20,20 +20,20 @@ export function MobileNav() {
       </Link>
 
       <Link
-        href="/lab"
+        href="/yoga"
         className={`flex flex-col items-center gap-0.5 py-1.5 px-2 text-[10px] font-bold uppercase tracking-wider ${
-          pathname === "/lab" ? "text-navy font-black" : "text-slate-500 hover:text-navy"
+          pathname === "/yoga" ? "text-navy font-black" : "text-slate-500 hover:text-navy"
         }`}
       >
-        <FlaskConical size={18} className={pathname === "/lab" ? "stroke-[2.5]" : "stroke-2"} />
-        <span>Lab</span>
+        <Wind size={18} className={pathname === "/yoga" ? "stroke-[2.5]" : "stroke-2"} />
+        <span>Yoga</span>
       </Link>
 
-      {/* Center Action Button (Brand Coral -> All Modules) */}
+      {/* Center Action Button (Brand Coral -> All Workouts) */}
       <Link
         href="/modules"
         className="w-11 h-11 -mt-4 rounded-full bg-coral-dark text-white flex items-center justify-center border-2 border-white active:scale-95 transition-transform hover:bg-navy"
-        aria-label="Training modules"
+        aria-label="Workouts"
       >
         <Dumbbell size={19} className="stroke-[2.5]" />
       </Link>
@@ -45,7 +45,7 @@ export function MobileNav() {
         }`}
       >
         <Apple size={18} className={pathname === "/nutrition" ? "stroke-[2.5]" : "stroke-2"} />
-        <span>Fuel</span>
+        <span>Food</span>
       </Link>
 
       <Link
