@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
-import { Camera, CameraOff, RotateCcw, RefreshCw, Activity } from "lucide-react";
+import { Camera, CameraOff, RotateCcw, RefreshCw, Activity, Maximize2, Minimize2, Sparkles } from "lucide-react";
 import type { Exercise } from "@/lib/modules";
 
 interface Landmark {
@@ -29,6 +29,11 @@ interface ExerciseRule {
   upThreshold: number;
   isHold: boolean;
   setupTip: string;
+}
+
+function parseTargetReps(exercise: Exercise): number {
+  const m = exercise.reps.match(/(\d+)/);
+  return m ? Math.max(1, parseInt(m[1], 10)) : 12;
 }
 
 function getExerciseRule(exercise: Exercise): ExerciseRule {
@@ -214,12 +219,16 @@ export function CameraFormTracker({
   const [holdSec, setHoldSec] = useState(0);
   const [angleDeg, setAngleDeg] = useState<number | null>(null);
   const [progressPct, setProgressPct] = useState(0);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [modelQuality, setModelQuality] = useState<"lite" | "full">("lite");
 
   const phaseRef = useRef<"ready" | "peak">("ready");
   const repsRef = useRef(0);
   const holdMsRef = useRef(0);
+  const targetHitRef = useRef(false);
   const lastFrameTsRef = useRef<number>(0);
   const smoothAngleRef = useRef<number | null>(null);
+  const loadedModelRef = useRef<"lite" | "full">("lite");
   const exerciseRef = useRef<Exercise>(exercise);
   const facingRef = useRef<"user" | "environment">(facingMode);
   const timerModeRef = useRef(timerMode);
@@ -241,6 +250,7 @@ export function CameraFormTracker({
     phaseRef.current = "ready";
     repsRef.current = 0;
     holdMsRef.current = 0;
+    targetHitRef.current = false;
     smoothAngleRef.current = null;
     setReps(0);
     setHoldSec(0);
@@ -279,10 +289,13 @@ export function CameraFormTracker({
     return () => stopCamera();
   }, []);
 
-  const startCamera = async (requestedFacing: "user" | "environment" = facingMode) => {
+  const startCamera = async (
+    requestedFacing: "user" | "environment" = facingMode,
+    requestedQuality: "lite" | "full" = modelQuality
+  ) => {
     stopCamera();
     setError(null);
-    setStatus("Loading AI Pose model...");
+    setStatus(`Loading AI Pose (${requestedQuality === "full" ? "High Accuracy" : "Fast"} model)...`);
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: {
@@ -299,20 +312,24 @@ export function CameraFormTracker({
         await videoRef.current.play();
       }
 
-      if (!poseRef.current) {
+      if (!poseRef.current || loadedModelRef.current !== requestedQuality) {
         const vision = await import("@mediapipe/tasks-vision");
         const fileset = await vision.FilesetResolver.forVisionTasks(
           "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
         );
+        const modelPath =
+          requestedQuality === "full"
+            ? "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task"
+            : "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task";
         poseRef.current = await vision.PoseLandmarker.createFromOptions(fileset, {
           baseOptions: {
-            modelAssetPath:
-              "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
+            modelAssetPath: modelPath,
             delegate: "GPU",
           },
           runningMode: "VIDEO",
           numPoses: 1,
         });
+        loadedModelRef.current = requestedQuality;
       }
 
       const poseLandmarker = poseRef.current as {
@@ -411,128 +428,161 @@ export function CameraFormTracker({
                 [a, b, c] = avgVis(left) >= avgVis(right) ? left : right;
               }
 
-              // Smooth angle with EMA to eliminate jitter
-              const rawAngle = calculateAngle(a, b, c);
-              const smoothed =
-                smoothAngleRef.current === null
-                  ? rawAngle
-                  : Math.round(smoothAngleRef.current * 0.65 + rawAngle * 0.35);
-              smoothAngleRef.current = smoothed;
-              setAngleDeg(smoothed);
+              const minVis = Math.min(a.visibility ?? 0.8, b.visibility ?? 0.8, c.visibility ?? 0.8);
+              const targetReps = parseTargetReps(exerciseRef.current);
+              const targetHoldSec = Math.max(15, exerciseRef.current.durationSec || 30);
 
-              // Evaluate form & count reps or hold seconds
-              if (rule.isHold) {
-                const inRange =
-                  smoothed >= rule.downThreshold && smoothed <= rule.upThreshold;
-                setFormGood(inRange);
-                if (inRange) {
-                  if (!isPlayingRef.current && timerModeRef.current === "work") {
-                    onAutoStartRef.current?.();
-                  }
-                  holdMsRef.current += dt;
-                  const secs = Math.floor(holdMsRef.current / 1000);
-                  setHoldSec((prev) => {
-                    if (secs !== prev && secs > 0 && secs % 10 === 0) {
-                      onVoiceFeedbackRef.current?.(`${secs} seconds held. Keep steady.`);
-                    }
-                    return secs;
-                  });
-                  setFormCue(
+              if (minVis < 0.55) {
+                setFormGood(false);
+                setAngleDeg(null);
+                setFormCue(
+                  rule.mode === "squat_lunge" ||
+                    rule.mode === "highknee" ||
+                    rule.mode === "bridge_hinge" ||
                     rule.mode === "plank_hold"
-                      ? "Aligned — Keep Core Braced"
-                      : "Steady Pose — Breathe Deeply"
-                  );
-                  const targetSec = Math.max(15, exerciseRef.current.durationSec || 30);
-                  setProgressPct(Math.min(100, Math.round((secs / targetSec) * 100)));
-                } else {
-                  setFormCue(
-                    rule.mode === "plank_hold"
-                      ? "Level hips in line with shoulders"
-                      : "Hold steady inside target zone"
-                  );
-                  setProgressPct(40);
-                }
-              } else if (rule.mode === "press" || rule.mode === "raise_fly" || rule.mode === "bridge_hinge") {
-                // Extension/abduction exercises: ready = low (< downThreshold), peak = extended (> upThreshold)
-                const pct = Math.min(
-                  100,
-                  Math.max(
-                    0,
-                    Math.round(
-                      ((smoothed - rule.downThreshold) /
-                        (rule.upThreshold - rule.downThreshold)) *
-                        100
-                    )
-                  )
+                    ? "Lower body cut off — step back or tilt camera down"
+                    : "Arms out of frame — step back slightly"
                 );
-                setProgressPct(pct);
-                if (smoothed <= rule.downThreshold && phaseRef.current === "ready") {
-                  phaseRef.current = "peak";
-                  setFormGood(false);
-                  setFormCue(
-                    rule.mode === "press"
-                      ? "Press Overhead to Lockout"
-                      : rule.mode === "raise_fly"
-                      ? "Lift Arms Cleanly"
-                      : "Drive Hips Up"
-                  );
-                } else if (
-                  smoothed >= rule.upThreshold &&
-                  (rule.mode !== "press" || c.y < a.y) &&
-                  phaseRef.current === "peak"
-                ) {
-                  if (!isPlayingRef.current && timerModeRef.current === "work") {
-                    onAutoStartRef.current?.();
-                  }
-                  phaseRef.current = "ready";
-                  repsRef.current += 1;
-                  setReps(repsRef.current);
-                  setFormGood(true);
-                  setFormCue(`Rep ${repsRef.current} Clean`);
-                  onRepCountedRef.current?.(repsRef.current);
-                  if (repsRef.current % 5 === 0) {
-                    onVoiceFeedbackRef.current?.(`${repsRef.current} reps completed`);
-                  }
-                }
               } else {
-                // Flexion/depth exercises: ready = extended (> upThreshold), peak = contracted (< downThreshold)
-                const pct = Math.min(
-                  100,
-                  Math.max(
-                    0,
-                    Math.round(
-                      ((rule.upThreshold - smoothed) /
-                        (rule.upThreshold - rule.downThreshold)) *
-                        100
-                    )
-                  )
-                );
-                setProgressPct(pct);
+                // Smooth angle with EMA to eliminate jitter
+                const rawAngle = calculateAngle(a, b, c);
+                const smoothed =
+                  smoothAngleRef.current === null
+                    ? rawAngle
+                    : Math.round(smoothAngleRef.current * 0.65 + rawAngle * 0.35);
+                smoothAngleRef.current = smoothed;
+                setAngleDeg(smoothed);
 
-                if (smoothed <= rule.downThreshold && phaseRef.current === "ready") {
-                  if (!isPlayingRef.current && timerModeRef.current === "work") {
-                    onAutoStartRef.current?.();
+                // Evaluate form & count reps or hold seconds
+                if (rule.isHold) {
+                  const inRange =
+                    smoothed >= rule.downThreshold && smoothed <= rule.upThreshold;
+                  setFormGood(inRange);
+                  if (inRange) {
+                    if (!isPlayingRef.current && timerModeRef.current === "work") {
+                      onAutoStartRef.current?.();
+                    }
+                    holdMsRef.current += dt;
+                    const secs = Math.floor(holdMsRef.current / 1000);
+                    setHoldSec((prev) => {
+                      if (secs !== prev && secs > 0) {
+                        if (secs === targetHoldSec && !targetHitRef.current) {
+                          targetHitRef.current = true;
+                          onVoiceFeedbackRef.current?.(`Target ${targetHoldSec} seconds reached! Great hold.`);
+                        } else if (secs % 10 === 0) {
+                          onVoiceFeedbackRef.current?.(`${secs} seconds held. Keep steady.`);
+                        }
+                      }
+                      return secs;
+                    });
+                    setFormCue(
+                      secs >= targetHoldSec
+                        ? "Target Reached! Great Hold"
+                        : rule.mode === "plank_hold"
+                        ? "Aligned — Keep Core Braced"
+                        : "Steady Pose — Breathe Deeply"
+                    );
+                    setProgressPct(Math.min(100, Math.round((secs / targetHoldSec) * 100)));
+                  } else {
+                    setFormCue(
+                      rule.mode === "plank_hold"
+                        ? "Level hips in line with shoulders"
+                        : "Hold steady inside target zone"
+                    );
+                    setProgressPct(40);
                   }
-                  phaseRef.current = "peak";
-                  setFormGood(true);
-                  setFormCue(
-                    rule.mode === "curl"
-                      ? "Peak Squeeze — Lower Slowly"
-                      : "Great Depth — Drive Up!"
+                } else if (rule.mode === "press" || rule.mode === "raise_fly" || rule.mode === "bridge_hinge") {
+                  const pct = Math.min(
+                    100,
+                    Math.max(
+                      0,
+                      Math.round(
+                        ((smoothed - rule.downThreshold) /
+                          (rule.upThreshold - rule.downThreshold)) *
+                          100
+                      )
+                    )
                   );
-                } else if (smoothed >= rule.upThreshold && phaseRef.current === "peak") {
-                  phaseRef.current = "ready";
-                  repsRef.current += 1;
-                  setReps(repsRef.current);
-                  setFormGood(true);
-                  setFormCue(`Rep ${repsRef.current} Clean`);
-                  onRepCountedRef.current?.(repsRef.current);
-                  if (repsRef.current % 5 === 0) {
-                    onVoiceFeedbackRef.current?.(`${repsRef.current} reps`);
+                  setProgressPct(pct);
+                  if (smoothed <= rule.downThreshold && phaseRef.current === "ready") {
+                    phaseRef.current = "peak";
+                    setFormGood(false);
+                    setFormCue(
+                      rule.mode === "press"
+                        ? "Press Overhead to Lockout"
+                        : rule.mode === "raise_fly"
+                        ? "Lift Arms Cleanly"
+                        : "Drive Hips Up"
+                    );
+                  } else if (
+                    smoothed >= rule.upThreshold &&
+                    (rule.mode !== "press" || c.y < a.y) &&
+                    phaseRef.current === "peak"
+                  ) {
+                    if (!isPlayingRef.current && timerModeRef.current === "work") {
+                      onAutoStartRef.current?.();
+                    }
+                    phaseRef.current = "ready";
+                    repsRef.current += 1;
+                    setReps(repsRef.current);
+                    setFormGood(true);
+                    if (repsRef.current === targetReps && !targetHitRef.current) {
+                      targetHitRef.current = true;
+                      setFormCue(`Target ${targetReps} Reps Hit!`);
+                      onVoiceFeedbackRef.current?.(`Target ${targetReps} reps reached! Great set.`);
+                    } else {
+                      setFormCue(`Rep ${repsRef.current} Clean`);
+                      if (repsRef.current % 5 === 0) {
+                        onVoiceFeedbackRef.current?.(`${repsRef.current} reps completed`);
+                      }
+                    }
+                    onRepCountedRef.current?.(repsRef.current);
                   }
-                } else if (phaseRef.current === "ready" && smoothed < rule.upThreshold - 15) {
-                  setFormGood(false);
-                  setFormCue(rule.mode === "curl" ? "Curl Higher" : "Go Deeper");
+                } else {
+                  const pct = Math.min(
+                    100,
+                    Math.max(
+                      0,
+                      Math.round(
+                        ((rule.upThreshold - smoothed) /
+                          (rule.upThreshold - rule.downThreshold)) *
+                          100
+                      )
+                    )
+                  );
+                  setProgressPct(pct);
+
+                  if (smoothed <= rule.downThreshold && phaseRef.current === "ready") {
+                    if (!isPlayingRef.current && timerModeRef.current === "work") {
+                      onAutoStartRef.current?.();
+                    }
+                    phaseRef.current = "peak";
+                    setFormGood(true);
+                    setFormCue(
+                      rule.mode === "curl"
+                        ? "Peak Squeeze — Lower Slowly"
+                        : "Great Depth — Drive Up!"
+                    );
+                  } else if (smoothed >= rule.upThreshold && phaseRef.current === "peak") {
+                    phaseRef.current = "ready";
+                    repsRef.current += 1;
+                    setReps(repsRef.current);
+                    setFormGood(true);
+                    if (repsRef.current === targetReps && !targetHitRef.current) {
+                      targetHitRef.current = true;
+                      setFormCue(`Target ${targetReps} Reps Hit!`);
+                      onVoiceFeedbackRef.current?.(`Target ${targetReps} reps reached! Great set.`);
+                    } else {
+                      setFormCue(`Rep ${repsRef.current} Clean`);
+                      if (repsRef.current % 5 === 0) {
+                        onVoiceFeedbackRef.current?.(`${repsRef.current} reps`);
+                      }
+                    }
+                    onRepCountedRef.current?.(repsRef.current);
+                  } else if (phaseRef.current === "ready" && smoothed < rule.upThreshold - 15) {
+                    setFormGood(false);
+                    setFormCue(rule.mode === "curl" ? "Curl Higher" : "Go Deeper");
+                  }
                 }
               }
 
@@ -608,13 +658,29 @@ export function CameraFormTracker({
     }
   };
 
+  const toggleModelQuality = () => {
+    const next = modelQuality === "lite" ? "full" : "lite";
+    setModelQuality(next);
+    if (active) {
+      startCamera(facingMode, next);
+    }
+  };
+
   const rule = getExerciseRule(exercise);
+  const targetReps = parseTargetReps(exercise);
+  const targetHoldSec = Math.max(15, exercise.durationSec || 30);
   const mirrorClass = facingMode === "user" ? "scale-x-[-1]" : "";
 
   return (
     <div className="w-full space-y-2.5">
-      {/* Match standard 4:3 webcam aspect ratio so skeleton aligns 1:1 with video */}
-      <div className="relative w-full aspect-[4/3] max-h-[400px] bg-navy-dark rounded-2xl overflow-hidden border border-navy flex items-center justify-center mx-auto">
+      {/* Match standard 4:3 webcam aspect ratio or Fullscreen across-the-room mode */}
+      <div
+        className={
+          isFullscreen
+            ? "fixed inset-0 z-50 bg-navy-dark flex items-center justify-center p-2 sm:p-4"
+            : "relative w-full aspect-[4/3] max-h-[400px] bg-navy-dark rounded-2xl overflow-hidden border border-navy flex items-center justify-center mx-auto"
+        }
+      >
         <video
           ref={videoRef}
           playsInline
@@ -655,7 +721,7 @@ export function CameraFormTracker({
 
         {active && (
           <>
-            {/* Top HUD: Form Cue & Camera Flip */}
+            {/* Top HUD: Form Cue, Quality, Camera Flip, Fullscreen */}
             <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
               <div
                 className={`px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider backdrop-blur-sm border flex items-center gap-1.5 ${
@@ -665,25 +731,50 @@ export function CameraFormTracker({
                 }`}
               >
                 <Activity size={12} className={formGood ? "text-white" : "text-coral"} />
-                <span className="truncate max-w-[180px] sm:max-w-xs">{formCue}</span>
+                <span className="truncate max-w-[160px] sm:max-w-xs">{formCue}</span>
               </div>
 
-              <button
-                type="button"
-                onClick={toggleFacing}
-                className="p-2 rounded-full bg-navy-dark/80 border border-white/20 text-white hover:bg-white hover:text-navy transition-colors"
-                title="Flip front / back camera"
-              >
-                <RefreshCw size={13} />
-              </button>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={toggleModelQuality}
+                  className={`px-2.5 py-1.5 rounded-full border text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${
+                    modelQuality === "full"
+                      ? "bg-emerald-500/90 border-emerald-400 text-white"
+                      : "bg-navy-dark/80 border-white/20 text-white hover:bg-white hover:text-navy"
+                  }`}
+                  title="Toggle High Accuracy vs Fast AI Pose model"
+                >
+                  <Sparkles size={11} />
+                  <span>{modelQuality === "full" ? "HD Pose" : "Fast"}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={toggleFacing}
+                  className="p-2 rounded-full bg-navy-dark/80 border border-white/20 text-white hover:bg-white hover:text-navy transition-colors"
+                  title="Flip front / back camera"
+                >
+                  <RefreshCw size={13} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsFullscreen((f) => !f)}
+                  className="p-2 rounded-full bg-navy-dark/80 border border-white/20 text-white hover:bg-white hover:text-navy transition-colors"
+                  title={isFullscreen ? "Exit fullscreen" : "Fullscreen across-the-room mode"}
+                >
+                  {isFullscreen ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
+                </button>
+              </div>
             </div>
 
-            {/* Bottom HUD: Reps/Hold, Angle Gauge, Controls */}
+            {/* Bottom HUD: Reps/Hold Target, Angle Gauge, Controls */}
             <div className="absolute bottom-2.5 left-2.5 right-2.5 bg-navy-dark/90 backdrop-blur-sm border border-white/15 rounded-xl px-3.5 py-2 text-white space-y-1.5">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-3 font-mono text-xs">
-                  <span className="font-black text-coral text-sm">
-                    {rule.isHold ? `${holdSec}s HOLD` : `${reps} REPS`}
+                  <span className={`font-black text-coral ${isFullscreen ? "text-2xl sm:text-4xl" : "text-sm"}`}>
+                    {rule.isHold
+                      ? `${holdSec} / ${targetHoldSec}s HOLD`
+                      : `${reps} / ${targetReps} REPS`}
                   </span>
                   <span className="text-white/40">&bull;</span>
                   <span>{angleDeg !== null ? `${angleDeg}°` : "--°"}</span>
@@ -695,6 +786,7 @@ export function CameraFormTracker({
                     onClick={() => {
                       repsRef.current = 0;
                       holdMsRef.current = 0;
+                      targetHitRef.current = false;
                       setReps(0);
                       setHoldSec(0);
                     }}
@@ -705,7 +797,10 @@ export function CameraFormTracker({
                   </button>
                   <button
                     type="button"
-                    onClick={stopCamera}
+                    onClick={() => {
+                      setIsFullscreen(false);
+                      stopCamera();
+                    }}
                     className="px-2.5 py-1 rounded-lg bg-coral-dark text-white text-[10px] font-bold uppercase tracking-wider flex items-center gap-1"
                   >
                     <CameraOff size={11} />
