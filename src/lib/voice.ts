@@ -5,6 +5,7 @@ let activeUtterance: SpeechSynthesisUtterance | null = null;
 let pendingText: string | null = null;
 
 const MALE_VOICE_KEYWORDS = [
+  // Windows / Edge Natural & Desktop
   "microsoft guy",
   "microsoft ryan",
   "microsoft christopher",
@@ -19,23 +20,52 @@ const MALE_VOICE_KEYWORDS = [
   "microsoft george",
   "microsoft richard",
   "microsoft sean",
+  // Chrome / Android explicit male
   "google uk english male",
+  "male",
+  // Android Google TTS male voice IDs
+  "-tpd-",
+  "-iom-",
+  "-iol-",
+  "-gbd-",
+  "-rjs-",
+  "-end-",
+  "-ene-",
+  // iOS / macOS male voices
   "daniel",
-  "alex",
-  "oliver",
-  "george",
   "arthur",
+  "aaron",
+  "oliver",
+  "alex",
+  "george",
   "rishi",
+  "gordon",
+  "reed",
+  "rocko",
+  "eddy",
+  "fred",
+  "grandpa",
   "james",
   "william",
   "thomas",
-  "male",
 ];
 
 const FEMALE_KEYWORDS = [
   "female",
   "google us english",
   "google uk english female",
+  // Android Google TTS female voice IDs
+  "-sfg-",
+  "-tpf-",
+  "-iob-",
+  "-iog-",
+  "-gba-",
+  "-gbb-",
+  "-gbc-",
+  "-fis-",
+  "-ena-",
+  "-enb-",
+  // Windows / macOS / iOS female names
   "aria",
   "jenny",
   "sonia",
@@ -57,6 +87,16 @@ const FEMALE_KEYWORDS = [
   "tessa",
   "fiona",
   "kate",
+  "martha",
+  "catherine",
+  "allison",
+  "ava",
+  "zoe",
+  "nicky",
+  "flo",
+  "grandma",
+  "sandy",
+  "shelley",
 ];
 
 function refreshVoices(): SpeechSynthesisVoice[] {
@@ -80,8 +120,11 @@ function pickMaleVoice(): { voice: SpeechSynthesisVoice | null; isConfirmedMale:
     if (match) return { voice: match, isConfirmedMale: true };
   }
 
+  // Prefer en-GB or non-default regional English over generic Android en-US default (often female)
   const nonFemale = pool.find(
-    (v) => !FEMALE_KEYWORDS.some((fk) => v.name.toLowerCase().includes(fk))
+    (v) =>
+      !FEMALE_KEYWORDS.some((fk) => v.name.toLowerCase().includes(fk)) &&
+      v.name.toLowerCase() !== "english united states"
   );
   if (nonFemale) return { voice: nonFemale, isConfirmedMale: false };
 
@@ -99,11 +142,11 @@ function speakNow(text: string) {
     utterance.voice = voice;
     utterance.lang = voice.lang;
   } else {
-    utterance.lang = "en-US";
+    utterance.lang = "en-GB";
   }
 
   utterance.rate = 0.96;
-  utterance.pitch = isConfirmedMale ? 0.9 : 0.78;
+  utterance.pitch = isConfirmedMale ? 0.9 : 0.72;
   utterance.volume = 1.0;
 
   utterance.onend = () => {
@@ -145,7 +188,6 @@ export function speakCue(text: string) {
   try {
     const voices = refreshVoices();
     if (voices.length === 0) {
-      // Voices not loaded yet on first paint; queue for voiceschanged with a short fallback timeout
       pendingText = text;
       setTimeout(() => {
         if (pendingText === text) {
