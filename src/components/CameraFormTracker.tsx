@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
-import { Camera, CameraOff, RotateCcw, RefreshCw, Activity, Maximize2, Minimize2, Sparkles } from "lucide-react";
+import { Camera, CameraOff, RotateCcw, RefreshCw, Activity, Maximize2, Minimize2 } from "lucide-react";
 import type { Exercise } from "@/lib/modules";
 
 interface Landmark {
@@ -220,7 +220,6 @@ export function CameraFormTracker({
   const [angleDeg, setAngleDeg] = useState<number | null>(null);
   const [progressPct, setProgressPct] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [modelQuality, setModelQuality] = useState<"lite" | "full">("lite");
 
   const phaseRef = useRef<"ready" | "peak">("ready");
   const repsRef = useRef(0);
@@ -228,7 +227,6 @@ export function CameraFormTracker({
   const targetHitRef = useRef(false);
   const lastFrameTsRef = useRef<number>(0);
   const smoothAngleRef = useRef<number | null>(null);
-  const loadedModelRef = useRef<"lite" | "full">("lite");
   const exerciseRef = useRef<Exercise>(exercise);
   const facingRef = useRef<"user" | "environment">(facingMode);
   const timerModeRef = useRef(timerMode);
@@ -289,13 +287,10 @@ export function CameraFormTracker({
     return () => stopCamera();
   }, []);
 
-  const startCamera = async (
-    requestedFacing: "user" | "environment" = facingMode,
-    requestedQuality: "lite" | "full" = modelQuality
-  ) => {
+  const startCamera = async (requestedFacing: "user" | "environment" = facingMode) => {
     stopCamera();
     setError(null);
-    setStatus(`Loading AI Pose (${requestedQuality === "full" ? "High Accuracy" : "Fast"} model)...`);
+    setStatus("Loading AI Pose model...");
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: {
@@ -312,24 +307,20 @@ export function CameraFormTracker({
         await videoRef.current.play();
       }
 
-      if (!poseRef.current || loadedModelRef.current !== requestedQuality) {
+      if (!poseRef.current) {
         const vision = await import("@mediapipe/tasks-vision");
         const fileset = await vision.FilesetResolver.forVisionTasks(
           "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
         );
-        const modelPath =
-          requestedQuality === "full"
-            ? "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task"
-            : "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task";
         poseRef.current = await vision.PoseLandmarker.createFromOptions(fileset, {
           baseOptions: {
-            modelAssetPath: modelPath,
+            modelAssetPath:
+              "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
             delegate: "GPU",
           },
           runningMode: "VIDEO",
           numPoses: 1,
         });
-        loadedModelRef.current = requestedQuality;
       }
 
       const poseLandmarker = poseRef.current as {
@@ -658,14 +649,6 @@ export function CameraFormTracker({
     }
   };
 
-  const toggleModelQuality = () => {
-    const next = modelQuality === "lite" ? "full" : "lite";
-    setModelQuality(next);
-    if (active) {
-      startCamera(facingMode, next);
-    }
-  };
-
   const rule = getExerciseRule(exercise);
   const targetReps = parseTargetReps(exercise);
   const targetHoldSec = Math.max(15, exercise.durationSec || 30);
@@ -735,19 +718,6 @@ export function CameraFormTracker({
               </div>
 
               <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={toggleModelQuality}
-                  className={`px-2.5 py-1.5 rounded-full border text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${
-                    modelQuality === "full"
-                      ? "bg-emerald-500/90 border-emerald-400 text-white"
-                      : "bg-navy-dark/80 border-white/20 text-white hover:bg-white hover:text-navy"
-                  }`}
-                  title="Toggle High Accuracy vs Fast AI Pose model"
-                >
-                  <Sparkles size={11} />
-                  <span>{modelQuality === "full" ? "HD Pose" : "Fast"}</span>
-                </button>
                 <button
                   type="button"
                   onClick={toggleFacing}
