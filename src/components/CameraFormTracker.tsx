@@ -536,9 +536,17 @@ export function CameraFormTracker({
                 }
               }
 
-              // Draw full subtle body skeleton
-              ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
-              ctx.lineWidth = 3;
+              // Draw unified single-color body skeleton with smooth rounded joints
+              const skeletonColor = "#22D3EE";
+              ctx.save();
+              ctx.lineCap = "round";
+              ctx.lineJoin = "round";
+              ctx.strokeStyle = skeletonColor;
+              ctx.fillStyle = skeletonColor;
+              ctx.shadowColor = "rgba(34, 211, 238, 0.45)";
+              ctx.shadowBlur = 8;
+              ctx.lineWidth = 3.5;
+
               for (const [i, j] of SKELETON_CONNECTIONS) {
                 const p1 = lm[i];
                 const p2 = lm[j];
@@ -550,8 +558,7 @@ export function CameraFormTracker({
                 }
               }
 
-              // Highlight primary tracked chain in crisp Coral/Emerald
-              ctx.strokeStyle = phaseRef.current === "peak" ? "#10B981" : "#FE9C5F";
+              // Slightly thicker tracked chain in the same unified color
               ctx.lineWidth = 5;
               ctx.beginPath();
               ctx.moveTo(a.x * vw, a.y * vh);
@@ -559,16 +566,22 @@ export function CameraFormTracker({
               ctx.lineTo(c.x * vw, c.y * vh);
               ctx.stroke();
 
+              // Draw clean single-color joint nodes across body
+              for (const idx of [11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28]) {
+                const pt = lm[idx];
+                if ((pt.visibility ?? 0.7) > 0.35) {
+                  ctx.beginPath();
+                  ctx.arc(pt.x * vw, pt.y * vh, 4.5, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+              }
+
               for (const pt of [a, b, c]) {
-                ctx.fillStyle = "#FFFFFF";
                 ctx.beginPath();
-                ctx.arc(pt.x * vw, pt.y * vh, 7, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.fillStyle = phaseRef.current === "peak" ? "#10B981" : "#FE9C5F";
-                ctx.beginPath();
-                ctx.arc(pt.x * vw, pt.y * vh, 4.5, 0, Math.PI * 2);
+                ctx.arc(pt.x * vw, pt.y * vh, 6, 0, Math.PI * 2);
                 ctx.fill();
               }
+              ctx.restore();
             }
           }
         }
