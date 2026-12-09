@@ -536,16 +536,17 @@ export function CameraFormTracker({
                 }
               }
 
-              // Draw unified single-color body skeleton with smooth rounded joints
+              // Draw unified single-color solid body skeleton with smooth rounded joints
               const skeletonColor = "#22D3EE";
               ctx.save();
+              ctx.globalAlpha = 1;
               ctx.lineCap = "round";
               ctx.lineJoin = "round";
               ctx.strokeStyle = skeletonColor;
               ctx.fillStyle = skeletonColor;
               ctx.shadowColor = "rgba(34, 211, 238, 0.45)";
               ctx.shadowBlur = 8;
-              ctx.lineWidth = 3.5;
+              ctx.lineWidth = 4.5;
 
               for (const [i, j] of SKELETON_CONNECTIONS) {
                 const p1 = lm[i];
