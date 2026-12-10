@@ -193,7 +193,6 @@ export default function DashboardPage() {
   const [unreadMessages, setUnreadMessages] = useState(2);
   const [unreadAlerts, setUnreadAlerts] = useState(3);
   const [hydrated, setHydrated] = useState(false);
-  const [showMobileAnalytics, setShowMobileAnalytics] = useState(false);
   const [streakInfo, setStreakInfo] = useState<StreakSummary>({
     streak: 0,
     brokenDate: null,
@@ -1293,19 +1292,8 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <div className="md:hidden pt-1">
-            <button
-              type="button"
-              onClick={() => setShowMobileAnalytics((v) => !v)}
-              className="w-full py-2.5 px-4 rounded-xl bg-white border border-slate-200 text-xs font-bold uppercase tracking-wider text-navy flex items-center justify-between shadow-sm"
-            >
-              <span>{showMobileAnalytics ? "Hide Detailed Charts & Recovery" : "Show Detailed Charts & Recovery"}</span>
-              <span>{showMobileAnalytics ? "−" : "+"}</span>
-            </button>
-          </div>
-
-          {/* 48h Muscle Recovery Heatmap */}
-          <div className={`${showMobileAnalytics ? "block" : "hidden md:block"} space-y-3 pt-2`}>
+          {/* 48h Muscle Recovery Heatmap (Always visible on desktop & mobile) */}
+          <div className="space-y-3 pt-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-sm font-black uppercase tracking-wider text-navy">
@@ -1322,7 +1310,7 @@ export default function DashboardPage() {
             <AnatomyMap compact fatiguedCategories={fatiguedCategories} />
           </div>
 
-          <div className={`${showMobileAnalytics ? "block" : "hidden md:block"} pt-2`}>
+          <div className="pt-2">
             <AnalyticsPanel history={history} />
           </div>
 

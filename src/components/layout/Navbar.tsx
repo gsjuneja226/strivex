@@ -3,7 +3,8 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Sparkles } from "lucide-react";
+import { SiteTourModal } from "@/components/SiteTourModal";
 
 const NAV = [
   { label: "Workouts", href: "/modules" },
@@ -18,6 +19,7 @@ export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [tourOpen, setTourOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -74,6 +76,14 @@ export function Navbar() {
               </Link>
             );
           })}
+          <button
+            type="button"
+            onClick={() => setTourOpen(true)}
+            className="px-3.5 py-2 rounded-full bg-coral/15 border border-coral/40 text-navy text-xs font-bold uppercase tracking-wider hover:bg-coral hover:text-white transition-colors inline-flex items-center gap-1.5"
+          >
+            <Sparkles size={12} className="text-coral-dark" />
+            <span>Demo Tour</span>
+          </button>
           <Link
             href="/scheduler"
             className="px-5 py-2.5 rounded-full bg-navy text-white text-xs font-bold uppercase tracking-wider hover:bg-navy-light transition-colors"
@@ -112,15 +122,27 @@ export function Navbar() {
               </Link>
             );
           })}
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              setTourOpen(true);
+            }}
+            className="w-full py-2.5 rounded-full bg-coral/15 border border-coral/40 text-navy text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-1.5"
+          >
+            <Sparkles size={13} className="text-coral-dark" />
+            <span>Site Demo Tour</span>
+          </button>
           <Link
             href="/scheduler"
             onClick={() => setOpen(false)}
-            className="block text-center mt-3 py-3 rounded-full bg-navy text-white text-xs font-bold uppercase tracking-wider"
+            className="block text-center mt-2 py-3 rounded-full bg-navy text-white text-xs font-bold uppercase tracking-wider"
           >
             Create Plan
           </Link>
         </div>
       )}
+      <SiteTourModal open={tourOpen} onClose={() => setTourOpen(false)} />
     </header>
   );
 }
