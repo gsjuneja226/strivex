@@ -320,6 +320,7 @@ export default function SchedulerPage() {
   }, [name, height, weight, age, sex, goal, activityIdx, equipPref, units, calculations, hydrated]);
 
   const [copiedPlan, setCopiedPlan] = useState(false);
+  const [showCoach, setShowCoach] = useState(false);
 
   const shareWeeklyPlan = async () => {
     const lines = [
@@ -394,15 +395,29 @@ export default function SchedulerPage() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-5 sm:space-y-8">
-        {/* Adaptive AI Performance Coach */}
+        {/* Collapsible Adaptive AI Performance Coach */}
         <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
-            <div className="flex items-center gap-2 flex-shrink-0">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
               <Sparkles size={15} className="text-coral" />
               <span className="text-xs font-black uppercase tracking-wider text-navy">
                 Adaptive AI Coach
               </span>
+              <span className="text-[11px] text-slate-400 hidden sm:inline">
+                &bull; Adjust plan for soreness, travel, or goals
+              </span>
             </div>
+            <button
+              type="button"
+              onClick={() => setShowCoach((v) => !v)}
+              className="px-3 py-1 rounded-full bg-slate-100 hover:bg-navy hover:text-white text-navy text-[10px] font-bold uppercase tracking-wider transition-colors"
+            >
+              {showCoach ? "Hide Coach" : "Ask Coach"}
+            </button>
+          </div>
+          {showCoach && (
+          <div className="space-y-3 pt-2 border-t border-slate-100">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
             <div className="flex-1 flex gap-2">
               <input
                 type="text"
@@ -448,6 +463,8 @@ export default function SchedulerPage() {
               <span className="font-black uppercase text-[10px] text-coral-dark mr-2">Coach:</span>
               {coachReply}
             </div>
+          )}
+          </div>
           )}
         </div>
 

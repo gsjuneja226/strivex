@@ -1,28 +1,28 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import {
   Play,
   ArrowRight,
   Clock,
   Flame,
+  Sparkles,
 } from "lucide-react";
 import { MODULES } from "@/lib/modules";
 import { AnatomyMap } from "@/components/AnatomyMap";
+import { SiteTourModal } from "@/components/SiteTourModal";
 
-// Curated 6 featured protocols across categories for the homepage preview
+// Curated 3 featured protocols across categories for the homepage preview
 const FEATURED_MODULE_SLUGS = [
   "chest-bodyweight-sculpt",
   "biceps-peak-hypertrophy",
   "back-lat-width-pulldown",
-  "shoulders-deltoid-boulder-sculpt",
-  "legs-quadriceps-power-squat",
-  "core-anti-extension-pillar",
 ];
 
 export default function HomePage() {
+  const [tourOpen, setTourOpen] = useState(false);
   const featuredModules = MODULES.filter((m) => FEATURED_MODULE_SLUGS.includes(m.slug));
-  const displayModules = featuredModules.length >= 4 ? featuredModules : MODULES.slice(0, 6);
+  const displayModules = (featuredModules.length >= 3 ? featuredModules : MODULES).slice(0, 3);
 
   return (
     <div className="pt-14 sm:pt-16 bg-white text-navy min-h-screen pb-8 sm:pb-16">
@@ -94,6 +94,14 @@ export default function HomePage() {
                 <span>Yoga &amp; Mobility</span>
                 <ArrowRight size={13} />
               </Link>
+              <button
+                type="button"
+                onClick={() => setTourOpen(true)}
+                className="inline-flex items-center gap-1.5 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-coral/15 border border-coral/40 text-navy text-xs font-black uppercase tracking-wider hover:bg-coral hover:text-white transition-colors"
+              >
+                <Sparkles size={13} className="text-coral-dark" />
+                <span>Site Demo Tour</span>
+              </button>
             </div>
           </div>
         </div>
@@ -112,9 +120,11 @@ export default function HomePage() {
         </div>
       </section>
 
+      <SiteTourModal open={tourOpen} onClose={() => setTourOpen(false)} />
+
       {/* 
         ==================================================
-        2. FEATURED TRAINING PROTOCOLS (34 TOTAL IN CATALOG)
+        2. FEATURED TRAINING PROTOCOLS (3 CURATED ON HOME)
         ==================================================
       */}
       <section className="py-10 sm:py-16 lg:py-20 bg-slate-50 border-b border-slate-200">

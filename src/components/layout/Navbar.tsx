@@ -6,12 +6,12 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
 const NAV = [
-  { label: "Modules", href: "/modules" },
+  { label: "Workouts", href: "/modules" },
   { label: "Yoga", href: "/yoga" },
-  { label: "Lab", href: "/lab" },
-  { label: "Dashboard", href: "/dashboard" },
-  { label: "Scheduler", href: "/scheduler" },
-  { label: "Nutrition", href: "/nutrition" },
+  { label: "Form Lab", href: "/lab" },
+  { label: "Progress", href: "/dashboard" },
+  { label: "Planner", href: "/scheduler" },
+  { label: "Food", href: "/nutrition" },
 ];
 
 export function Navbar() {
