@@ -2,6 +2,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Camera, CameraOff, RotateCcw, RefreshCw, Activity, Maximize2, Minimize2 } from "lucide-react";
 import type { Exercise } from "@/lib/modules";
+import { triggerHaptic } from "@/lib/voice";
 
 interface Landmark {
   x: number;
@@ -503,6 +504,7 @@ export function CameraFormTracker({
                       if (secs !== prev && secs > 0) {
                         if (secs === targetHoldSec && !targetHitRef.current) {
                           targetHitRef.current = true;
+                          triggerHaptic([40, 40, 80]);
                           onVoiceFeedbackRef.current?.(`Target ${targetHoldSec} seconds reached! Great hold.`);
                         } else if (secs % 10 === 0) {
                           onVoiceFeedbackRef.current?.(`${secs} seconds held. Keep steady.`);
@@ -564,9 +566,11 @@ export function CameraFormTracker({
                     if (repsRef.current === targetReps && !targetHitRef.current) {
                       targetHitRef.current = true;
                       setFormCue(`Target ${targetReps} Reps Hit!`);
+                      triggerHaptic([40, 40, 80]);
                       onVoiceFeedbackRef.current?.(`Target ${targetReps} reps reached! Great set.`);
                     } else {
                       setFormCue(`Rep ${repsRef.current} Clean`);
+                      triggerHaptic(25);
                       if (repsRef.current % 5 === 0) {
                         onVoiceFeedbackRef.current?.(`${repsRef.current} reps completed`);
                       }
@@ -606,9 +610,11 @@ export function CameraFormTracker({
                     if (repsRef.current === targetReps && !targetHitRef.current) {
                       targetHitRef.current = true;
                       setFormCue(`Target ${targetReps} Reps Hit!`);
+                      triggerHaptic([40, 40, 80]);
                       onVoiceFeedbackRef.current?.(`Target ${targetReps} reps reached! Great set.`);
                     } else {
                       setFormCue(`Rep ${repsRef.current} Clean`);
+                      triggerHaptic(25);
                       if (repsRef.current % 5 === 0) {
                         onVoiceFeedbackRef.current?.(`${repsRef.current} reps`);
                       }

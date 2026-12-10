@@ -17,7 +17,7 @@ import confetti from "canvas-confetti";
 import { CameraFormTracker } from "@/components/CameraFormTracker";
 import { MotivationQuoteBanner } from "@/components/MotivationQuoteBanner";
 import { InfoTip } from "@/components/InfoTip";
-import { speakCue, stopSpeech } from "@/lib/voice";
+import { speakCue, stopSpeech, triggerHaptic } from "@/lib/voice";
 import {
   Play,
   Pause,
@@ -559,6 +559,7 @@ export default function ModulePlayerPage() {
         if (prev <= 1) {
           if (timerMode === "work") {
             // Work finished -> start rest
+            triggerHaptic(30);
             setTimerMode("rest");
             if (!completedIds.includes(currentExercise.id)) {
               setCompletedIds((c) => [...c, currentExercise.id]);
@@ -569,6 +570,7 @@ export default function ModulePlayerPage() {
             return currentExercise.restSec;
           } else {
             // Rest finished -> advance exercise
+            triggerHaptic([40, 40, 80]);
             if (voiceEnabled) {
               playRestEndChime();
             }
@@ -584,6 +586,7 @@ export default function ModulePlayerPage() {
               setIsPlaying(false);
               setTimerMode("done");
               setIsFinished(true);
+              triggerHaptic([50, 50, 100]);
               recordCompletedModule(mod.slug, mod.title, mod.durationMins, mod.calories, mod.category);
               confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
               if (voiceEnabled) {

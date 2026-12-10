@@ -8,6 +8,8 @@ import {
   ChevronRight,
   Printer,
   Sparkles,
+  Share2,
+  Check,
 } from "lucide-react";
 import { MODULES, Module } from "@/lib/modules";
 import { loadProfile, saveProfile } from "@/lib/storage";
@@ -317,6 +319,31 @@ export default function SchedulerPage() {
     });
   }, [name, height, weight, age, sex, goal, activityIdx, equipPref, units, calculations, hydrated]);
 
+  const [copiedPlan, setCopiedPlan] = useState(false);
+
+  const shareWeeklyPlan = async () => {
+    const lines = [
+      `STRIVEXIS 7-DAY PLAN (${goal})`,
+      `Daily Target: ${calculations.tdee} kcal | P: ${calculations.proteinGrams}g | C: ${calculations.carbGrams}g | F: ${calculations.fatGrams}g`,
+      "",
+      ...calculations.schedule.map(
+        (d) => `${d.day}: ${d.moduleTitle} (${d.duration}${d.isRest ? " • Recovery" : ""})`
+      ),
+    ];
+    const text = lines.join("\n");
+    if (typeof navigator !== "undefined" && navigator.share) {
+      try {
+        await navigator.share({ title: "My Strivexis 7-Day Plan", text });
+        return;
+      } catch {
+        // user cancelled or unsupported -> fall back to copy
+      }
+    }
+    await navigator.clipboard?.writeText(text);
+    setCopiedPlan(true);
+    setTimeout(() => setCopiedPlan(false), 2500);
+  };
+
   return (
     <div className="pt-14 sm:pt-16 min-h-screen bg-slate-50 text-navy pb-24 md:pb-16">
       {/* Compact Header */}
@@ -339,7 +366,15 @@ export default function SchedulerPage() {
             </p>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={shareWeeklyPlan}
+              className="px-4 py-2 rounded-full border border-slate-200 bg-white text-navy text-[11px] font-bold uppercase tracking-wider hover:border-navy transition-colors flex items-center gap-1.5 shadow-sm"
+            >
+              {copiedPlan ? <Check size={13} className="text-emerald-600" /> : <Share2 size={13} className="text-coral" />}
+              <span>{copiedPlan ? "Copied Plan!" : "Share / Copy"}</span>
+            </button>
             <button
               onClick={() => window.print()}
               className="px-4 py-2 rounded-full border border-slate-200 bg-white text-navy text-[11px] font-bold uppercase tracking-wider hover:border-navy transition-colors flex items-center gap-1.5 shadow-sm"

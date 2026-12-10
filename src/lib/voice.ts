@@ -244,6 +244,15 @@ export function stopSpeech() {
   }
 }
 
+export function triggerHaptic(pattern: number | number[] = 25) {
+  if (typeof navigator === "undefined" || typeof navigator.vibrate !== "function") return;
+  try {
+    navigator.vibrate(pattern);
+  } catch {
+    // ignore on unsupported browsers
+  }
+}
+
 export function speakCue(text: string) {
   if (typeof window === "undefined" || !("speechSynthesis" in window) || !text.trim()) return;
   try {
