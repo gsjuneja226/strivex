@@ -16,6 +16,8 @@ import {
   saveUnitSystem,
   kgToLbs,
   lbsToKg,
+  exportAllUserData,
+  importAllUserData,
   StoredProfile,
   StoredNutrition,
   StoredHistory,
@@ -45,6 +47,8 @@ import {
   Settings,
   Mail,
   RotateCcw,
+  Download,
+  Upload,
 } from "lucide-react";
 
 /* 7-Day calendar for Mobile & Desktop */
@@ -1282,6 +1286,74 @@ export default function DashboardPage() {
 
           <div className={`${showMobileAnalytics ? "block" : "hidden md:block"} pt-2`}>
             <AnalyticsPanel history={history} />
+          </div>
+
+          {/* 1-Click Backup & Restore User Data */}
+          <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 className="text-xs sm:text-sm font-black uppercase tracking-tight text-navy">
+                Backup &amp; Restore Progress
+              </h3>
+              <p className="text-[11px] text-slate-500">
+                Save a local JSON copy of your schedule, PRs, weights, and grocery list or move it to another device.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  const json = exportAllUserData();
+                  const blob = new Blob([json], { type: "application/json" });
+                  const url = URL.createObjectURL(blob);
+                  const a = document.createElement("a");
+                  a.href = url;
+                  a.download = `strivexis-backup-${new Date().toISOString().slice(0, 10)}.json`;
+                  a.click();
+                  URL.revokeObjectURL(url);
+                  showToast("success", "Backup JSON downloaded!");
+                }}
+                className="px-4 py-2 rounded-full bg-navy text-white text-[11px] font-bold uppercase tracking-wider hover:bg-navy-light transition-colors inline-flex items-center gap-1.5"
+              >
+                <Download size={12} />
+                <span>Backup Data</span>
+              </button>
+              <label className="px-4 py-2 rounded-full border border-slate-200 bg-slate-50 text-navy text-[11px] font-bold uppercase tracking-wider hover:border-navy transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                <Upload size={12} />
+                <span>Restore</span>
+                <input
+                  type="file"
+                  accept="application/json,.json"
+                  className="hidden"
+                  onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    const text = await file.text();
+                    const res = importAllUserData(text);
+                    e.target.value = "";
+                    if (!res.ok) {
+                      showToast("error", res.error || "Invalid backup file.");
+                      return;
+                    }
+                    setProfile(loadProfile());
+                    setNutrition(loadNutrition());
+                    setHistory(loadHistory());
+                    const wLogs = loadWeightLogs();
+                    setWeightLogs(wLogs);
+                    if (wLogs.length > 0) {
+                      setWeightInput(
+                        String(
+                          unitSystem === "imperial"
+                            ? kgToLbs(wLogs[wLogs.length - 1].weightKg)
+                            : wLogs[wLogs.length - 1].weightKg
+                        )
+                      );
+                    }
+                    setChecklist(loadDailyChecklist());
+                    showToast("success", `Restored ${res.count} saved items!`);
+                  }}
+                />
+              </label>
+            </div>
           </div>
         </div>
       </div>

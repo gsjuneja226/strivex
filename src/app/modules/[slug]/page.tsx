@@ -65,6 +65,30 @@ function playCountdownBeep(freq = 660) {
   }
 }
 
+function playRestEndChime() {
+  if (typeof window === "undefined") return;
+  try {
+    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    [523.25, 659.25].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.value = freq;
+      const start = ctx.currentTime + idx * 0.12;
+      gain.gain.setValueAtTime(0.11, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.28);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.3);
+    });
+  } catch {
+    // ignore audio context errors
+  }
+}
+
 /* 
   DISTINCT ANIMATION FIGURES FOR DIFFERENT EXERCISES:
   - pushup: Horizontal push-up pressing from floor
@@ -545,6 +569,9 @@ export default function ModulePlayerPage() {
             return currentExercise.restSec;
           } else {
             // Rest finished -> advance exercise
+            if (voiceEnabled) {
+              playRestEndChime();
+            }
             if (currentIndex < exercises.length - 1) {
               const nextIdx = currentIndex + 1;
               setCurrentIndex(nextIdx);
@@ -572,6 +599,64 @@ export default function ModulePlayerPage() {
 
     return () => clearInterval(interval);
   }, [isPlaying, timerMode, currentIndex, currentExercise, exercises, voiceEnabled, completedIds]);
+
+  // Keep phone screen awake during active workouts or AI Camera
+  useEffect(() => {
+    if (typeof window === "undefined" || !("wakeLock" in navigator)) return;
+    let lock: WakeLockSentinel | null = null;
+    let cancelled = false;
+
+    const acquire = async () => {
+      if (!(isPlaying || viewMode === "camera")) return;
+      try {
+        lock = await navigator.wakeLock.request("screen");
+        if (cancelled && lock) {
+          lock.release().catch(() => {});
+        }
+      } catch {
+        // ignore if battery saver or unsupported
+      }
+    };
+
+    const onVisibility = () => {
+      if (document.visibilityState === "visible" && (isPlaying || viewMode === "camera")) {
+        acquire();
+      }
+    };
+
+    acquire();
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      cancelled = true;
+      document.removeEventListener("visibilitychange", onVisibility);
+      if (lock) {
+        lock.release().catch(() => {});
+      }
+    };
+  }, [isPlaying, viewMode]);
+
+  // Keyboard shortcuts: Space = Play/Pause, S = Skip, Left/Right = Prev/Next
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        togglePlay();
+      } else if (e.key === "s" || e.key === "S") {
+        e.preventDefault();
+        handleSkip();
+      } else if (e.key === "ArrowLeft" && currentIndex > 0) {
+        e.preventDefault();
+        goToExercise(currentIndex - 1);
+      } else if (e.key === "ArrowRight" && currentIndex < exercises.length - 1) {
+        e.preventDefault();
+        goToExercise(currentIndex + 1);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
 
   const togglePlay = () => {
     const nextState = !isPlaying;

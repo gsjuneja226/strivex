@@ -403,3 +403,40 @@ export function cmToInches(cm: number): number {
 export function inchesToCm(inches: number): number {
   return Number((inches * 2.54).toFixed(1));
 }
+
+export function exportAllUserData(): string {
+  if (typeof window === "undefined") return "{}";
+  const data: Record<string, string> = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith("strivexis_")) {
+      const val = localStorage.getItem(k);
+      if (val !== null) data[k] = val;
+    }
+  }
+  return JSON.stringify(
+    { app: "strivexis", exportedAt: new Date().toISOString(), data },
+    null,
+    2
+  );
+}
+
+export function importAllUserData(rawJson: string): { ok: boolean; count: number; error?: string } {
+  if (typeof window === "undefined") return { ok: false, count: 0, error: "Browser unavailable" };
+  try {
+    const parsed = JSON.parse(rawJson) as { app?: string; data?: Record<string, string> };
+    if (!parsed || parsed.app !== "strivexis" || !parsed.data || typeof parsed.data !== "object") {
+      return { ok: false, count: 0, error: "Invalid Strivexis backup file." };
+    }
+    let count = 0;
+    for (const [k, v] of Object.entries(parsed.data)) {
+      if (k.startsWith("strivexis_") && typeof v === "string") {
+        localStorage.setItem(k, v);
+        count++;
+      }
+    }
+    return { ok: true, count };
+  } catch {
+    return { ok: false, count: 0, error: "Could not read backup JSON file." };
+  }
+}
