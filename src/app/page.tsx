@@ -8,7 +8,6 @@ import {
   Flame,
 } from "lucide-react";
 import { MODULES } from "@/lib/modules";
-import { AnatomyMap } from "@/components/AnatomyMap";
 
 // Curated 6 featured protocols across categories for the homepage preview
 const FEATURED_MODULE_SLUGS = [
@@ -22,7 +21,7 @@ const FEATURED_MODULE_SLUGS = [
 
 export default function HomePage() {
   const featuredModules = MODULES.filter((m) => FEATURED_MODULE_SLUGS.includes(m.slug));
-  const displayModules = featuredModules.length >= 4 ? featuredModules : MODULES.slice(0, 6);
+  const displayModules = (featuredModules.length >= 4 ? featuredModules : MODULES).slice(0, 4);
 
   return (
     <div className="pt-14 sm:pt-16 bg-white text-navy min-h-screen pb-8 sm:pb-16">
@@ -217,26 +216,53 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================
-          1.5 INTERACTIVE ANATOMICAL MUSCLE EXPLORER
+          1.5 THREE SIMPLE GOAL SHORTCUTS
          ===================================================== */}
-      <section className="py-12 sm:py-16 bg-slate-50 border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <section className="py-10 sm:py-14 bg-slate-50 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
-              <h2 className="text-2xl sm:text-4xl font-bold uppercase tracking-tight text-navy">
-                <span className="font-serif italic font-normal text-coral-dark lowercase mr-2">Target</span>
-                Muscle Explorer
+              <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400">
+                Simple Start
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-navy">
+                Pick Your Goal
               </h2>
             </div>
             <Link
               href="/modules"
               className="text-xs font-bold uppercase tracking-wider text-navy hover:text-coral-dark flex items-center gap-1"
             >
-              <span>Browse All {MODULES.length} Protocols</span>
+              <span>Browse All {MODULES.length} Workouts</span>
               <ArrowRight size={13} />
             </Link>
           </div>
-          <AnatomyMap />
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <Link
+              href="/modules"
+              className="bg-white border border-slate-200 rounded-2xl p-5 hover:border-navy transition-colors shadow-sm space-y-1.5"
+            >
+              <div className="text-xs font-black uppercase text-coral-dark">01 &bull; Burn Fat &amp; Tone</div>
+              <h3 className="text-base font-black uppercase text-navy">Full-Body Workouts</h3>
+              <p className="text-xs text-slate-500">Quick 15–25 min guided routines at home or the gym.</p>
+            </Link>
+            <Link
+              href="/modules"
+              className="bg-white border border-slate-200 rounded-2xl p-5 hover:border-navy transition-colors shadow-sm space-y-1.5"
+            >
+              <div className="text-xs font-black uppercase text-coral-dark">02 &bull; Build Strength</div>
+              <h3 className="text-base font-black uppercase text-navy">Muscle &amp; Calisthenics</h3>
+              <p className="text-xs text-slate-500">Targeted chest, back, arm, leg, and core sessions.</p>
+            </Link>
+            <Link
+              href="/yoga"
+              className="bg-white border border-slate-200 rounded-2xl p-5 hover:border-navy transition-colors shadow-sm space-y-1.5"
+            >
+              <div className="text-xs font-black uppercase text-coral-dark">03 &bull; Stretch &amp; Relax</div>
+              <h3 className="text-base font-black uppercase text-navy">Yoga &amp; Breathwork</h3>
+              <p className="text-xs text-slate-500">Gentle mobility flows and calm breathing sessions.</p>
+            </Link>
+          </div>
         </div>
       </section>
 

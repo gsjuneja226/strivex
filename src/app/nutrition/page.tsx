@@ -516,10 +516,10 @@ export default function NutritionPage() {
               <span className="text-[11px] font-mono text-slate-400 hidden sm:inline">&bull; Live Macro Balancer</span>
             </div>
             <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-navy">
-              Macronutrient Tracking
+              Food &amp; Calories
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 max-w-xl leading-relaxed">
-              Real-time metabolic calculation, protein bioavailability tracking, and athletic caloric partition calibrated to your training demand.
+              Track daily calories, generate meals from your fridge, or build a cultural diet plan.
             </p>
           </div>
 
@@ -552,12 +552,12 @@ export default function NutritionPage() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-10 space-y-5 sm:space-y-8">
-        {/* Mobile Focus Switcher */}
-        <div className="md:hidden grid grid-cols-3 gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
+        {/* Focused 3-Tab Switcher (Desktop & Mobile) */}
+        <div className="grid grid-cols-3 gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm max-w-2xl">
           {[
-            { id: "macros", label: "Macros & Meals" },
+            { id: "macros", label: "Food & Macros" },
             { id: "fridge", label: "Fridge & Shop" },
-            { id: "diet", label: "Custom Diet" },
+            { id: "diet", label: "Cultural Plan" },
           ].map((t) => (
             <button
               key={t.id}
@@ -573,7 +573,7 @@ export default function NutritionPage() {
         </div>
 
         {/* Ethnicity-Based Nutrition Plan Maker */}
-        <div className={`${mobileTab === "diet" ? "block" : "hidden md:block"} bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm space-y-5`}>
+        <div className={`${mobileTab === "diet" ? "block" : "hidden"} bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm space-y-5`}>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
@@ -855,7 +855,7 @@ export default function NutritionPage() {
         </div>
 
         {/* What's in My Fridge? Pantry Meal Generator */}
-        <div className={`${mobileTab === "fridge" ? "block" : "hidden md:block"} bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm space-y-4`}>
+        <div className={`${mobileTab === "fridge" ? "block" : "hidden"} bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm space-y-4`}>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
               <div className="flex items-center gap-2">
@@ -1005,7 +1005,7 @@ export default function NutritionPage() {
         </div>
 
         {/* Personal Weekly Grocery List */}
-        <div className={`${mobileTab === "fridge" ? "block" : "hidden md:block"} bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm space-y-4`}>
+        <div className={`${mobileTab === "fridge" ? "block" : "hidden"} bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm space-y-4`}>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <span className="text-[10px] font-bold uppercase tracking-widest text-coral-dark flex items-center gap-1.5">
@@ -1145,7 +1145,7 @@ export default function NutritionPage() {
           )}
         </div>
 
-        <div className={`${mobileTab === "macros" ? "block" : "hidden md:block"} space-y-6 sm:space-y-8`}>
+        <div className={`${mobileTab === "macros" ? "block" : "hidden"} space-y-6 sm:space-y-8`}>
         {/* Snap-a-Meal Scanner */}
         <MealScanner
           edSafeMode={edSafeMode}

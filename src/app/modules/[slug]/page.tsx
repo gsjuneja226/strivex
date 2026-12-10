@@ -343,6 +343,8 @@ export default function ModulePlayerPage() {
   const [unitSystem, setUnitSystem] = useState<UnitSystem>("metric");
   const [prBanner, setPrBanner] = useState<string | null>(null);
   const [completedIds, setCompletedIds] = useState<string[]>([]);
+  const [showMobileTools, setShowMobileTools] = useState(false);
+  const [showMobilePr, setShowMobilePr] = useState(false);
   const [isFinished, setIsFinished] = useState(false);
   const [viewMode, setViewMode] = useState<"diagram" | "photo" | "camera">("photo");
   const [easyMode, setEasyMode] = useState(false);
@@ -760,34 +762,7 @@ export default function ModulePlayerPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-1 sm:gap-1.5 flex-shrink-0">
-            <button
-              onClick={() => setVoiceCmdActive((v) => !v)}
-              className={`px-2 sm:px-2.5 py-1.5 rounded-full border text-[10px] sm:text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${voiceCmdActive
-                ? "bg-emerald-500 text-white border-emerald-500 animate-pulse"
-                : "border-slate-200 text-navy bg-white hover:border-navy"
-                }`}
-              title='Hands-free voice commands: say "Pause", "Resume", or "Skip"'
-            >
-              {voiceCmdActive ? <Mic size={13} /> : <MicOff size={13} />}
-              <span className="hidden lg:inline">{voiceCmdActive ? "Listening" : "Voice Cmd"}</span>
-            </button>
-            <button
-              onClick={triggerFlexCard}
-              className="px-2 sm:px-2.5 py-1.5 rounded-full border border-slate-200 text-navy bg-white hover:border-navy text-[10px] sm:text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors"
-              title="Download Workout Flex Card PNG"
-            >
-              <Download size={13} className="text-navy" />
-              <span className="hidden lg:inline">Flex Card</span>
-            </button>
-            <button
-              onClick={shareChallengeLink}
-              className="px-2 sm:px-2.5 py-1.5 rounded-full border border-slate-200 text-navy bg-white hover:border-navy text-[10px] sm:text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors"
-              title="Copy Beat-My-Score challenge link"
-            >
-              <Share2 size={13} className="text-coral" />
-              <span className="hidden lg:inline">{copiedChallenge ? "Copied!" : "Challenge"}</span>
-            </button>
+          <div className="flex items-center gap-1.5 flex-shrink-0">
             <button
               onClick={() => setViewMode(viewMode === "camera" ? "photo" : "camera")}
               className={`px-2.5 sm:px-3 py-1.5 rounded-full border text-[10px] sm:text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${viewMode === "camera"
@@ -818,14 +793,60 @@ export default function ModulePlayerPage() {
               {voiceEnabled ? <Volume2 size={15} /> : <VolumeX size={15} />}
             </button>
             <button
-              onClick={resetRoutine}
-              className="p-1.5 sm:p-2 rounded-full border border-slate-200 text-slate-400 hover:text-navy hover:bg-slate-50 transition-colors"
-              title="Reset Routine"
+              type="button"
+              onClick={() => setShowMobileTools((v) => !v)}
+              className={`px-2.5 py-1.5 rounded-full border text-[10px] sm:text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${
+                showMobileTools ? "bg-navy text-white border-navy" : "border-slate-200 text-navy hover:border-navy"
+              }`}
+              aria-label="More workout tools"
+              aria-expanded={showMobileTools}
             >
-              <RotateCcw size={15} />
+              <MoreHorizontal size={14} />
+              <span className="hidden sm:inline">Options</span>
             </button>
           </div>
         </div>
+        {showMobileTools && (
+          <div className="max-w-7xl mx-auto pt-2.5 mt-2.5 border-t border-slate-100 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setVoiceCmdActive((v) => !v)}
+              className={`px-3 py-1.5 rounded-full border text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 ${
+                voiceCmdActive ? "bg-emerald-500 text-white border-emerald-500" : "border-slate-200 text-navy bg-slate-50"
+              }`}
+            >
+              {voiceCmdActive ? <Mic size={12} /> : <MicOff size={12} />}
+              <span>{voiceCmdActive ? "Listening" : "Voice Cmd"}</span>
+            </button>
+            <button
+              type="button"
+              onClick={triggerFlexCard}
+              className="px-3 py-1.5 rounded-full border border-slate-200 text-navy bg-slate-50 text-[11px] font-bold uppercase tracking-wider flex items-center gap-1"
+            >
+              <Download size={12} />
+              <span>Flex Card</span>
+            </button>
+            <button
+              type="button"
+              onClick={shareChallengeLink}
+              className="px-3 py-1.5 rounded-full border border-slate-200 text-navy bg-slate-50 text-[11px] font-bold uppercase tracking-wider flex items-center gap-1"
+            >
+              <Share2 size={12} className="text-coral" />
+              <span>{copiedChallenge ? "Copied!" : "Challenge"}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                resetRoutine();
+                setShowMobileTools(false);
+              }}
+              className="px-3 py-1.5 rounded-full border border-slate-200 text-slate-600 bg-slate-50 text-[11px] font-bold uppercase tracking-wider flex items-center gap-1"
+            >
+              <RotateCcw size={12} />
+              <span>Reset Workout</span>
+            </button>
+          </div>
+        )}
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
@@ -1068,7 +1089,21 @@ export default function ModulePlayerPage() {
               </div>
             </div>
 
-            {/* Live Set & Strength Score Logger */}
+            {/* Collapsible Live Set & Strength Score Logger */}
+            <div>
+              <button
+                type="button"
+                onClick={() => setShowMobilePr((v) => !v)}
+                className="w-full py-2 px-3.5 rounded-xl bg-navy/5 border border-navy/10 text-[11px] font-bold uppercase tracking-wider text-navy flex items-center justify-between hover:bg-navy/10 transition-colors"
+              >
+                <span className="flex items-center gap-1.5">
+                  <Dumbbell size={12} className="text-coral" />
+                  <span>Log Lift / Personal Best</span>
+                </span>
+                <span>{showMobilePr ? "Hide" : "Open"}</span>
+              </button>
+            </div>
+            {showMobilePr && (
             <div className="p-3.5 rounded-2xl bg-navy/5 border border-navy/10 space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-navy flex items-center gap-1">
@@ -1151,6 +1186,7 @@ export default function ModulePlayerPage() {
                 </button>
               </div>
             </div>
+            )}
 
             {/* Next / Previous & Skip Controls */}
             <div className="flex items-center justify-between pt-1 gap-2">

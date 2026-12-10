@@ -60,9 +60,10 @@ export function Footer() {
           <div>
             <h4 className="text-white text-xs font-bold uppercase tracking-wider mb-4">Platform</h4>
             <ul className="space-y-2 text-xs">
-              <li><Link href="/dashboard" className="hover:text-white transition-colors">Telemetry Dashboard</Link></li>
-              <li><Link href="/scheduler" className="hover:text-white transition-colors">Periodization Scheduler</Link></li>
-              <li><Link href="/nutrition" className="hover:text-white transition-colors">Macronutrient Tracker</Link></li>
+              <li><Link href="/dashboard" className="hover:text-white transition-colors">My Progress</Link></li>
+              <li><Link href="/scheduler" className="hover:text-white transition-colors">Weekly Plan</Link></li>
+              <li><Link href="/nutrition" className="hover:text-white transition-colors">Food &amp; Calories</Link></li>
+              <li><Link href="/lab" className="hover:text-white transition-colors">AI Camera Lab</Link></li>
             </ul>
           </div>
 
