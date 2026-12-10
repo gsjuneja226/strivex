@@ -18,6 +18,10 @@ import {
   lbsToKg,
   exportAllUserData,
   importAllUserData,
+  computeStreak,
+  restoreStreakDay,
+  loadStreakRestores,
+  StreakSummary,
   StoredProfile,
   StoredNutrition,
   StoredHistory,
@@ -190,6 +194,12 @@ export default function DashboardPage() {
   const [unreadAlerts, setUnreadAlerts] = useState(3);
   const [hydrated, setHydrated] = useState(false);
   const [showMobileAnalytics, setShowMobileAnalytics] = useState(false);
+  const [streakInfo, setStreakInfo] = useState<StreakSummary>({
+    streak: 0,
+    brokenDate: null,
+    restoresLeft: 3,
+    restoredDates: [],
+  });
   const [toast, setToast] = useState<{ type: "success" | "error"; message: string } | null>(null);
 
   const showToast = (type: "success" | "error", message: string) => {
@@ -213,6 +223,7 @@ export default function DashboardPage() {
     const initialKg = wLogs.length > 0 ? wLogs[wLogs.length - 1].weightKg : parseFloat(p?.weight || "75");
     setWeightInput(String(u === "imperial" ? kgToLbs(initialKg) : initialKg));
     setChecklist(loadDailyChecklist());
+    setStreakInfo(computeStreak(h.dailyActivity || {}, loadStreakRestores()));
     setHydrated(true);
   }, []);
 
@@ -468,14 +479,41 @@ export default function DashboardPage() {
                 Today&apos;s Simple Checklist
               </h2>
             </div>
-            <span className="text-[11px] font-mono text-slate-500">
-              {[
-                isChecked("workout", autoWorkoutDone),
-                isChecked("water", autoWaterDone),
-                isChecked("meals", autoMealsDone),
-              ].filter(Boolean).length}
-              /3 Done Today
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="px-2.5 py-1 rounded-full bg-coral/10 text-coral-dark text-[11px] font-black inline-flex items-center gap-1">
+                <Flame size={12} />
+                {streakInfo.streak}d Streak (Sun Off)
+              </span>
+              {streakInfo.brokenDate && streakInfo.restoresLeft > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const res = restoreStreakDay(streakInfo.brokenDate!);
+                    if (res.ok) {
+                      setStreakInfo(res.summary);
+                      showToast(
+                        "success",
+                        `Streak restored for ${streakInfo.brokenDate}! (${res.summary.restoresLeft}/3 monthly restores left)`
+                      );
+                    } else if (res.error) {
+                      showToast("error", res.error);
+                    }
+                  }}
+                  className="px-2.5 py-1 rounded-full bg-navy text-white text-[10px] font-bold uppercase tracking-wider hover:bg-coral transition-colors inline-flex items-center gap-1"
+                >
+                  <RotateCcw size={10} />
+                  <span>Restore Streak ({streakInfo.restoresLeft}/3)</span>
+                </button>
+              )}
+              <span className="text-[11px] font-mono text-slate-500">
+                {[
+                  isChecked("workout", autoWorkoutDone),
+                  isChecked("water", autoWaterDone),
+                  isChecked("meals", autoMealsDone),
+                ].filter(Boolean).length}
+                /3 Done Today
+              </span>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">

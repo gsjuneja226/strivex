@@ -10,8 +10,15 @@ import {
   Tooltip,
   CartesianGrid,
 } from "recharts";
-import { Sparkles, Flame, Trophy, ShieldAlert, Loader2, Play } from "lucide-react";
-import { loadProfile, StoredHistory } from "@/lib/storage";
+import { Sparkles, Flame, Trophy, ShieldAlert, Loader2, Play, RotateCcw } from "lucide-react";
+import {
+  loadProfile,
+  StoredHistory,
+  computeStreak,
+  restoreStreakDay,
+  loadStreakRestores,
+  StreakSummary,
+} from "@/lib/storage";
 import { InfoTip } from "@/components/InfoTip";
 
 const WEEKLY_TELEMETRY = [
@@ -71,6 +78,18 @@ export function AnalyticsPanel({ history }: { history: StoredHistory }) {
 
   const prEntries = Object.entries(history.personalRecords || {});
   const activityMap = history.dailyActivity || {};
+  const [streakInfo, setStreakInfo] = useState<StreakSummary>({
+    streak: 0,
+    brokenDate: null,
+    restoresLeft: 3,
+    restoredDates: [],
+  });
+
+  useEffect(() => {
+    setStreakInfo(computeStreak(history.dailyActivity || {}, loadStreakRestores()));
+  }, [history.dailyActivity]);
+
+  const restoredSet = new Set(streakInfo.restoredDates);
 
   // Build 16-week (112 days) heatmap cells
   const heatmapDays = Array.from({ length: 112 }, (_, idx) => {
@@ -78,7 +97,9 @@ export function AnalyticsPanel({ history }: { history: StoredHistory }) {
     d.setDate(d.getDate() - (111 - idx));
     const key = d.toISOString().slice(0, 10);
     const mins = activityMap[key] || 0;
-    return { key, mins };
+    const isSunday = d.getDay() === 0;
+    const isRestored = restoredSet.has(key);
+    return { key, mins, isSunday, isRestored };
   });
 
   const runAiCoach = async () => {
@@ -164,35 +185,69 @@ export function AnalyticsPanel({ history }: { history: StoredHistory }) {
         {/* Consistency Heatmap + PR Vault */}
         <div className="lg:col-span-5 bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
           <div>
-            <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center justify-between mb-3 gap-2">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                  16-Week Streak Grid
+                  16-Week Streak Grid &bull; Sundays Excluded
                 </span>
                 <h3 className="text-lg font-black uppercase tracking-tight text-navy">
-                  Consistency Heatmap
+                  {streakInfo.streak} Day Streak
                 </h3>
               </div>
-              <Flame size={18} className="text-coral" />
+              <div className="flex items-center gap-1.5">
+                <span className="px-2 py-0.5 rounded-full bg-navy/5 text-navy text-[10px] font-bold font-mono">
+                  {streakInfo.restoresLeft}/3 restores
+                </span>
+                <Flame size={18} className="text-coral" />
+              </div>
             </div>
 
             <div className="grid grid-cols-8 sm:grid-cols-[repeat(16,minmax(0,1fr))] gap-1.5 sm:gap-1">
               {heatmapDays.map((cell) => (
                 <div
                   key={cell.key}
-                  title={`${cell.key}: ${cell.mins} mins`}
+                  title={
+                    cell.isSunday
+                      ? `${cell.key}: Sunday (Rest day — not counted)`
+                      : cell.isRestored
+                      ? `${cell.key}: Streak Restored`
+                      : `${cell.key}: ${cell.mins} mins`
+                  }
                   className={`aspect-square rounded-[3px] transition-colors ${
-                    cell.mins >= 45
+                    cell.isRestored
+                      ? "bg-emerald-500"
+                      : cell.mins >= 45
                       ? "bg-coral"
                       : cell.mins >= 20
                       ? "bg-coral/60"
                       : cell.mins > 0
                       ? "bg-coral/30"
+                      : cell.isSunday
+                      ? "bg-slate-200/60 border border-dashed border-slate-300"
                       : "bg-slate-100"
                   }`}
                 />
               ))}
             </div>
+
+            {streakInfo.brokenDate && streakInfo.restoresLeft > 0 && (
+              <div className="mt-3 p-2.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold text-amber-900">
+                  Missed {streakInfo.brokenDate}? Restore to keep your streak.
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const res = restoreStreakDay(streakInfo.brokenDate!);
+                    if (res.ok) setStreakInfo(res.summary);
+                  }}
+                  className="px-2.5 py-1 rounded-full bg-navy text-white text-[10px] font-bold uppercase tracking-wider hover:bg-coral transition-colors inline-flex items-center gap-1 shrink-0"
+                >
+                  <RotateCcw size={10} />
+                  <span>Restore ({streakInfo.restoresLeft}/3)</span>
+                </button>
+              </div>
+            )}
           </div>
 
           <div className="pt-3 border-t border-slate-100">

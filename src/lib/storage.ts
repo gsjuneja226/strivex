@@ -440,3 +440,112 @@ export function importAllUserData(rawJson: string): { ok: boolean; count: number
     return { ok: false, count: 0, error: "Could not read backup JSON file." };
   }
 }
+
+export interface StreakRestoreState {
+  month: string;
+  restoredDates: string[];
+}
+
+export interface StreakSummary {
+  streak: number;
+  brokenDate: string | null;
+  restoresLeft: number;
+  restoredDates: string[];
+}
+
+const STREAK_RESTORE_KEY = "strivexis_streak_restores_v1";
+const MAX_MONTHLY_RESTORES = 3;
+
+function currentMonthKey(): string {
+  return new Date().toISOString().slice(0, 7);
+}
+
+export function loadStreakRestores(): StreakRestoreState {
+  const month = currentMonthKey();
+  if (typeof window === "undefined") return { month, restoredDates: [] };
+  try {
+    const raw = localStorage.getItem(STREAK_RESTORE_KEY);
+    if (!raw) return { month, restoredDates: [] };
+    const parsed = JSON.parse(raw) as StreakRestoreState;
+    if (parsed.month !== month || !Array.isArray(parsed.restoredDates)) {
+      return { month, restoredDates: [] };
+    }
+    return parsed;
+  } catch {
+    return { month, restoredDates: [] };
+  }
+}
+
+export function computeStreak(
+  dailyActivity: Record<string, number> = {},
+  restoreState?: StreakRestoreState
+): StreakSummary {
+  const state = restoreState ?? loadStreakRestores();
+  const restoredSet = new Set(state.restoredDates);
+  const restoresLeft = Math.max(0, MAX_MONTHLY_RESTORES - state.restoredDates.length);
+
+  const cursor = new Date();
+  let streak = 0;
+  let brokenDate: string | null = null;
+
+  // Check today first (if non-Sunday and active/restored, include it; otherwise start checking from yesterday)
+  const todayKey = cursor.toISOString().slice(0, 10);
+  if (cursor.getDay() !== 0 && ((dailyActivity[todayKey] || 0) > 0 || restoredSet.has(todayKey))) {
+    streak += 1;
+  }
+
+  for (let i = 1; i <= 120; i++) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    // Sundays are rest days and are not counted in streaks
+    if (d.getDay() === 0) continue;
+
+    const key = d.toISOString().slice(0, 10);
+    if ((dailyActivity[key] || 0) > 0 || restoredSet.has(key)) {
+      streak += 1;
+    } else {
+      brokenDate = key;
+      break;
+    }
+  }
+
+  return {
+    streak,
+    brokenDate,
+    restoresLeft,
+    restoredDates: state.restoredDates,
+  };
+}
+
+export function restoreStreakDay(dateKey: string): {
+  ok: boolean;
+  summary: StreakSummary;
+  error?: string;
+} {
+  const month = currentMonthKey();
+  const current = loadStreakRestores();
+  if (current.restoredDates.length >= MAX_MONTHLY_RESTORES) {
+    return {
+      ok: false,
+      summary: computeStreak(loadHistory().dailyActivity, current),
+      error: "All 3 monthly streak restores have been used this month.",
+    };
+  }
+  const next: StreakRestoreState = {
+    month,
+    restoredDates: current.restoredDates.includes(dateKey)
+      ? current.restoredDates
+      : [...current.restoredDates, dateKey],
+  };
+  if (typeof window !== "undefined") {
+    try {
+      localStorage.setItem(STREAK_RESTORE_KEY, JSON.stringify(next));
+    } catch {
+      // ignore
+    }
+  }
+  return {
+    ok: true,
+    summary: computeStreak(loadHistory().dailyActivity, next),
+  };
+}

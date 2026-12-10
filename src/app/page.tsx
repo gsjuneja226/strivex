@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Link from "next/link";
 import {
   Play,
@@ -9,16 +9,6 @@ import {
 } from "lucide-react";
 import { MODULES } from "@/lib/modules";
 import { AnatomyMap } from "@/components/AnatomyMap";
-import { InfoTip } from "@/components/InfoTip";
-import {
-  UnitSystem,
-  loadUnitSystem,
-  saveUnitSystem,
-  kgToLbs,
-  lbsToKg,
-  cmToInches,
-  inchesToCm,
-} from "@/lib/storage";
 
 // Curated 6 featured protocols across categories for the homepage preview
 const FEATURED_MODULE_SLUGS = [
@@ -31,44 +21,6 @@ const FEATURED_MODULE_SLUGS = [
 ];
 
 export default function HomePage() {
-  // Mini-calculator interactive state
-  const [unitSystem, setUnitSystem] = useState<UnitSystem>("metric");
-  const [calcHeight, setCalcHeight] = useState("178");
-  const [calcWeight, setCalcWeight] = useState("75");
-  const [calcAge, setCalcAge] = useState("26");
-  const [calcSex, setCalcSex] = useState<"male" | "female">("male");
-
-  useEffect(() => {
-    const savedUnit = loadUnitSystem();
-    if (savedUnit === "imperial") {
-      setUnitSystem("imperial");
-      setCalcHeight("70");
-      setCalcWeight("165");
-    }
-  }, []);
-
-  const handleUnitToggle = (next: UnitSystem) => {
-    if (next === unitSystem) return;
-    const hNum = parseFloat(calcHeight) || (unitSystem === "metric" ? 178 : 70);
-    const wNum = parseFloat(calcWeight) || (unitSystem === "metric" ? 75 : 165);
-    setCalcHeight(String(Math.round(next === "imperial" ? cmToInches(hNum) : inchesToCm(hNum))));
-    setCalcWeight(String(Math.round(next === "imperial" ? kgToLbs(wNum) : lbsToKg(wNum))));
-    setUnitSystem(next);
-    saveUnitSystem(next);
-  };
-
-  const weightKg = unitSystem === "imperial" ? lbsToKg(parseFloat(calcWeight) || 165) : (parseFloat(calcWeight) || 75);
-  const heightCm = unitSystem === "imperial" ? inchesToCm(parseFloat(calcHeight) || 70) : (parseFloat(calcHeight) || 178);
-
-  // Real-time BMR calculation
-  const bmr = Math.round(
-    calcSex === "male"
-      ? 10 * weightKg + 6.25 * heightCm - 5 * (parseInt(calcAge) || 26) + 5
-      : 10 * weightKg + 6.25 * heightCm - 5 * (parseInt(calcAge) || 26) - 161
-  );
-  const tdee = Math.round(bmr * 1.55);
-  const bmi = (weightKg / Math.pow(heightCm / 100, 2)).toFixed(1);
-
   const featuredModules = MODULES.filter((m) => FEATURED_MODULE_SLUGS.includes(m.slug));
   const displayModules = featuredModules.length >= 4 ? featuredModules : MODULES.slice(0, 6);
 
@@ -136,10 +88,10 @@ export default function HomePage() {
                 <span>Start Training</span>
               </Link>
               <Link
-                href="/scheduler"
+                href="/yoga"
                 className="inline-flex items-center gap-1.5 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full border border-navy bg-white text-navy text-xs font-bold uppercase tracking-wider hover:bg-navy hover:text-white transition-colors"
               >
-                <span>Build Schedule</span>
+                <span>Yoga &amp; Mobility</span>
                 <ArrowRight size={13} />
               </Link>
             </div>
@@ -285,164 +237,6 @@ export default function HomePage() {
             </Link>
           </div>
           <AnatomyMap />
-        </div>
-      </section>
-
-      {/* 
-        ==================================================
-        3. INSTANT PERIODIZATION CALCULATOR (INTERACTIVE WIDGET)
-        ==================================================
-      */}
-      <section className="py-10 sm:py-16 lg:py-20 bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-10 lg:p-12 shadow-sm">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              {/* Left Info & Inputs */}
-              <div className="lg:col-span-6 space-y-6">
-                <div>
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400">
-                    Science-Backed Calorie Estimator
-                  </span>
-                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black uppercase tracking-tight text-navy mt-1">
-                    Instant Schedule & Metabolic Estimator
-                  </h2>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pt-2">
-                    Adjust your height, weight, and age to instantly calibrate your resting basal metabolic rate, total daily energy expenditure, and daily protein targets.
-                  </p>
-                </div>
-
-                {/* Unit Toggle + 4 Interactive Inputs */}
-                <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Units:</span>
-                  <div className="inline-flex bg-white p-0.5 rounded-full border border-slate-200">
-                    <button
-                      type="button"
-                      onClick={() => handleUnitToggle("metric")}
-                      className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase transition-colors ${
-                        unitSystem === "metric" ? "bg-navy text-white" : "text-slate-500 hover:text-navy"
-                      }`}
-                    >
-                      cm / kg
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleUnitToggle("imperial")}
-                      className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase transition-colors ${
-                        unitSystem === "imperial" ? "bg-navy text-white" : "text-slate-500 hover:text-navy"
-                      }`}
-                    >
-                      in / lbs
-                    </button>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-                  <div className="space-y-1">
-                    <label className="text-[11px] font-bold text-slate-600 uppercase">
-                      Height ({unitSystem === "metric" ? "cm" : "in"})
-                    </label>
-                    <input
-                      type="number"
-                      value={calcHeight}
-                      onChange={(e) => setCalcHeight(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm font-black text-navy focus:outline-none focus:border-navy"
-                    />
-                  </div>
-
-                  <div className="space-y-1">
-                    <label className="text-[11px] font-bold text-slate-600 uppercase">
-                      Weight ({unitSystem === "metric" ? "kg" : "lbs"})
-                    </label>
-                    <input
-                      type="number"
-                      value={calcWeight}
-                      onChange={(e) => setCalcWeight(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm font-black text-navy focus:outline-none focus:border-navy"
-                    />
-                  </div>
-
-                  <div className="space-y-1">
-                    <label className="text-[11px] font-bold text-slate-600 uppercase">Age</label>
-                    <input
-                      type="number"
-                      value={calcAge}
-                      onChange={(e) => setCalcAge(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm font-black text-navy focus:outline-none focus:border-navy"
-                    />
-                  </div>
-
-                  <div className="space-y-1">
-                    <label className="text-[11px] font-bold text-slate-600 uppercase">Sex</label>
-                    <div className="flex gap-1 bg-white p-1 rounded-xl border border-slate-200">
-                      <button
-                        onClick={() => setCalcSex("male")}
-                        className={`flex-1 py-1 rounded text-xs font-bold uppercase ${calcSex === "male" ? "bg-navy text-white" : "text-slate-500"
-                          }`}
-                      >
-                        M
-                      </button>
-                      <button
-                        onClick={() => setCalcSex("female")}
-                        className={`flex-1 py-1 rounded text-xs font-bold uppercase ${calcSex === "female" ? "bg-navy text-white" : "text-slate-500"
-                          }`}
-                      >
-                        F
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-2">
-                  <Link
-                    href="/scheduler"
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-navy text-white text-xs font-bold uppercase tracking-wider hover:bg-navy-light transition-colors shadow-sm"
-                  >
-                    <span>Generate Full 7-Day Calendar</span>
-                    <ArrowRight size={13} />
-                  </Link>
-                </div>
-              </div>
-
-              {/* Right Live Computed Cards */}
-              <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4">
-                <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-1">
-                  <div className="text-[10px] font-bold uppercase text-slate-400">Body Mass Index</div>
-                  <div className="text-3xl font-black text-navy">{bmi}</div>
-                  <div className="text-[11px] font-semibold text-emerald-600">Healthy Athletic</div>
-                </div>
-
-                <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-1">
-                  <div className="text-[10px] font-bold uppercase text-slate-400">
-                    Resting Burn (BMR)
-                    <InfoTip
-                      label="Resting Burn"
-                      text="Calories your body burns each day just keeping you alive at complete rest."
-                    />
-                  </div>
-                  <div className="text-2xl sm:text-3xl font-black text-navy">{bmr}</div>
-                  <div className="text-[11px] text-slate-400">kcal/day at rest</div>
-                </div>
-
-                <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-1">
-                  <div className="text-[10px] font-bold uppercase text-slate-400">
-                    Daily Calorie Burn
-                    <InfoTip
-                      label="Daily Calorie Burn"
-                      text="Total calories you burn per day including your activity level. Eat near this to maintain weight, or ~400 less to lose fat."
-                    />
-                  </div>
-                  <div className="text-2xl sm:text-3xl font-black text-navy">{tdee}</div>
-                  <div className="text-[11px] text-slate-400">kcal/day active target</div>
-                </div>
-
-                <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-1">
-                  <div className="text-[10px] font-bold uppercase text-slate-400">Daily Protein</div>
-                  <div className="text-3xl font-black text-coral">{Math.round((parseFloat(calcWeight) || 75) * 2)}g</div>
-                  <div className="text-[11px] text-slate-400">2.0g/kg target</div>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
