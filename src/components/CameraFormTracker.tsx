@@ -229,6 +229,8 @@ export function CameraFormTracker({
   const smoothAngleRef = useRef<number | null>(null);
   const exerciseRef = useRef<Exercise>(exercise);
   const facingRef = useRef<"user" | "environment">(facingMode);
+  const startSeqRef = useRef(0);
+  const isStartingRef = useRef(false);
   const timerModeRef = useRef(timerMode);
   const isPlayingRef = useRef(isPlaying);
   const onAutoStartRef = useRef(onAutoStartWorkout);
@@ -264,6 +266,8 @@ export function CameraFormTracker({
   }, [facingMode]);
 
   const stopCamera = () => {
+    startSeqRef.current += 1;
+    isStartingRef.current = false;
     if (rafRef.current) {
       cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
@@ -272,12 +276,15 @@ export function CameraFormTracker({
       streamRef.current.getTracks().forEach((t) => t.stop());
       streamRef.current = null;
     }
+    if (videoRef.current) {
+      videoRef.current.srcObject = null;
+    }
     setActive(false);
     setStatus("Camera paused");
   };
 
   useEffect(() => {
-    if (autoStart && !active && !streamRef.current) {
+    if (autoStart && !active && !streamRef.current && !isStartingRef.current) {
       startCamera(facingMode);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -288,7 +295,10 @@ export function CameraFormTracker({
   }, []);
 
   const startCamera = async (requestedFacing: "user" | "environment" = facingMode) => {
+    if (isStartingRef.current) return;
     stopCamera();
+    const seq = ++startSeqRef.current;
+    isStartingRef.current = true;
     setError(null);
     setStatus("Loading AI Pose model...");
     try {
@@ -300,12 +310,43 @@ export function CameraFormTracker({
         },
         audio: false,
       });
+
+      if (seq !== startSeqRef.current) {
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
+
       streamRef.current = stream;
 
       if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        await videoRef.current.play();
+        const video = videoRef.current;
+        video.srcObject = stream;
+        if (video.readyState < 1) {
+          await new Promise<void>((resolve) => {
+            const onMeta = () => {
+              video.removeEventListener("loadedmetadata", onMeta);
+              resolve();
+            };
+            video.addEventListener("loadedmetadata", onMeta, { once: true });
+            setTimeout(resolve, 1200);
+          });
+        }
+        if (seq !== startSeqRef.current) return;
+        try {
+          await video.play();
+        } catch (playErr) {
+          const msg = playErr instanceof Error ? playErr.message : "";
+          if (
+            (playErr instanceof DOMException && playErr.name === "AbortError") ||
+            msg.includes("interrupted by a new load request")
+          ) {
+            return;
+          }
+          throw playErr;
+        }
       }
+
+      if (seq !== startSeqRef.current) return;
 
       if (!poseRef.current) {
         const vision = await import("@mediapipe/tasks-vision");
@@ -322,6 +363,9 @@ export function CameraFormTracker({
           numPoses: 1,
         });
       }
+
+      if (seq !== startSeqRef.current) return;
+      isStartingRef.current = false;
 
       const poseLandmarker = poseRef.current as {
         detectForVideo: (v: HTMLVideoElement, t: number) => { landmarks?: Landmark[][] };

@@ -3,6 +3,9 @@
 let cachedVoices: SpeechSynthesisVoice[] = [];
 let activeUtterance: SpeechSynthesisUtterance | null = null;
 let pendingText: string | null = null;
+let speakTimer: ReturnType<typeof setTimeout> | null = null;
+let speechUnlocked = false;
+let queuedUntilGesture: string | null = null;
 
 const MALE_VOICE_KEYWORDS = [
   // Windows / Edge Natural & Desktop
@@ -120,7 +123,6 @@ function pickMaleVoice(): { voice: SpeechSynthesisVoice | null; isConfirmedMale:
     if (match) return { voice: match, isConfirmedMale: true };
   }
 
-  // Prefer en-GB or non-default regional English over generic Android en-US default (often female)
   const nonFemale = pool.find(
     (v) =>
       !FEMALE_KEYWORDS.some((fk) => v.name.toLowerCase().includes(fk)) &&
@@ -133,31 +135,76 @@ function pickMaleVoice(): { voice: SpeechSynthesisVoice | null; isConfirmedMale:
 
 function speakNow(text: string) {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-
-  const { voice, isConfirmedMale } = pickMaleVoice();
-  const utterance = new SpeechSynthesisUtterance(text);
-
-  if (voice) {
-    utterance.voice = voice;
-    utterance.lang = voice.lang;
-  } else {
-    utterance.lang = "en-GB";
+  if (speakTimer) {
+    clearTimeout(speakTimer);
+    speakTimer = null;
   }
 
-  utterance.rate = 0.96;
-  utterance.pitch = isConfirmedMale ? 0.9 : 0.72;
-  utterance.volume = 1.0;
+  const synth = window.speechSynthesis;
+  const wasSpeaking = synth.speaking || synth.pending;
+  if (wasSpeaking) {
+    synth.cancel();
+  }
 
-  utterance.onend = () => {
-    if (activeUtterance === utterance) activeUtterance = null;
-  };
-  utterance.onerror = () => {
-    if (activeUtterance === utterance) activeUtterance = null;
+  const runSpeak = () => {
+    try {
+      if (synth.paused) synth.resume();
+      const { voice, isConfirmedMale } = pickMaleVoice();
+      const utterance = new SpeechSynthesisUtterance(text);
+
+      if (voice) {
+        utterance.voice = voice;
+        utterance.lang = voice.lang;
+      } else {
+        utterance.lang = "en-GB";
+      }
+
+      utterance.rate = 0.96;
+      utterance.pitch = isConfirmedMale ? 0.9 : 0.72;
+      utterance.volume = 1.0;
+
+      utterance.onend = () => {
+        if (activeUtterance === utterance) activeUtterance = null;
+      };
+      utterance.onerror = () => {
+        if (activeUtterance === utterance) activeUtterance = null;
+      };
+
+      activeUtterance = utterance;
+      synth.speak(utterance);
+    } catch {
+      // ignore
+    }
   };
 
-  activeUtterance = utterance;
-  window.speechSynthesis.speak(utterance);
+  // On iOS Safari, calling speak() on the same tick as cancel() drops the utterance
+  if (wasSpeaking) {
+    speakTimer = setTimeout(runSpeak, 60);
+  } else {
+    runSpeak();
+  }
+}
+
+function unlockSpeechOnGesture() {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+  if (speechUnlocked) return;
+  speechUnlocked = true;
+  refreshVoices();
+  try {
+    const synth = window.speechSynthesis;
+    if (synth.paused) synth.resume();
+    if (queuedUntilGesture) {
+      const text = queuedUntilGesture;
+      queuedUntilGesture = null;
+      speakNow(text);
+    } else {
+      const primer = new SpeechSynthesisUtterance(" ");
+      primer.volume = 0;
+      synth.speak(primer);
+    }
+  } catch {
+    // ignore
+  }
 }
 
 if (typeof window !== "undefined" && "speechSynthesis" in window) {
@@ -170,12 +217,26 @@ if (typeof window !== "undefined" && "speechSynthesis" in window) {
       speakNow(textToSpeak);
     }
   });
+  const onFirstGesture = () => {
+    unlockSpeechOnGesture();
+    window.removeEventListener("touchstart", onFirstGesture);
+    window.removeEventListener("pointerdown", onFirstGesture);
+    window.removeEventListener("click", onFirstGesture);
+  };
+  window.addEventListener("touchstart", onFirstGesture, { passive: true });
+  window.addEventListener("pointerdown", onFirstGesture, { passive: true });
+  window.addEventListener("click", onFirstGesture, { passive: true });
 }
 
 export function stopSpeech() {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
   try {
+    if (speakTimer) {
+      clearTimeout(speakTimer);
+      speakTimer = null;
+    }
     pendingText = null;
+    queuedUntilGesture = null;
     activeUtterance = null;
     window.speechSynthesis.cancel();
   } catch {
@@ -186,6 +247,15 @@ export function stopSpeech() {
 export function speakCue(text: string) {
   if (typeof window === "undefined" || !("speechSynthesis" in window) || !text.trim()) return;
   try {
+    // On iOS/mobile before first tap, queue so the first tap unlocks and speaks it
+    const isIOS =
+      typeof navigator !== "undefined" &&
+      /iPad|iPhone|iPod/.test(navigator.userAgent);
+    if (isIOS && !speechUnlocked) {
+      queuedUntilGesture = text;
+      return;
+    }
+
     const voices = refreshVoices();
     if (voices.length === 0) {
       pendingText = text;
