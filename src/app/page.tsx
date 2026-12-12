@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { MODULES } from "@/lib/modules";
 import { AnatomyMap } from "@/components/AnatomyMap";
+import { DeadliftScrollShowcase } from "@/components/DeadliftScrollShowcase";
 
 // Curated 3 featured protocols across categories for the homepage preview
 const FEATURED_MODULE_SLUGS = [
@@ -108,6 +109,11 @@ export default function HomePage() {
           />
         </div>
       </section>
+
+      {/* =====================================================
+          SCROLL-DRIVEN BIOMECHANICS SHOWCASE (182 FRAMES)
+         ===================================================== */}
+      <DeadliftScrollShowcase />
 
       {/* 
         ==================================================
