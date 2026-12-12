@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Flame, Activity, Sparkles } from "lucide-react";
+import { ArrowRight, Flame, Activity } from "lucide-react";
 import { MODULES } from "@/lib/modules";
 
 export type MuscleCategory =

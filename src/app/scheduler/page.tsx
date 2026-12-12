@@ -7,7 +7,6 @@ import {
   Play,
   ChevronRight,
   Printer,
-  Sparkles,
   Share2,
   Check,
 } from "lucide-react";
@@ -399,7 +398,6 @@ export default function SchedulerPage() {
         <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Sparkles size={15} className="text-coral" />
               <span className="text-xs font-black uppercase tracking-wider text-navy">
                 Adaptive AI Coach
               </span>
@@ -670,7 +668,7 @@ export default function SchedulerPage() {
               onClick={() => setMobileSection("plan")}
               className="lg:hidden w-full py-3 rounded-full bg-coral text-white text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm active:scale-95"
             >
-              <Sparkles size={14} />
+              <Play size={13} fill="white" />
               <span>View My Generated Plan</span>
             </button>
           </div>

@@ -10,7 +10,7 @@ import {
   Tooltip,
   CartesianGrid,
 } from "recharts";
-import { Sparkles, Flame, Trophy, ShieldAlert, Loader2, Play, RotateCcw } from "lucide-react";
+import { Flame, Trophy, ShieldAlert, Loader2, Play, RotateCcw } from "lucide-react";
 import {
   loadProfile,
   StoredHistory,
@@ -296,7 +296,7 @@ export function AnalyticsPanel({ history }: { history: StoredHistory }) {
             disabled={loading}
             className="px-5 py-2.5 sm:py-3 rounded-full bg-navy hover:bg-navy-light text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors disabled:opacity-60 shadow-sm w-full sm:w-auto"
           >
-            {loading ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} className="text-coral" />}
+            {loading ? <Loader2 size={14} className="animate-spin" /> : <Play size={13} className="text-coral" />}
             <span>{loading ? "Calibrating..." : "Generate Adaptive Week"}</span>
           </button>
         </div>

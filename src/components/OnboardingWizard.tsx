@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Sparkles, CheckCircle2, ArrowRight, ArrowLeft, Play, X, Dumbbell, Calendar, Target } from "lucide-react";
+import { CheckCircle2, ArrowRight, ArrowLeft, Play, X, Dumbbell, Calendar, Target } from "lucide-react";
 import { MODULES } from "@/lib/modules";
 import {
   loadProfile,
@@ -186,7 +186,7 @@ export function OnboardingWizard({
           <div className="space-y-5">
             <div className="flex flex-wrap items-center gap-2 pr-8">
               <span className="px-2.5 py-0.5 rounded-full bg-coral text-white text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1">
-                <Sparkles size={11} /> Start Here &bull; Step {step} of 3
+                Start Here &bull; Step {step} of 3
               </span>
               <span className="text-xs text-slate-300">
                 {hasProfile ? "Update your quick training plan in 30 seconds" : "Build your personalized 7-day plan in 30 seconds"}

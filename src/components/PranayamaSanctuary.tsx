@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { Play, Pause, Volume2, VolumeX, Wind, Sparkles } from "lucide-react";
+import { Play, Pause, Volume2, VolumeX, Wind } from "lucide-react";
 import { speakCue, stopSpeech } from "@/lib/voice";
 
 interface BreathPattern {
@@ -289,7 +289,7 @@ export function PranayamaSanctuary() {
               <span>{isRunning ? "Pause" : "Begin Breathwork"}</span>
             </button>
             <div className="text-xs font-mono text-slate-600 font-bold flex items-center gap-1.5">
-              <Sparkles size={13} className="text-coral" />
+              <Wind size={13} className="text-coral" />
               <span>{cyclesCompleted} Cycles</span>
             </div>
           </div>

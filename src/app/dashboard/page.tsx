@@ -47,7 +47,6 @@ import {
   Moon,
   Footprints,
   Clock,
-  Sparkles,
   Settings,
   Mail,
   RotateCcw,

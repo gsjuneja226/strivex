@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { Plus, Check, Globe2, Sparkles, Utensils, ShoppingCart, Copy, ChefHat, X, Refrigerator, Trash2 } from "lucide-react";
+import { Plus, Check, Globe2, Utensils, ShoppingCart, Copy, ChefHat, X, Refrigerator, Trash2 } from "lucide-react";
 import {
   loadNutrition,
   saveNutrition,
@@ -763,7 +763,7 @@ export default function NutritionPage() {
                 onClick={applyEthnicPlanToToday}
                 className="px-5 py-2.5 rounded-full bg-navy text-white text-xs font-bold uppercase tracking-wider hover:bg-navy-light transition-colors flex items-center justify-center gap-1.5 shadow-sm active:scale-95 flex-shrink-0"
               >
-                <Sparkles size={13} className="text-coral" />
+                <Utensils size={13} className="text-coral" />
                 <span>
                   {appliedEthnicMeals.length > 0 &&
                   appliedEthnicMeals[0]?.ethnicity === ethnicity

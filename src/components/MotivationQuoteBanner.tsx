@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { Sparkles, RefreshCw } from "lucide-react";
+import { Quote, RefreshCw } from "lucide-react";
 
 const QUOTES = [
   { text: "Discipline is choosing between what you want now and what you want most.", author: "Abraham Lincoln" },
@@ -38,7 +38,7 @@ export function MotivationQuoteBanner({ seed }: { seed?: string }) {
   return (
     <div className="bg-gradient-to-r from-navy to-navy-light text-white rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 flex items-center justify-between gap-3 shadow-sm">
       <div className="flex items-start sm:items-center gap-2.5 min-w-0">
-        <Sparkles size={16} className="text-coral shrink-0 mt-0.5 sm:mt-0" />
+        <Quote size={15} className="text-coral shrink-0 mt-0.5 sm:mt-0" />
         <p className="text-xs sm:text-sm font-medium leading-snug">
           &ldquo;{quote.text}&rdquo;{" "}
           <span className="text-[11px] font-bold uppercase tracking-wider text-coral/90 ml-1 whitespace-nowrap">

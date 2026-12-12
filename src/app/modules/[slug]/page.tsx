@@ -34,7 +34,6 @@ import {
   Calendar,
   Dumbbell,
   FastForward,
-  Sparkles,
   Camera,
   Mic,
   MicOff,

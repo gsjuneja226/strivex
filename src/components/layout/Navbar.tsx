@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X, Sparkles } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { SiteTourModal } from "@/components/SiteTourModal";
 
 const NAV = [
@@ -82,7 +82,6 @@ export function Navbar() {
             onClick={() => setTourOpen(true)}
             className="px-3.5 py-2 rounded-full bg-coral/15 border border-coral/40 text-navy text-xs font-bold uppercase tracking-wider hover:bg-coral hover:text-white transition-colors inline-flex items-center gap-1.5"
           >
-            <Sparkles size={12} className="text-coral-dark" />
             <span>Demo Tour</span>
           </button>
           <Link
@@ -131,7 +130,6 @@ export function Navbar() {
             }}
             className="w-full py-2.5 rounded-full bg-coral/15 border border-coral/40 text-navy text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-1.5"
           >
-            <Sparkles size={13} className="text-coral-dark" />
             <span>Site Demo Tour</span>
           </button>
           <Link
