@@ -764,7 +764,13 @@ export default function ModulePlayerPage() {
 
           <div className="flex items-center gap-1.5 flex-shrink-0">
             <button
-              onClick={() => setViewMode(viewMode === "camera" ? "photo" : "camera")}
+              onClick={() => {
+                const nextMode = viewMode === "camera" ? "photo" : "camera";
+                if (nextMode === "camera" && timerMode === "work") {
+                  setIsPlaying(false);
+                }
+                setViewMode(nextMode);
+              }}
               className={`px-2.5 sm:px-3 py-1.5 rounded-full border text-[10px] sm:text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${viewMode === "camera"
                 ? "bg-coral-dark text-white border-coral-dark"
                 : "border-navy text-navy bg-white hover:bg-navy hover:text-white"
@@ -910,7 +916,10 @@ export default function ModulePlayerPage() {
                 Cadence
               </button>
               <button
-                onClick={() => setViewMode("camera")}
+                onClick={() => {
+                  if (timerMode === "work") setIsPlaying(false);
+                  setViewMode("camera");
+                }}
                 className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors ${viewMode === "camera"
                   ? "bg-coral-dark text-white"
                   : "bg-coral-light text-coral-dark hover:bg-coral-dark hover:text-white"
@@ -945,6 +954,11 @@ export default function ModulePlayerPage() {
                   onAutoStartWorkout={() => {
                     if (!isPlaying && timerMode === "work") {
                       setIsPlaying(true);
+                    }
+                  }}
+                  onAutoPauseWorkout={() => {
+                    if (isPlaying && timerMode === "work") {
+                      setIsPlaying(false);
                     }
                   }}
                   onVoiceFeedback={(cue) => {

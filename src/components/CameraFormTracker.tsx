@@ -254,6 +254,7 @@ export function CameraFormTracker({
   timerMode = "work",
   isPlaying = true,
   onAutoStartWorkout,
+  onAutoPauseWorkout,
   onRepCounted,
   onVoiceFeedback,
 }: {
@@ -262,6 +263,7 @@ export function CameraFormTracker({
   timerMode?: "work" | "rest" | "done";
   isPlaying?: boolean;
   onAutoStartWorkout?: () => void;
+  onAutoPauseWorkout?: () => void;
   onRepCounted?: (reps: number) => void;
   onVoiceFeedback?: (cue: string) => void;
 }) {
@@ -297,16 +299,20 @@ export function CameraFormTracker({
   const timerModeRef = useRef(timerMode);
   const isPlayingRef = useRef(isPlaying);
   const onAutoStartRef = useRef(onAutoStartWorkout);
+  const onAutoPauseRef = useRef(onAutoPauseWorkout);
   const onRepCountedRef = useRef(onRepCounted);
   const onVoiceFeedbackRef = useRef(onVoiceFeedback);
+  const inPostureMsRef = useRef(0);
+  const outOfPostureMsRef = useRef(0);
 
   useEffect(() => {
     timerModeRef.current = timerMode;
     isPlayingRef.current = isPlaying;
     onAutoStartRef.current = onAutoStartWorkout;
+    onAutoPauseRef.current = onAutoPauseWorkout;
     onRepCountedRef.current = onRepCounted;
     onVoiceFeedbackRef.current = onVoiceFeedback;
-  }, [timerMode, isPlaying, onAutoStartWorkout, onRepCounted, onVoiceFeedback]);
+  }, [timerMode, isPlaying, onAutoStartWorkout, onAutoPauseWorkout, onRepCounted, onVoiceFeedback]);
 
   useEffect(() => {
     exerciseRef.current = exercise;
@@ -470,6 +476,11 @@ export function CameraFormTracker({
               setFormCue(`Rest Period — Next: ${exerciseRef.current.name}`);
               setProgressPct(0);
             } else if (!lm || lm.length < 29) {
+              inPostureMsRef.current = 0;
+              outOfPostureMsRef.current += dt;
+              if (outOfPostureMsRef.current >= 1200 && isPlayingRef.current && timerModeRef.current === "work") {
+                onAutoPauseRef.current?.();
+              }
               setFormGood(false);
               setFormCue("Step back — body not detected");
               setAngleDeg(null);
@@ -532,6 +543,11 @@ export function CameraFormTracker({
               const targetHoldSec = Math.max(15, exerciseRef.current.durationSec || 30);
 
               if (minVis < 0.55) {
+                inPostureMsRef.current = 0;
+                outOfPostureMsRef.current += dt;
+                if (outOfPostureMsRef.current >= 1200 && isPlayingRef.current && timerModeRef.current === "work") {
+                  onAutoPauseRef.current?.();
+                }
                 setFormGood(false);
                 setAngleDeg(null);
                 setFormCue(
@@ -543,11 +559,22 @@ export function CameraFormTracker({
                     : "Arms out of frame — step back slightly"
                 );
               } else if (postureError) {
+                inPostureMsRef.current = 0;
+                outOfPostureMsRef.current += dt;
+                if (outOfPostureMsRef.current >= 1200 && isPlayingRef.current && timerModeRef.current === "work") {
+                  onAutoPauseRef.current?.();
+                }
                 phaseRef.current = "ready";
                 setFormGood(false);
                 setAngleDeg(null);
                 setFormCue(postureError);
               } else {
+                // Valid frame & posture detected: auto-start workout timer once steady in posture
+                outOfPostureMsRef.current = 0;
+                inPostureMsRef.current += dt;
+                if (inPostureMsRef.current >= 350 && !isPlayingRef.current && timerModeRef.current === "work") {
+                  onAutoStartRef.current?.();
+                }
                 // Smooth angle with EMA to eliminate jitter
                 const rawAngle = calculateAngle(a, b, c);
                 const smoothed =
