@@ -9,8 +9,6 @@ import {
 } from "lucide-react";
 import { MODULES } from "@/lib/modules";
 import { AnatomyMap } from "@/components/AnatomyMap";
-import { Deadlift3DStage } from "@/components/Deadlift3DStage";
-import { Tilt3DCard } from "@/components/Tilt3DCard";
 
 // Curated 3 featured protocols across categories for the homepage preview
 const FEATURED_MODULE_SLUGS = [
@@ -111,11 +109,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* =====================================================
-          3D SPATIAL BIOMECHANICS STAGE (182 FRAMES)
-         ===================================================== */}
-      <Deadlift3DStage />
-
       {/* 
         ==================================================
         2. FEATURED TRAINING PROTOCOLS (3 CURATED ON HOME)
@@ -162,60 +155,59 @@ export default function HomePage() {
           {/* Featured Protocols Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {displayModules.map((mod) => (
-              <Tilt3DCard key={mod.slug} className="h-full">
-                <Link
-                  href={`/modules/${mod.slug}`}
-                  className="group bg-white border border-slate-200 rounded-3xl overflow-hidden hover:border-navy hover:shadow-xl transition-all duration-200 flex flex-col shadow-sm h-full"
-                >
-                  {/* Photo frame */}
-                  <div className="relative h-48 w-full bg-slate-100 overflow-hidden">
-                    <img
-                      src={mod.img}
-                      alt={mod.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter contrast-[1.02]"
-                    />
-                    <div className="absolute top-3 left-3 flex gap-2">
-                      <span className="px-2.5 py-1 rounded-full bg-white/95 text-navy text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">
-                        {mod.category}
-                      </span>
-                      <span className="px-2.5 py-1 rounded-full bg-navy text-white text-[10px] font-bold uppercase tracking-wider">
-                        {mod.equipment === "bodyweight" ? "Zero Equip" : "Dumbbells"}
-                      </span>
-                    </div>
-                    <div className="absolute top-3 right-3">
-                      <span className="px-2.5 py-1 rounded-full bg-black/60 text-white text-[10px] font-mono font-bold backdrop-blur-sm">
-                        {mod.level}
-                      </span>
-                    </div>
+              <Link
+                key={mod.slug}
+                href={`/modules/${mod.slug}`}
+                className="group bg-white border border-slate-200 rounded-3xl overflow-hidden hover:border-navy transition-all duration-200 flex flex-col shadow-sm"
+              >
+                {/* Photo frame */}
+                <div className="relative h-48 w-full bg-slate-100 overflow-hidden">
+                  <img
+                    src={mod.img}
+                    alt={mod.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter contrast-[1.02]"
+                  />
+                  <div className="absolute top-3 left-3 flex gap-2">
+                    <span className="px-2.5 py-1 rounded-full bg-white/95 text-navy text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">
+                      {mod.category}
+                    </span>
+                    <span className="px-2.5 py-1 rounded-full bg-navy text-white text-[10px] font-bold uppercase tracking-wider">
+                      {mod.equipment === "bodyweight" ? "Zero Equip" : "Dumbbells"}
+                    </span>
+                  </div>
+                  <div className="absolute top-3 right-3">
+                    <span className="px-2.5 py-1 rounded-full bg-black/60 text-white text-[10px] font-mono font-bold backdrop-blur-sm">
+                      {mod.level}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Content */}
+                <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                  <div>
+                    <h3 className="text-base font-black uppercase text-navy group-hover:text-coral transition-colors">
+                      {mod.title}
+                    </h3>
+                    <p className="text-xs text-slate-500 line-clamp-2 mt-1">
+                      {mod.subtitle}
+                    </p>
                   </div>
 
-                  {/* Content */}
-                  <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-                    <div>
-                      <h3 className="text-base font-black uppercase text-navy group-hover:text-coral transition-colors">
-                        {mod.title}
-                      </h3>
-                      <p className="text-xs text-slate-500 line-clamp-2 mt-1">
-                        {mod.subtitle}
-                      </p>
-                    </div>
-
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-slate-500">
-                      <span className="flex items-center gap-1 font-semibold text-navy">
-                        <Clock size={13} />
-                        {mod.durationMins}m
-                      </span>
-                      <span className="flex items-center gap-1 text-coral font-bold">
-                        <Flame size={13} />
-                        {mod.calories} kcal
-                      </span>
-                      <span className="font-bold text-navy">
-                        {mod.exercises.length} Drills
-                      </span>
-                    </div>
+                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-slate-500">
+                    <span className="flex items-center gap-1 font-semibold text-navy">
+                      <Clock size={13} />
+                      {mod.durationMins}m
+                    </span>
+                    <span className="flex items-center gap-1 text-coral font-bold">
+                      <Flame size={13} />
+                      {mod.calories} kcal
+                    </span>
+                    <span className="font-bold text-navy">
+                      {mod.exercises.length} Drills
+                    </span>
                   </div>
-                </Link>
-              </Tilt3DCard>
+                </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -262,53 +254,45 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Tilt3DCard>
-              <div className="p-6 rounded-3xl border border-slate-200 bg-slate-50/50 hover:shadow-lg transition-shadow space-y-3 h-full">
-                <div className="w-10 h-10 rounded-2xl bg-navy text-white flex items-center justify-center font-black text-sm">
-                  01
-                </div>
-                <h3 className="text-sm font-black uppercase text-navy">Timed Cadence</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Every drill incorporates exact work & rest timers calibrated for optimal muscular mechanical tension.
-                </p>
+            <div className="p-6 rounded-3xl border border-slate-200 bg-slate-50/50 space-y-3">
+              <div className="w-10 h-10 rounded-2xl bg-navy text-white flex items-center justify-center font-black text-sm">
+                01
               </div>
-            </Tilt3DCard>
+              <h3 className="text-sm font-black uppercase text-navy">Timed Cadence</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Every drill incorporates exact work & rest timers calibrated for optimal muscular mechanical tension.
+              </p>
+            </div>
 
-            <Tilt3DCard>
-              <div className="p-6 rounded-3xl border border-slate-200 bg-slate-50/50 hover:shadow-lg transition-shadow space-y-3 h-full">
-                <div className="w-10 h-10 rounded-2xl bg-coral text-white flex items-center justify-center font-black text-sm">
-                  02
-                </div>
-                <h3 className="text-sm font-black uppercase text-navy">Voice Guidance</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Hands-free voice coaching via Web Speech API delivers real-time set cues and rest intervals directly to you.
-                </p>
+            <div className="p-6 rounded-3xl border border-slate-200 bg-slate-50/50 space-y-3">
+              <div className="w-10 h-10 rounded-2xl bg-coral text-white flex items-center justify-center font-black text-sm">
+                02
               </div>
-            </Tilt3DCard>
+              <h3 className="text-sm font-black uppercase text-navy">Voice Guidance</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Hands-free voice coaching via Web Speech API delivers real-time set cues and rest intervals directly to you.
+              </p>
+            </div>
 
-            <Tilt3DCard>
-              <div className="p-6 rounded-3xl border border-slate-200 bg-slate-50/50 hover:shadow-lg transition-shadow space-y-3 h-full">
-                <div className="w-10 h-10 rounded-2xl bg-navy text-white flex items-center justify-center font-black text-sm">
-                  03
-                </div>
-                <h3 className="text-sm font-black uppercase text-navy">Zero Barrier</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Bodyweight calisthenics protocols require zero gym equipment, while weighted modules utilize simple dumbbells.
-                </p>
+            <div className="p-6 rounded-3xl border border-slate-200 bg-slate-50/50 space-y-3">
+              <div className="w-10 h-10 rounded-2xl bg-navy text-white flex items-center justify-center font-black text-sm">
+                03
               </div>
-            </Tilt3DCard>
+              <h3 className="text-sm font-black uppercase text-navy">Zero Barrier</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Bodyweight calisthenics protocols require zero gym equipment, while weighted modules utilize simple dumbbells.
+              </p>
+            </div>
 
-            <Tilt3DCard>
-              <div className="p-6 rounded-3xl border border-slate-200 bg-slate-50/50 hover:shadow-lg transition-shadow space-y-3 h-full">
-                <div className="w-10 h-10 rounded-2xl bg-coral text-white flex items-center justify-center font-black text-sm">
-                  04
-                </div>
-                <h3 className="text-sm font-black uppercase text-navy">Physiological Science</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Custom periodization splits and macronutrient distribution dynamically calibrated to Mifflin-St Jeor metrics.
-                </p>
+            <div className="p-6 rounded-3xl border border-slate-200 bg-slate-50/50 space-y-3">
+              <div className="w-10 h-10 rounded-2xl bg-coral text-white flex items-center justify-center font-black text-sm">
+                04
               </div>
-            </Tilt3DCard>
+              <h3 className="text-sm font-black uppercase text-navy">Physiological Science</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Custom periodization splits and macronutrient distribution dynamically calibrated to Mifflin-St Jeor metrics.
+              </p>
+            </div>
           </div>
         </div>
       </section>
