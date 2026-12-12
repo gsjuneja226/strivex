@@ -29,7 +29,20 @@ interface ExerciseRule {
   downThreshold: number;
   upThreshold: number;
   isHold: boolean;
+  posture: "horizontal" | "standing" | "floor" | "any";
+  equipmentLabel: string;
   setupTip: string;
+}
+
+function detectEquipmentLabel(exercise: Exercise): string {
+  const text = `${exercise.name} ${exercise.desc}`.toLowerCase();
+  if (text.includes("dumbbell") || text.includes("db ")) return "Dumbbells";
+  if (text.includes("barbell")) return "Barbell";
+  if (text.includes("kettlebell")) return "Kettlebell";
+  if (text.includes("band")) return "Resistance Band";
+  if (text.includes("cable")) return "Cable Machine";
+  if (text.includes("chair") || text.includes("bench") || text.includes("dip")) return "Bench / Support";
+  return "Bodyweight";
 }
 
 function parseTargetReps(exercise: Exercise): number {
@@ -40,26 +53,34 @@ function parseTargetReps(exercise: Exercise): number {
 function getExerciseRule(exercise: Exercise): ExerciseRule {
   const n = exercise.name.toLowerCase();
   const anim = exercise.anim;
+  const equipmentLabel = detectEquipmentLabel(exercise);
 
-  if (n.includes("lateral") || n.includes("fly") || n.includes("raise") && !n.includes("calf") && !n.includes("leg")) {
+  if (n.includes("lateral") || n.includes("fly") || (n.includes("raise") && !n.includes("calf") && !n.includes("leg"))) {
     return {
       mode: "raise_fly",
       label: "Shoulder Abduction",
       downThreshold: 25,
       upThreshold: 80,
       isHold: false,
-      setupTip: "Face camera with arms visible at your sides",
+      posture: "standing",
+      equipmentLabel,
+      setupTip: `Stand upright (${equipmentLabel}) with arms at sides`,
     };
   }
 
   if (n.includes("bridge") || n.includes("thrust") || n.includes("deadlift") || n.includes("hinge") || n.includes("good morning")) {
+    const isFloor = n.includes("bridge") || n.includes("thrust");
     return {
       mode: "bridge_hinge",
       label: "Hip Extension Lockout",
       downThreshold: 115,
       upThreshold: 165,
       isHold: false,
-      setupTip: "Side view showing shoulder, hip, and knee",
+      posture: isFloor ? "floor" : "standing",
+      equipmentLabel,
+      setupTip: isFloor
+        ? "Lie on mat (side view) showing shoulder, hip, and knee"
+        : `Stand side-on (${equipmentLabel}) showing shoulder, hip, and knee`,
     };
   }
 
@@ -70,7 +91,9 @@ function getExerciseRule(exercise: Exercise): ExerciseRule {
       downThreshold: 75,
       upThreshold: 150,
       isHold: false,
-      setupTip: "Side or front view showing full elbow bend",
+      posture: "standing",
+      equipmentLabel,
+      setupTip: `Stand/hinge (${equipmentLabel}) showing full elbow pull`,
     };
   }
 
@@ -84,7 +107,9 @@ function getExerciseRule(exercise: Exercise): ExerciseRule {
         downThreshold: anim === "calf" ? 150 : 110,
         upThreshold: anim === "calf" ? 172 : 155,
         isHold: false,
-        setupTip: "Step back so hips, knees, and ankles are visible",
+        posture: "standing",
+        equipmentLabel,
+        setupTip: `Stand full-body (${equipmentLabel}) so hips, knees, and ankles show`,
       };
     case "pushup":
     case "dip":
@@ -94,7 +119,12 @@ function getExerciseRule(exercise: Exercise): ExerciseRule {
         downThreshold: 100,
         upThreshold: 155,
         isHold: false,
-        setupTip: "Place phone at side angle showing shoulder, elbow, and wrist",
+        posture: anim === "pushup" ? "horizontal" : "any",
+        equipmentLabel,
+        setupTip:
+          anim === "pushup"
+            ? "Get in horizontal push-up stance (side view)"
+            : `Side angle (${equipmentLabel}) showing shoulder, elbow, and wrist`,
       };
     case "curl":
       return {
@@ -103,7 +133,9 @@ function getExerciseRule(exercise: Exercise): ExerciseRule {
         downThreshold: 65,
         upThreshold: 145,
         isHold: false,
-        setupTip: "Face camera or slight side angle with full arms visible",
+        posture: "standing",
+        equipmentLabel,
+        setupTip: `Stand upright (${equipmentLabel}) with elbows pinned to sides`,
       };
     case "press":
       return {
@@ -112,7 +144,9 @@ function getExerciseRule(exercise: Exercise): ExerciseRule {
         downThreshold: 95,
         upThreshold: 155,
         isHold: false,
-        setupTip: "Stand back so arms extend overhead inside frame",
+        posture: "standing",
+        equipmentLabel,
+        setupTip: `Stand upright (${equipmentLabel}) with room to press overhead`,
       };
     case "crunch":
       return {
@@ -121,7 +155,9 @@ function getExerciseRule(exercise: Exercise): ExerciseRule {
         downThreshold: 100,
         upThreshold: 135,
         isHold: false,
-        setupTip: "Place camera at side view showing shoulder, hip, and knee",
+        posture: "floor",
+        equipmentLabel,
+        setupTip: "Lie on floor (side view) showing shoulder, hip, and knee",
       };
     case "jump":
       return {
@@ -130,7 +166,9 @@ function getExerciseRule(exercise: Exercise): ExerciseRule {
         downThreshold: 105,
         upThreshold: 150,
         isHold: false,
-        setupTip: "Face camera with full legs visible",
+        posture: "standing",
+        equipmentLabel,
+        setupTip: "Stand facing camera with full legs visible",
       };
     case "plank":
       return {
@@ -139,7 +177,9 @@ function getExerciseRule(exercise: Exercise): ExerciseRule {
         downThreshold: 152,
         upThreshold: 180,
         isHold: true,
-        setupTip: "Side view showing shoulder, hip, and ankle in one line",
+        posture: "horizontal",
+        equipmentLabel,
+        setupTip: "Horizontal plank side view showing shoulder, hip, and ankle",
       };
     case "downdog":
     case "warrior":
@@ -150,7 +190,9 @@ function getExerciseRule(exercise: Exercise): ExerciseRule {
         downThreshold: 80,
         upThreshold: 180,
         isHold: true,
-        setupTip: "Keep full body centered inside frame",
+        posture: "any",
+        equipmentLabel: "Yoga Mat",
+        setupTip: "Center full body on mat inside frame",
       };
     default:
       return {
@@ -159,9 +201,28 @@ function getExerciseRule(exercise: Exercise): ExerciseRule {
         downThreshold: 105,
         upThreshold: 155,
         isHold: false,
+        posture: "any",
+        equipmentLabel,
         setupTip: "Position full active joints inside frame",
       };
   }
+}
+
+function checkPosture(lm: Landmark[], posture: ExerciseRule["posture"]): string | null {
+  if (posture === "any") return null;
+  const shoulderY = ((lm[11]?.y ?? 0) + (lm[12]?.y ?? 0)) / 2;
+  const hipY = ((lm[23]?.y ?? 0) + (lm[24]?.y ?? 0)) / 2;
+
+  if (posture === "horizontal" && Math.abs(shoulderY - hipY) > 0.28) {
+    return "Get into horizontal push-up / plank position";
+  }
+  if (posture === "floor" && Math.abs(shoulderY - hipY) > 0.30) {
+    return "Lie down on mat / floor for this exercise";
+  }
+  if (posture === "standing" && hipY - shoulderY < 0.10) {
+    return "Stand upright in frame to start counting";
+  }
+  return null;
 }
 
 function calculateAngle(a: Landmark, b: Landmark, c: Landmark): number {
@@ -226,6 +287,7 @@ export function CameraFormTracker({
   const repsRef = useRef(0);
   const holdMsRef = useRef(0);
   const targetHitRef = useRef(false);
+  const lastRepTsRef = useRef<number>(0);
   const lastFrameTsRef = useRef<number>(0);
   const smoothAngleRef = useRef<number | null>(null);
   const exerciseRef = useRef<Exercise>(exercise);
@@ -465,6 +527,7 @@ export function CameraFormTracker({
               }
 
               const minVis = Math.min(a.visibility ?? 0.8, b.visibility ?? 0.8, c.visibility ?? 0.8);
+              const postureError = checkPosture(lm, rule.posture);
               const targetReps = parseTargetReps(exerciseRef.current);
               const targetHoldSec = Math.max(15, exerciseRef.current.durationSec || 30);
 
@@ -479,6 +542,11 @@ export function CameraFormTracker({
                     ? "Lower body cut off — step back or tilt camera down"
                     : "Arms out of frame — step back slightly"
                 );
+              } else if (postureError) {
+                phaseRef.current = "ready";
+                setFormGood(false);
+                setAngleDeg(null);
+                setFormCue(postureError);
               } else {
                 // Smooth angle with EMA to eliminate jitter
                 const rawAngle = calculateAngle(a, b, c);
@@ -554,8 +622,10 @@ export function CameraFormTracker({
                   } else if (
                     smoothed >= rule.upThreshold &&
                     (rule.mode !== "press" || c.y < a.y) &&
-                    phaseRef.current === "peak"
+                    phaseRef.current === "peak" &&
+                    now - lastRepTsRef.current >= 650
                   ) {
+                    lastRepTsRef.current = now;
                     if (!isPlayingRef.current && timerModeRef.current === "work") {
                       onAutoStartRef.current?.();
                     }
@@ -602,7 +672,12 @@ export function CameraFormTracker({
                         ? "Peak Squeeze — Lower Slowly"
                         : "Great Depth — Drive Up!"
                     );
-                  } else if (smoothed >= rule.upThreshold && phaseRef.current === "peak") {
+                  } else if (
+                    smoothed >= rule.upThreshold &&
+                    phaseRef.current === "peak" &&
+                    now - lastRepTsRef.current >= 650
+                  ) {
+                    lastRepTsRef.current = now;
                     phaseRef.current = "ready";
                     repsRef.current += 1;
                     setReps(repsRef.current);
@@ -736,7 +811,9 @@ export function CameraFormTracker({
               <div className="text-sm font-black uppercase tracking-wider text-white">
                 AI Pose &amp; {rule.isHold ? "Hold Timer" : "Rep Counter"}
               </div>
-              <div className="text-[11px] font-mono text-coral mt-0.5">{rule.label}</div>
+              <div className="text-[11px] font-mono text-coral mt-0.5">
+                {rule.equipmentLabel} &bull; {rule.label}
+              </div>
             </div>
             <p className="text-xs text-slate-300 max-w-sm mx-auto leading-relaxed">
               {rule.setupTip} for <span className="text-white font-semibold">{exercise.name}</span>.

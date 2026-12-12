@@ -11,7 +11,6 @@ const NAV = [
   { label: "Yoga", href: "/yoga" },
   { label: "Form Lab", href: "/lab" },
   { label: "Progress", href: "/dashboard" },
-  { label: "Planner", href: "/scheduler" },
   { label: "Food", href: "/nutrition" },
 ];
 
@@ -68,6 +67,7 @@ export function Navbar() {
               <Link
                 key={n.href}
                 href={n.href}
+                data-tour={n.href}
                 className={`text-xs font-bold uppercase tracking-wider transition-colors ${
                   active ? "text-navy border-b-2 border-coral pb-0.5" : "text-slate-600 hover:text-navy"
                 }`}
@@ -85,10 +85,10 @@ export function Navbar() {
             <span>Demo Tour</span>
           </button>
           <Link
-            href="/scheduler"
+            href="/modules"
             className="px-5 py-2.5 rounded-full bg-navy text-white text-xs font-bold uppercase tracking-wider hover:bg-navy-light transition-colors"
           >
-            Create Plan
+            Start Workout
           </Link>
         </nav>
 
@@ -134,11 +134,11 @@ export function Navbar() {
             <span>Site Demo Tour</span>
           </button>
           <Link
-            href="/scheduler"
+            href="/modules"
             onClick={() => setOpen(false)}
             className="block text-center mt-2 py-3 rounded-full bg-navy text-white text-xs font-bold uppercase tracking-wider"
           >
-            Create Plan
+            Start Workout
           </Link>
         </div>
       )}

@@ -2,7 +2,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, Wind, Dumbbell, Apple, Calendar } from "lucide-react";
+import { Activity, Wind, Dumbbell, Apple, Camera } from "lucide-react";
 
 export function MobileNav() {
   const pathname = usePathname();
@@ -49,13 +49,13 @@ export function MobileNav() {
       </Link>
 
       <Link
-        href="/scheduler"
+        href="/lab"
         className={`flex flex-col items-center gap-0.5 py-1.5 px-2 text-[10px] font-bold uppercase tracking-wider ${
-          pathname === "/scheduler" ? "text-navy font-black" : "text-slate-500 hover:text-navy"
+          pathname === "/lab" ? "text-navy font-black" : "text-slate-500 hover:text-navy"
         }`}
       >
-        <Calendar size={18} className={pathname === "/scheduler" ? "stroke-[2.5]" : "stroke-2"} />
-        <span>Plan</span>
+        <Camera size={18} className={pathname === "/lab" ? "stroke-[2.5]" : "stroke-2"} />
+        <span>Lab</span>
       </Link>
     </nav>
   );
