@@ -345,6 +345,8 @@ export default function ModulePlayerPage() {
   const [completedIds, setCompletedIds] = useState<string[]>([]);
   const [showMobileTools, setShowMobileTools] = useState(false);
   const [showMobilePr, setShowMobilePr] = useState(false);
+  const [inCameraPosture, setInCameraPosture] = useState(false);
+  const [waitingForPosture, setWaitingForPosture] = useState(false);
   const [isFinished, setIsFinished] = useState(false);
   const [viewMode, setViewMode] = useState<"diagram" | "photo" | "camera">("photo");
   const [easyMode, setEasyMode] = useState(false);
@@ -664,12 +666,23 @@ export default function ModulePlayerPage() {
   });
 
   const togglePlay = () => {
-    const nextState = !isPlaying;
-    setIsPlaying(nextState);
-    if (!nextState) {
+    if (isPlaying || waitingForPosture) {
+      setIsPlaying(false);
+      setWaitingForPosture(false);
       stopSpeech();
       return;
     }
+
+    if (viewMode === "camera" && timerMode === "work" && !inCameraPosture) {
+      setWaitingForPosture(true);
+      if (voiceEnabled) {
+        speakCue(`Get in posture first for ${currentExercise.name}.`);
+      }
+      return;
+    }
+
+    setWaitingForPosture(false);
+    setIsPlaying(true);
     if (voiceEnabled) {
       speakCue(
         timerMode === "work"
@@ -951,14 +964,20 @@ export default function ModulePlayerPage() {
                   autoStart={viewMode === "camera"}
                   timerMode={timerMode}
                   isPlaying={isPlaying}
+                  onPostureChange={setInCameraPosture}
                   onAutoStartWorkout={() => {
                     if (!isPlaying && timerMode === "work") {
+                      if (waitingForPosture && voiceEnabled) {
+                        speakCue("Posture locked. Starting timer.");
+                      }
+                      setWaitingForPosture(false);
                       setIsPlaying(true);
                     }
                   }}
                   onAutoPauseWorkout={() => {
                     if (isPlaying && timerMode === "work") {
                       setIsPlaying(false);
+                      setWaitingForPosture(true);
                     }
                   }}
                   onVoiceFeedback={(cue) => {
@@ -987,6 +1006,11 @@ export default function ModulePlayerPage() {
                 <p className="text-xs text-slate-600 line-clamp-2 max-w-lg">
                   {currentExercise.desc}
                 </p>
+                {viewMode === "camera" && waitingForPosture && !isPlaying && (
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-bold uppercase tracking-wider mt-1">
+                    Get in posture first &mdash; timer will start automatically
+                  </div>
+                )}
               </div>
 
               {/* Big Circular Action Play Button + Quick Skip Button */}

@@ -255,6 +255,7 @@ export function CameraFormTracker({
   isPlaying = true,
   onAutoStartWorkout,
   onAutoPauseWorkout,
+  onPostureChange,
   onRepCounted,
   onVoiceFeedback,
 }: {
@@ -264,6 +265,7 @@ export function CameraFormTracker({
   isPlaying?: boolean;
   onAutoStartWorkout?: () => void;
   onAutoPauseWorkout?: () => void;
+  onPostureChange?: (inPosture: boolean) => void;
   onRepCounted?: (reps: number) => void;
   onVoiceFeedback?: (cue: string) => void;
 }) {
@@ -300,6 +302,7 @@ export function CameraFormTracker({
   const isPlayingRef = useRef(isPlaying);
   const onAutoStartRef = useRef(onAutoStartWorkout);
   const onAutoPauseRef = useRef(onAutoPauseWorkout);
+  const onPostureChangeRef = useRef(onPostureChange);
   const onRepCountedRef = useRef(onRepCounted);
   const onVoiceFeedbackRef = useRef(onVoiceFeedback);
   const inPostureMsRef = useRef(0);
@@ -310,9 +313,10 @@ export function CameraFormTracker({
     isPlayingRef.current = isPlaying;
     onAutoStartRef.current = onAutoStartWorkout;
     onAutoPauseRef.current = onAutoPauseWorkout;
+    onPostureChangeRef.current = onPostureChange;
     onRepCountedRef.current = onRepCounted;
     onVoiceFeedbackRef.current = onVoiceFeedback;
-  }, [timerMode, isPlaying, onAutoStartWorkout, onAutoPauseWorkout, onRepCounted, onVoiceFeedback]);
+  }, [timerMode, isPlaying, onAutoStartWorkout, onAutoPauseWorkout, onPostureChange, onRepCounted, onVoiceFeedback]);
 
   useEffect(() => {
     exerciseRef.current = exercise;
@@ -478,6 +482,7 @@ export function CameraFormTracker({
             } else if (!lm || lm.length < 29) {
               inPostureMsRef.current = 0;
               outOfPostureMsRef.current += dt;
+              onPostureChangeRef.current?.(false);
               if (outOfPostureMsRef.current >= 1200 && isPlayingRef.current && timerModeRef.current === "work") {
                 onAutoPauseRef.current?.();
               }
@@ -545,6 +550,7 @@ export function CameraFormTracker({
               if (minVis < 0.55) {
                 inPostureMsRef.current = 0;
                 outOfPostureMsRef.current += dt;
+                onPostureChangeRef.current?.(false);
                 if (outOfPostureMsRef.current >= 1200 && isPlayingRef.current && timerModeRef.current === "work") {
                   onAutoPauseRef.current?.();
                 }
@@ -561,6 +567,7 @@ export function CameraFormTracker({
               } else if (postureError) {
                 inPostureMsRef.current = 0;
                 outOfPostureMsRef.current += dt;
+                onPostureChangeRef.current?.(false);
                 if (outOfPostureMsRef.current >= 1200 && isPlayingRef.current && timerModeRef.current === "work") {
                   onAutoPauseRef.current?.();
                 }
@@ -572,6 +579,7 @@ export function CameraFormTracker({
                 // Valid frame & posture detected: auto-start workout timer once steady in posture
                 outOfPostureMsRef.current = 0;
                 inPostureMsRef.current += dt;
+                onPostureChangeRef.current?.(true);
                 if (inPostureMsRef.current >= 350 && !isPlayingRef.current && timerModeRef.current === "work") {
                   onAutoStartRef.current?.();
                 }
