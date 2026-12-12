@@ -208,101 +208,21 @@ function getExerciseRule(exercise: Exercise): ExerciseRule {
   }
 }
 
-function evaluateAlignment(
-  lm: Landmark[],
-  rule: ExerciseRule,
-  exercise: Exercise
-): { aligned: boolean; error: string | null; chain: Landmark[] } {
-  const leftSideVis = avgVis([lm[11], lm[23], lm[25]]);
-  const rightSideVis = avgVis([lm[12], lm[24], lm[26]]);
-  const useLeft = leftSideVis >= rightSideVis;
+function checkPosture(lm: Landmark[], posture: ExerciseRule["posture"]): string | null {
+  if (posture === "any") return null;
+  const shoulderY = ((lm[11]?.y ?? 0) + (lm[12]?.y ?? 0)) / 2;
+  const hipY = ((lm[23]?.y ?? 0) + (lm[24]?.y ?? 0)) / 2;
 
-  const ear = useLeft ? lm[7] : lm[8];
-  const shoulder = useLeft ? lm[11] : lm[12];
-  const elbow = useLeft ? lm[13] : lm[14];
-  const wrist = useLeft ? lm[15] : lm[16];
-  const hip = useLeft ? lm[23] : lm[24];
-  const knee = useLeft ? lm[25] : lm[26];
-  const ankle = useLeft ? lm[27] : lm[28];
-
-  const shoulderLevelDiff = Math.abs((lm[11]?.y ?? 0) - (lm[12]?.y ?? 0));
-  const hipLevelDiff = Math.abs((lm[23]?.y ?? 0) - (lm[24]?.y ?? 0));
-
-  // Yoga-specific alignment
-  if (rule.mode === "yoga_hold") {
-    if (exercise.anim === "downdog") {
-      const chain = [wrist, shoulder, hip, knee, ankle];
-      if (hip.y >= shoulder.y || hip.y >= ankle.y) {
-        return { aligned: false, error: "Lift hips high into an inverted V-shape", chain };
-      }
-      return { aligned: true, error: null, chain };
-    }
-    if (exercise.anim === "lotus") {
-      const chain = [ear, shoulder, hip];
-      const spineAngle = calculateAngle(ear, shoulder, hip);
-      if (spineAngle < 155) {
-        return { aligned: false, error: "Sit tall — straighten spine & neck", chain };
-      }
-      if (shoulderLevelDiff > 0.06) {
-        return { aligned: false, error: "Level both shoulders evenly", chain };
-      }
-      return { aligned: true, error: null, chain };
-    }
-    // Warrior / standing yoga flow
-    const chain = [ear, shoulder, hip, knee, ankle];
-    if (hip.y - shoulder.y < 0.10) {
-      return { aligned: false, error: "Stand tall in warrior alignment", chain };
-    }
-    if (Math.abs(ear.x - hip.x) > 0.14) {
-      return { aligned: false, error: "Stack head directly over hips", chain };
-    }
-    return { aligned: true, error: null, chain };
+  if (posture === "horizontal" && Math.abs(shoulderY - hipY) > 0.28) {
+    return "Get into horizontal push-up / plank position";
   }
-
-  // Horizontal push-ups & planks
-  if (rule.posture === "horizontal") {
-    const chain = [ear, shoulder, hip, knee, ankle];
-    if (Math.abs(shoulder.y - ankle.y) > 0.30 || Math.abs(shoulder.x - ankle.x) < 0.22) {
-      return { aligned: false, error: "Get into horizontal push-up / plank line", chain };
-    }
-    const bodyLineAngle = calculateAngle(shoulder, hip, ankle);
-    if (bodyLineAngle < 148) {
-      return { aligned: false, error: "Align hips straight with shoulders & ankles", chain };
-    }
-    return { aligned: true, error: null, chain };
+  if (posture === "floor" && Math.abs(shoulderY - hipY) > 0.30) {
+    return "Lie down on mat / floor for this exercise";
   }
-
-  // Floor crunches & bridges
-  if (rule.posture === "floor") {
-    const chain = [shoulder, hip, knee, ankle];
-    if (Math.abs(shoulder.y - hip.y) > 0.30) {
-      return { aligned: false, error: "Lie down on mat / floor for this exercise", chain };
-    }
-    return { aligned: true, error: null, chain };
+  if (posture === "standing" && hipY - shoulderY < 0.10) {
+    return "Stand upright in frame to start counting";
   }
-
-  // Standing upper & lower body exercises
-  if (rule.posture === "standing") {
-    const isLower = rule.mode === "squat_lunge" || rule.mode === "highknee" || rule.mode === "bridge_hinge";
-    const chain = isLower ? [ear, shoulder, hip, knee, ankle] : [ear, shoulder, hip, knee];
-
-    if (hip.y - shoulder.y < 0.10) {
-      return { aligned: false, error: "Stand upright in frame to align", chain };
-    }
-
-    const spineAngle = calculateAngle(ear, shoulder, hip);
-    if (spineAngle < 148) {
-      return { aligned: false, error: "Straighten back & keep head aligned", chain };
-    }
-
-    if (shoulderLevelDiff > 0.08 || (isLower && hipLevelDiff > 0.09)) {
-      return { aligned: false, error: "Keep shoulders & hips level", chain };
-    }
-
-    return { aligned: true, error: null, chain };
-  }
-
-  return { aligned: true, error: null, chain: [shoulder, elbow, wrist] };
+  return null;
 }
 
 function calculateAngle(a: Landmark, b: Landmark, c: Landmark): number {
@@ -632,8 +552,7 @@ export function CameraFormTracker({
               const inFrame = [a, b, c].every(
                 (pt) => pt.x >= 0.02 && pt.x <= 0.98 && pt.y >= 0.02 && pt.y <= 0.98
               );
-              const alignment = evaluateAlignment(lm, rule, exerciseRef.current);
-              const isAligned = inFrame && minVis >= 0.65 && alignment.aligned;
+              const postureError = checkPosture(lm, rule.posture);
               const targetReps = parseTargetReps(exerciseRef.current);
               const targetHoldSec = Math.max(15, exerciseRef.current.durationSec || 30);
 
@@ -657,7 +576,7 @@ export function CameraFormTracker({
                     ? "Full legs & hips must stay inside frame"
                     : "Keep full active joints inside camera frame"
                 );
-              } else if (!alignment.aligned) {
+              } else if (postureError) {
                 inPostureMsRef.current = 0;
                 outOfPostureMsRef.current += dt;
                 onPostureChangeRef.current?.(false);
@@ -669,9 +588,9 @@ export function CameraFormTracker({
                 peakYRef.current = null;
                 setFormGood(false);
                 setAngleDeg(null);
-                setFormCue(alignment.error || "Align body with green guide");
+                setFormCue(postureError);
               } else {
-                // Valid frame & green alignment detected: auto-start workout timer once steady
+                // Valid frame & posture detected: auto-start workout timer once steady in posture
                 outOfPostureMsRef.current = 0;
                 inPostureMsRef.current += dt;
                 onPostureChangeRef.current?.(true);
@@ -874,62 +793,50 @@ export function CameraFormTracker({
                 }
               }
 
-              // Draw Posture Alignment Chain (Green = Correct Posture, Red = Incorrect Posture)
-              const alignColor = isAligned ? "#22C55E" : "#EF4444";
-              const visibleChain = alignment.chain.filter(
-                (pt) => pt && pt.x >= 0.01 && pt.x <= 0.99 && pt.y >= 0.01 && pt.y <= 0.99
-              );
-
+              // Draw unified single-color solid body skeleton with smooth rounded joints
+              const skeletonColor = "#22D3EE";
               ctx.save();
               ctx.globalAlpha = 1;
               ctx.lineCap = "round";
               ctx.lineJoin = "round";
-
-              // Subtle dashed ideal target guide line
-              if (visibleChain.length >= 2) {
-                ctx.save();
-                ctx.setLineDash([6, 6]);
-                ctx.strokeStyle = isAligned
-                  ? "rgba(34, 197, 94, 0.45)"
-                  : "rgba(255, 255, 255, 0.35)";
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                if (rule.posture === "horizontal" || rule.posture === "floor") {
-                  const avgY =
-                    visibleChain.reduce((sum, pt) => sum + pt.y, 0) / visibleChain.length;
-                  ctx.moveTo(visibleChain[0].x * vw, avgY * vh);
-                  ctx.lineTo(visibleChain[visibleChain.length - 1].x * vw, avgY * vh);
-                } else {
-                  const anchorX = visibleChain[visibleChain.length - 1].x;
-                  ctx.moveTo(anchorX * vw, visibleChain[0].y * vh);
-                  ctx.lineTo(anchorX * vw, visibleChain[visibleChain.length - 1].y * vh);
-                }
-                ctx.stroke();
-                ctx.restore();
-              }
-
-              // Solid alignment line connecting posture landmarks (Red = incorrect, Green = correct)
-              ctx.strokeStyle = alignColor;
-              ctx.fillStyle = alignColor;
-              ctx.shadowColor = isAligned
-                ? "rgba(34, 197, 94, 0.55)"
-                : "rgba(239, 68, 68, 0.55)";
-              ctx.shadowBlur = 10;
+              ctx.strokeStyle = skeletonColor;
+              ctx.fillStyle = skeletonColor;
+              ctx.shadowColor = "rgba(34, 211, 238, 0.45)";
+              ctx.shadowBlur = 8;
               ctx.lineWidth = 4.5;
 
-              if (visibleChain.length >= 2) {
-                ctx.beginPath();
-                ctx.moveTo(visibleChain[0].x * vw, visibleChain[0].y * vh);
-                for (let idx = 1; idx < visibleChain.length; idx++) {
-                  ctx.lineTo(visibleChain[idx].x * vw, visibleChain[idx].y * vh);
+              for (const [i, j] of SKELETON_CONNECTIONS) {
+                const p1 = lm[i];
+                const p2 = lm[j];
+                if ((p1.visibility ?? 0.7) > 0.35 && (p2.visibility ?? 0.7) > 0.35) {
+                  ctx.beginPath();
+                  ctx.moveTo(p1.x * vw, p1.y * vh);
+                  ctx.lineTo(p2.x * vw, p2.y * vh);
+                  ctx.stroke();
                 }
-                ctx.stroke();
               }
 
-              // Prominent alignment joint dots
-              for (const pt of visibleChain) {
+              // Slightly thicker tracked chain in the same unified color
+              ctx.lineWidth = 5;
+              ctx.beginPath();
+              ctx.moveTo(a.x * vw, a.y * vh);
+              ctx.lineTo(b.x * vw, b.y * vh);
+              ctx.lineTo(c.x * vw, c.y * vh);
+              ctx.stroke();
+
+              // Draw clean single-color joint nodes across body
+              for (const idx of [11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28]) {
+                const pt = lm[idx];
+                if ((pt.visibility ?? 0.7) > 0.35) {
+                  ctx.beginPath();
+                  ctx.arc(pt.x * vw, pt.y * vh, 4.5, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+              }
+
+              for (const pt of [a, b, c]) {
                 ctx.beginPath();
-                ctx.arc(pt.x * vw, pt.y * vh, 6.5, 0, Math.PI * 2);
+                ctx.arc(pt.x * vw, pt.y * vh, 6, 0, Math.PI * 2);
                 ctx.fill();
               }
               ctx.restore();
