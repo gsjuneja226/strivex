@@ -2,16 +2,21 @@
 import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import {
-  Clock,
-  Flame,
   Play,
   ChevronRight,
   Printer,
   Share2,
   Check,
+  Lock,
 } from "lucide-react";
 import { MODULES, Module } from "@/lib/modules";
-import { loadProfile, saveProfile } from "@/lib/storage";
+import {
+  loadProfile,
+  saveProfile,
+  getBiometricLockStatus,
+  recordBiometricUpdate,
+  BiometricLockStatus,
+} from "@/lib/storage";
 
 type Units = { height: "cm" | "ft"; weight: "kg" | "lbs" };
 type EquipPref = "without" | "with" | "mixed";
@@ -166,12 +171,20 @@ export default function SchedulerPage() {
   const [units, setUnits] = useState<Units>({ height: "cm", weight: "kg" });
   const [height, setHeight] = useState("178");
   const [weight, setWeight] = useState("75");
+  const [heightDraft, setHeightDraft] = useState("178");
+  const [weightDraft, setWeightDraft] = useState("75");
+  const [biometricLock, setBiometricLock] = useState<BiometricLockStatus>({
+    canUpdate: true,
+    lastUpdatedAt: null,
+    nextAllowedDate: null,
+    daysRemaining: 0,
+  });
+  const [biometricMsg, setBiometricMsg] = useState<string | null>(null);
   const [age, setAge] = useState("26");
   const [sex, setSex] = useState<"male" | "female">("male");
   const [goal, setGoal] = useState("hypertrophy");
   const [activityIdx, setActivityIdx] = useState(1);
   const [equipPref, setEquipPref] = useState<EquipPref>("mixed");
-  const [selectedDayTab, setSelectedDayTab] = useState("Mon");
   const [mobileSection, setMobileSection] = useState<"inputs" | "plan">("inputs");
   const [hydrated, setHydrated] = useState(false);
   const [coachPrompt, setCoachPrompt] = useState("");
@@ -229,12 +242,15 @@ export default function SchedulerPage() {
       setUnits(saved.units);
       setHeight(saved.height);
       setWeight(saved.weight);
+      setHeightDraft(saved.height);
+      setWeightDraft(saved.weight);
       setAge(saved.age);
       setSex(saved.sex);
       setGoal(saved.goal);
       setActivityIdx(saved.activityIdx);
       setEquipPref(saved.equipPref);
     }
+    setBiometricLock(getBiometricLockStatus());
     setHydrated(true);
   }, []);
 
@@ -292,9 +308,6 @@ export default function SchedulerPage() {
       weeklyMins,
     };
   }, [height, weight, age, sex, units, goal, activityIdx, equipPref]);
-
-  const activeDayPlan =
-    calculations.schedule.find((d) => d.day === selectedDayTab) ?? calculations.schedule[0];
 
   useEffect(() => {
     if (!hydrated) return;
@@ -383,11 +396,11 @@ export default function SchedulerPage() {
               <span>Print</span>
             </button>
             <Link
-              href={`/modules/${activeDayPlan.slug}`}
+              href={`/modules/${calculations.schedule[0].slug}`}
               className="px-5 py-2 rounded-full bg-navy text-white text-[11px] font-bold uppercase tracking-wider hover:bg-navy-light transition-colors flex items-center gap-1.5 shadow-sm"
             >
               <Play size={12} fill="white" />
-              <span>Start {activeDayPlan.day}</span>
+              <span>Start {calculations.schedule[0].day}</span>
             </Link>
           </div>
         </div>
@@ -525,19 +538,22 @@ export default function SchedulerPage() {
                 <div className="flex items-center justify-between text-[11px] font-bold text-slate-600">
                   <span>Height</span>
                   <button
+                    type="button"
+                    disabled={!biometricLock.canUpdate}
                     onClick={() =>
                       setUnits((u) => ({ ...u, height: u.height === "cm" ? "ft" : "cm" }))
                     }
-                    className="text-[10px] font-mono text-navy underline font-bold"
+                    className="text-[10px] font-mono text-navy underline font-bold disabled:opacity-50"
                   >
                     {units.height}
                   </button>
                 </div>
                 <input
                   type="number"
-                  value={height}
-                  onChange={(e) => setHeight(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm font-black text-navy focus:outline-none focus:border-navy"
+                  value={heightDraft}
+                  disabled={!biometricLock.canUpdate}
+                  onChange={(e) => setHeightDraft(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm font-black text-navy focus:outline-none focus:border-navy disabled:opacity-60 disabled:cursor-not-allowed"
                 />
               </div>
 
@@ -545,19 +561,22 @@ export default function SchedulerPage() {
                 <div className="flex items-center justify-between text-[11px] font-bold text-slate-600">
                   <span>Weight</span>
                   <button
+                    type="button"
+                    disabled={!biometricLock.canUpdate}
                     onClick={() =>
                       setUnits((u) => ({ ...u, weight: u.weight === "kg" ? "lbs" : "kg" }))
                     }
-                    className="text-[10px] font-mono text-navy underline font-bold"
+                    className="text-[10px] font-mono text-navy underline font-bold disabled:opacity-50"
                   >
                     {units.weight}
                   </button>
                 </div>
                 <input
                   type="number"
-                  value={weight}
-                  onChange={(e) => setWeight(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm font-black text-navy focus:outline-none focus:border-navy"
+                  value={weightDraft}
+                  disabled={!biometricLock.canUpdate}
+                  onChange={(e) => setWeightDraft(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm font-black text-navy focus:outline-none focus:border-navy disabled:opacity-60 disabled:cursor-not-allowed"
                 />
               </div>
 
@@ -588,6 +607,51 @@ export default function SchedulerPage() {
                 </div>
               </div>
             </div>
+
+            {/* 3-Month Biometrics Lock Controls */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div className="flex items-center gap-2 text-[11px] text-slate-600">
+                <Lock
+                  size={13}
+                  className={biometricLock.canUpdate ? "text-slate-400 flex-shrink-0" : "text-coral-dark flex-shrink-0"}
+                />
+                <span>
+                  {biometricLock.canUpdate
+                    ? "Height & weight can be updated once every 3 months (90 days)."
+                    : `Height & weight locked for ${biometricLock.daysRemaining}d (next change: ${biometricLock.nextAllowedDate}).`}
+                </span>
+              </div>
+              <button
+                type="button"
+                disabled={!biometricLock.canUpdate}
+                onClick={() => {
+                  if (!biometricLock.canUpdate) return;
+                  const hNum = parseFloat(heightDraft);
+                  const wNum = parseFloat(weightDraft);
+                  const hCm = units.height === "cm" ? hNum : hNum * 30.48;
+                  const wKg = units.weight === "kg" ? wNum : wNum * 0.4536;
+                  if (isNaN(hCm) || hCm < 100 || hCm > 250 || isNaN(wKg) || wKg < 25 || wKg > 300) {
+                    setBiometricMsg("Enter a valid height (100–250 cm) and weight (25–300 kg).");
+                    return;
+                  }
+                  setHeight(heightDraft);
+                  setWeight(weightDraft);
+                  const nextLock = recordBiometricUpdate();
+                  setBiometricLock(nextLock);
+                  setBiometricMsg(
+                    `Saved! Next height & weight update allowed on ${nextLock.nextAllowedDate}.`
+                  );
+                }}
+                className="px-4 py-1.5 rounded-full bg-navy text-white text-[10px] font-bold uppercase tracking-wider hover:bg-coral transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex-shrink-0"
+              >
+                {biometricLock.canUpdate ? "Save Height & Weight" : "Locked (3 Months)"}
+              </button>
+            </div>
+            {biometricMsg && (
+              <div className="text-[11px] font-semibold text-coral-dark px-1">
+                {biometricMsg}
+              </div>
+            )}
 
             {/* Equipment Preference */}
             <div className="space-y-1.5">
@@ -746,136 +810,6 @@ export default function SchedulerPage() {
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* BOTTOM SECTION: PERSONALIZED 7-DAY SPLIT */}
-        <div
-          className={`bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-7 space-y-4 sm:space-y-6 shadow-sm ${
-            mobileSection === "plan" ? "block" : "hidden lg:block"
-          }`}
-        >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3 sm:pb-4">
-            <div>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                Tailored to Your Input &bull; {ACTIVITY_LEVELS[activityIdx].label}
-              </span>
-              <h2 className="text-lg sm:text-2xl font-black uppercase tracking-tight text-navy">
-                Your Weekly Training Split
-              </h2>
-            </div>
-
-            {/* Day Selector Pills */}
-            <div className="flex flex-wrap items-center gap-1.5 pb-1">
-              {calculations.schedule.map((item) => (
-                <button
-                  key={item.day}
-                  onClick={() => setSelectedDayTab(item.day)}
-                  className={`flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                    selectedDayTab === item.day
-                      ? "bg-navy text-white shadow-sm"
-                      : item.isRest
-                      ? "bg-slate-100 text-slate-400"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                  }`}
-                >
-                  {item.day}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Desktop 7-Day Grid (hidden on mobile to prevent excessive vertical scroll) */}
-          <div className="hidden lg:grid grid-cols-7 gap-3">
-            {calculations.schedule.map((slot) => {
-              const isSelected = slot.day === selectedDayTab;
-              return (
-                <div
-                  key={slot.day}
-                  onClick={() => setSelectedDayTab(slot.day)}
-                  className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-3 ${
-                    isSelected
-                      ? "border-navy ring-2 ring-navy/10 bg-navy/5 shadow-sm"
-                      : slot.isRest
-                      ? "border-slate-200 bg-slate-50/70 opacity-85 hover:opacity-100"
-                      : "border-slate-200 bg-white hover:border-slate-300"
-                  }`}
-                >
-                  <div className="space-y-1">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-black uppercase text-navy font-mono">
-                        {slot.day}
-                      </span>
-                      <span
-                        className={`text-[9px] font-bold uppercase px-1.5 py-0.5 rounded ${
-                          slot.isRest
-                            ? "bg-slate-200 text-slate-500"
-                            : "bg-coral/15 text-coral-dark"
-                        }`}
-                      >
-                        {slot.isRest ? "Recovery" : slot.category}
-                      </span>
-                    </div>
-                    <h3 className="text-xs font-black text-navy leading-snug line-clamp-2">
-                      {slot.moduleTitle}
-                    </h3>
-                    <p className="text-[10px] text-slate-500 line-clamp-2">{slot.focus}</p>
-                  </div>
-
-                  <div className="pt-2 border-t border-slate-100 space-y-2">
-                    <div className="flex items-center justify-between text-[10px] font-mono text-slate-500">
-                      <span className="flex items-center gap-1">
-                        <Clock size={10} />
-                        {slot.duration}
-                      </span>
-                      <span className="flex items-center gap-1 text-coral font-bold">
-                        <Flame size={10} />
-                        {slot.calories}
-                      </span>
-                    </div>
-
-                    <Link
-                      href={`/modules/${slot.slug}`}
-                      className={`w-full py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1 transition-colors ${
-                        slot.isRest
-                          ? "bg-slate-200 text-navy hover:bg-slate-300"
-                          : "bg-navy text-white hover:bg-navy-light"
-                      }`}
-                    >
-                      <Play size={9} fill="currentColor" />
-                      <span>{slot.isRest ? "Yoga Flow" : "Start"}</span>
-                    </Link>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Active Day Detail Card (always visible on mobile & desktop) */}
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                <span>{activeDayPlan.name}</span>
-                <span>&bull;</span>
-                <span className="text-coral">{activeDayPlan.category}</span>
-                <span>&bull;</span>
-                <span>{activeDayPlan.level}</span>
-              </div>
-              <div className="text-base sm:text-lg font-black uppercase text-navy">
-                {activeDayPlan.moduleTitle}
-              </div>
-              <p className="text-xs text-slate-600 max-w-xl">
-                {activeDayPlan.focus} &bull; {activeDayPlan.duration} &bull; {activeDayPlan.calories} kcal &bull; {activeDayPlan.equipment}
-              </p>
-            </div>
-
-            <Link
-              href={`/modules/${activeDayPlan.slug}`}
-              className="px-6 py-3 rounded-full bg-navy text-white text-xs font-bold uppercase tracking-wider hover:bg-navy-light text-center transition-colors flex items-center justify-center gap-2 shadow-sm flex-shrink-0"
-            >
-              <Play size={13} fill="white" />
-              <span>Launch {activeDayPlan.name}</span>
-            </Link>
           </div>
         </div>
       </div>

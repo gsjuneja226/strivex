@@ -16,8 +16,9 @@ import {
   saveUnitSystem,
   kgToLbs,
   lbsToKg,
-  exportAllUserData,
-  importAllUserData,
+  getBiometricLockStatus,
+  recordBiometricUpdate,
+  BiometricLockStatus,
   computeStreak,
   restoreStreakDay,
   loadStreakRestores,
@@ -50,8 +51,7 @@ import {
   Settings,
   Mail,
   RotateCcw,
-  Download,
-  Upload,
+  Lock,
 } from "lucide-react";
 
 /* 7-Day calendar for Mobile & Desktop */
@@ -192,6 +192,12 @@ export default function DashboardPage() {
   const [unreadMessages, setUnreadMessages] = useState(2);
   const [unreadAlerts, setUnreadAlerts] = useState(3);
   const [hydrated, setHydrated] = useState(false);
+  const [biometricLock, setBiometricLock] = useState<BiometricLockStatus>({
+    canUpdate: true,
+    lastUpdatedAt: null,
+    nextAllowedDate: null,
+    daysRemaining: 0,
+  });
   const [streakInfo, setStreakInfo] = useState<StreakSummary>({
     streak: 0,
     brokenDate: null,
@@ -221,6 +227,7 @@ export default function DashboardPage() {
     const initialKg = wLogs.length > 0 ? wLogs[wLogs.length - 1].weightKg : parseFloat(p?.weight || "75");
     setWeightInput(String(u === "imperial" ? kgToLbs(initialKg) : initialKg));
     setChecklist(loadDailyChecklist());
+    setBiometricLock(getBiometricLockStatus());
     setStreakInfo(computeStreak(h.dailyActivity || {}, loadStreakRestores()));
     setHydrated(true);
   }, []);
@@ -1156,13 +1163,22 @@ export default function DashboardPage() {
                   type="number"
                   step="0.1"
                   value={weightInput}
+                  disabled={!biometricLock.canUpdate}
                   onChange={(e) => setWeightInput(e.target.value)}
-                  className="w-full px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold text-navy focus:outline-none focus:border-navy"
+                  className="w-full px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold text-navy focus:outline-none focus:border-navy disabled:opacity-60 disabled:cursor-not-allowed"
                   aria-label={`Today's weight in ${unitSystem === "imperial" ? "lbs" : "kg"}`}
                 />
                 <button
                   type="button"
+                  disabled={!biometricLock.canUpdate}
                   onClick={() => {
+                    if (!biometricLock.canUpdate) {
+                      showToast(
+                        "error",
+                        `Weight & height can only be changed once every 3 months (${biometricLock.daysRemaining} days left).`
+                      );
+                      return;
+                    }
                     const raw = parseFloat(weightInput);
                     const valKg = unitSystem === "imperial" ? lbsToKg(raw) : raw;
                     if (isNaN(valKg) || valKg < 25 || valKg > 300) {
@@ -1175,15 +1191,24 @@ export default function DashboardPage() {
                       return;
                     }
                     setWeightLogs(logDailyWeight(valKg));
+                    setBiometricLock(recordBiometricUpdate());
                     showToast(
                       "success",
-                      `Logged today's weight: ${raw} ${unitSystem === "imperial" ? "lbs" : "kg"}!`
+                      `Updated weight to ${raw} ${unitSystem === "imperial" ? "lbs" : "kg"}. Next weight/height change in 3 months.`
                     );
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-navy text-white text-[10px] font-bold uppercase tracking-wider hover:bg-coral transition-colors flex-shrink-0"
+                  className="px-2.5 py-1 rounded-lg bg-navy text-white text-[10px] font-bold uppercase tracking-wider hover:bg-coral transition-colors flex-shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  Log
+                  {biometricLock.canUpdate ? "Save" : "Locked"}
                 </button>
+              </div>
+              <div className="text-[10px] text-slate-500 flex items-center gap-1">
+                <Lock size={10} className={biometricLock.canUpdate ? "text-slate-400" : "text-coral-dark"} />
+                <span>
+                  {biometricLock.canUpdate
+                    ? "Editable once every 3 months (90 days)."
+                    : `Locked for ${biometricLock.daysRemaining}d (next: ${biometricLock.nextAllowedDate})`}
+                </span>
               </div>
             </div>
 
@@ -1242,74 +1267,6 @@ export default function DashboardPage() {
 
           <div className="pt-2">
             <AnalyticsPanel history={history} />
-          </div>
-
-          {/* 1-Click Backup & Restore User Data */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h3 className="text-xs sm:text-sm font-black uppercase tracking-tight text-navy">
-                Backup &amp; Restore Progress
-              </h3>
-              <p className="text-[11px] text-slate-500">
-                Save a local JSON copy of your schedule, PRs, weights, and grocery list or move it to another device.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => {
-                  const json = exportAllUserData();
-                  const blob = new Blob([json], { type: "application/json" });
-                  const url = URL.createObjectURL(blob);
-                  const a = document.createElement("a");
-                  a.href = url;
-                  a.download = `strivexis-backup-${new Date().toISOString().slice(0, 10)}.json`;
-                  a.click();
-                  URL.revokeObjectURL(url);
-                  showToast("success", "Backup JSON downloaded!");
-                }}
-                className="px-4 py-2 rounded-full bg-navy text-white text-[11px] font-bold uppercase tracking-wider hover:bg-navy-light transition-colors inline-flex items-center gap-1.5"
-              >
-                <Download size={12} />
-                <span>Backup Data</span>
-              </button>
-              <label className="px-4 py-2 rounded-full border border-slate-200 bg-slate-50 text-navy text-[11px] font-bold uppercase tracking-wider hover:border-navy transition-colors inline-flex items-center gap-1.5 cursor-pointer">
-                <Upload size={12} />
-                <span>Restore</span>
-                <input
-                  type="file"
-                  accept="application/json,.json"
-                  className="hidden"
-                  onChange={async (e) => {
-                    const file = e.target.files?.[0];
-                    if (!file) return;
-                    const text = await file.text();
-                    const res = importAllUserData(text);
-                    e.target.value = "";
-                    if (!res.ok) {
-                      showToast("error", res.error || "Invalid backup file.");
-                      return;
-                    }
-                    setProfile(loadProfile());
-                    setNutrition(loadNutrition());
-                    setHistory(loadHistory());
-                    const wLogs = loadWeightLogs();
-                    setWeightLogs(wLogs);
-                    if (wLogs.length > 0) {
-                      setWeightInput(
-                        String(
-                          unitSystem === "imperial"
-                            ? kgToLbs(wLogs[wLogs.length - 1].weightKg)
-                            : wLogs[wLogs.length - 1].weightKg
-                        )
-                      );
-                    }
-                    setChecklist(loadDailyChecklist());
-                    showToast("success", `Restored ${res.count} saved items!`);
-                  }}
-                />
-              </label>
-            </div>
           </div>
         </div>
       </div>

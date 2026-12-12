@@ -549,3 +549,64 @@ export function restoreStreakDay(dateKey: string): {
     summary: computeStreak(loadHistory().dailyActivity, next),
   };
 }
+
+const BIOMETRICS_LAST_UPDATED_KEY = "strivexis_biometrics_last_updated_v1";
+const BIOMETRIC_COOLDOWN_DAYS = 90;
+const BIOMETRIC_COOLDOWN_MS = BIOMETRIC_COOLDOWN_DAYS * 24 * 60 * 60 * 1000;
+
+export interface BiometricLockStatus {
+  canUpdate: boolean;
+  lastUpdatedAt: string | null;
+  nextAllowedDate: string | null;
+  daysRemaining: number;
+}
+
+export function getBiometricLockStatus(): BiometricLockStatus {
+  if (typeof window === "undefined") {
+    return { canUpdate: true, lastUpdatedAt: null, nextAllowedDate: null, daysRemaining: 0 };
+  }
+  try {
+    const raw = localStorage.getItem(BIOMETRICS_LAST_UPDATED_KEY);
+    if (!raw) {
+      return { canUpdate: true, lastUpdatedAt: null, nextAllowedDate: null, daysRemaining: 0 };
+    }
+    const lastMs = Date.parse(raw);
+    if (Number.isNaN(lastMs)) {
+      return { canUpdate: true, lastUpdatedAt: null, nextAllowedDate: null, daysRemaining: 0 };
+    }
+    const nextMs = lastMs + BIOMETRIC_COOLDOWN_MS;
+    const remainingMs = nextMs - Date.now();
+    if (remainingMs <= 0) {
+      return {
+        canUpdate: true,
+        lastUpdatedAt: new Date(lastMs).toISOString(),
+        nextAllowedDate: null,
+        daysRemaining: 0,
+      };
+    }
+    const daysRemaining = Math.ceil(remainingMs / (24 * 60 * 60 * 1000));
+    return {
+      canUpdate: false,
+      lastUpdatedAt: new Date(lastMs).toISOString(),
+      nextAllowedDate: new Date(nextMs).toLocaleDateString(undefined, {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      }),
+      daysRemaining,
+    };
+  } catch {
+    return { canUpdate: true, lastUpdatedAt: null, nextAllowedDate: null, daysRemaining: 0 };
+  }
+}
+
+export function recordBiometricUpdate(): BiometricLockStatus {
+  if (typeof window !== "undefined") {
+    try {
+      localStorage.setItem(BIOMETRICS_LAST_UPDATED_KEY, new Date().toISOString());
+    } catch {
+      // ignore
+    }
+  }
+  return getBiometricLockStatus();
+}
