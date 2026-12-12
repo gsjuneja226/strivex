@@ -621,7 +621,10 @@ export default function NutritionPage() {
                   <button
                     key={g.id}
                     type="button"
-                    onClick={() => setNutritionGoal(g.id)}
+                    onClick={() => {
+                      setPortionOverrides({});
+                      setNutritionGoal(g.id);
+                    }}
                     className={`px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-all ${
                       nutritionGoal === g.id
                         ? "bg-coral text-white shadow-sm"
@@ -647,7 +650,10 @@ export default function NutritionPage() {
               <select
                 id="ethnicity-select"
                 value={ethnicity}
-                onChange={(e) => setEthnicity(e.target.value as EthnicityId)}
+                onChange={(e) => {
+                  setPortionOverrides({});
+                  setEthnicity(e.target.value as EthnicityId);
+                }}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-bold text-navy focus:outline-none focus:border-navy cursor-pointer"
               >
                 {ETHNICITIES.map((eth) => (

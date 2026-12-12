@@ -544,10 +544,10 @@ export function generateEthnicNutritionPlan(params: {
 }) {
   const { ethnicity, dietStyle, goal, baseTargets } = params;
 
-  const calDelta = goal === "fat_loss" ? -350 : goal === "muscle_gain" ? 300 : 0;
+  const calDelta = goal === "fat_loss" ? -400 : goal === "muscle_gain" ? 400 : 0;
   const targetCalories = Math.max(1400, baseTargets.calories + calDelta);
   const targetProtein = Math.round(
-    baseTargets.protein * (goal === "muscle_gain" ? 1.08 : goal === "fat_loss" ? 1.05 : 1)
+    baseTargets.protein * (goal === "muscle_gain" ? 1.12 : goal === "fat_loss" ? 1.05 : 1)
   );
   const targetFat = Math.round((targetCalories * 0.25) / 9);
   const targetCarbs = Math.max(
@@ -566,26 +566,41 @@ export function generateEthnicNutritionPlan(params: {
     const fallback = ETHNIC_MEALS.filter(
       (m) => m.ethnicity === ethnicity && m.category === cat
     );
-    // Prefer non-veg option for "all" when available on Lunch/Dinner for higher protein density
-    if (dietStyle === "all" && pool.length > 1) {
-      return pool.find((m) => !m.isVeg) ?? pool[0];
+    const candidates = pool.length > 0 ? pool : fallback;
+
+    if (candidates.length > 1) {
+      const sorted = [...candidates].sort((a, b) => a.calories - b.calories);
+      if (goal === "fat_loss") return sorted[0];
+      if (goal === "muscle_gain") return sorted[sorted.length - 1];
+      return dietStyle === "all" ? candidates.find((m) => !m.isVeg) ?? candidates[0] : candidates[0];
     }
-    return pool[0] ?? fallback[0];
+    return candidates[0];
   });
 
   const rawCalories = picked.reduce((sum, m) => sum + m.calories, 0);
   const rawRatio = rawCalories > 0 ? targetCalories / rawCalories : 1;
-  // Snap portion multiplier to realistic 0.25x steps between 0.75x and 1.75x
-  const portionMultiplier = Math.min(1.75, Math.max(0.75, Math.round(rawRatio * 4) / 4));
+  // Snap portion multiplier to fine 0.05x steps so Fat Loss, Maintain, and Bulk always differ clearly
+  const portionMultiplier = Number(
+    Math.min(2.0, Math.max(0.7, Math.round(rawRatio * 20) / 20)).toFixed(2)
+  );
 
-  const planMeals: ScaledPlanMeal[] = picked.map((m) => ({
-    ...m,
-    portionMultiplier,
-    scaledCalories: Math.round(m.calories * portionMultiplier),
-    scaledProtein: Math.round(m.protein * portionMultiplier),
-    scaledCarbs: Math.round(m.carbs * portionMultiplier),
-    scaledFat: Math.round(m.fat * portionMultiplier),
-  }));
+  const planMeals: ScaledPlanMeal[] = picked.map((m) => {
+    // Give carbs/protein an extra lean-bulk or cut adjustment per goal
+    const mealMult =
+      goal === "muscle_gain" && (m.category === "Lunch" || m.category === "Dinner")
+        ? Number((portionMultiplier + 0.1).toFixed(2))
+        : goal === "fat_loss" && m.category === "Snack"
+        ? Number(Math.max(0.65, portionMultiplier - 0.1).toFixed(2))
+        : portionMultiplier;
+    return {
+      ...m,
+      portionMultiplier: mealMult,
+      scaledCalories: Math.round(m.calories * mealMult),
+      scaledProtein: Math.round(m.protein * mealMult),
+      scaledCarbs: Math.round(m.carbs * mealMult),
+      scaledFat: Math.round(m.fat * mealMult),
+    };
+  });
 
   const totals: MacroTargets = {
     calories: planMeals.reduce((s, m) => s + m.scaledCalories, 0),
