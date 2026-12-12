@@ -1,20 +1,14 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Link from "next/link";
 import {
   Play,
   ArrowRight,
   Clock,
   Flame,
-  Heart,
-  Dumbbell,
-  Wind,
-  Apple,
-  Activity,
 } from "lucide-react";
 import { MODULES } from "@/lib/modules";
 import { AnatomyMap } from "@/components/AnatomyMap";
-import { loadFavorites } from "@/lib/storage";
 
 // Curated 3 featured protocols across categories for the homepage preview
 const FEATURED_MODULE_SLUGS = [
@@ -24,15 +18,8 @@ const FEATURED_MODULE_SLUGS = [
 ];
 
 export default function HomePage() {
-  const [favoriteSlugs, setFavoriteSlugs] = useState<string[]>([]);
-
-  useEffect(() => {
-    setFavoriteSlugs(loadFavorites());
-  }, []);
-
   const featuredModules = MODULES.filter((m) => FEATURED_MODULE_SLUGS.includes(m.slug));
   const displayModules = (featuredModules.length >= 3 ? featuredModules : MODULES).slice(0, 3);
-  const savedFavoriteModules = MODULES.filter((m) => favoriteSlugs.includes(m.slug)).slice(0, 3);
 
   return (
     <div className="pt-14 sm:pt-16 bg-white text-navy min-h-screen pb-8 sm:pb-16">
@@ -85,7 +72,7 @@ export default function HomePage() {
 
             {/* Description */}
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-md pt-0.5">
-              {MODULES.length} guided home and gym workouts with live timers, voice coaching, AI Camera rep counting, and everyday meal tracking.
+              34 structured calisthenics and strength protocols with live cadence timers, hands-free voice coaching, and adaptive weekly splits.
             </p>
 
             {/* Primary CTA Buttons */}
@@ -122,73 +109,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* =====================================================
-          1.2 QUICK-ACCESS EVERYDAY HUB (4 CLEAR DESTINATIONS)
-         ===================================================== */}
-      <section className="py-6 sm:py-8 bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <Link
-            href="/modules"
-            className="group p-4 rounded-2xl border border-slate-200 bg-slate-50/70 hover:border-navy hover:bg-white transition-all flex items-center gap-3"
-          >
-            <div className="w-10 h-10 rounded-xl bg-navy text-white flex items-center justify-center shrink-0">
-              <Dumbbell size={18} />
-            </div>
-            <div className="min-w-0">
-              <div className="text-xs font-black uppercase text-navy group-hover:text-coral-dark transition-colors">
-                Workouts
-              </div>
-              <div className="text-[11px] text-slate-500 truncate">{MODULES.length} guided routines</div>
-            </div>
-          </Link>
-
-          <Link
-            href="/yoga"
-            className="group p-4 rounded-2xl border border-slate-200 bg-slate-50/70 hover:border-navy hover:bg-white transition-all flex items-center gap-3"
-          >
-            <div className="w-10 h-10 rounded-xl bg-coral/15 text-coral-dark flex items-center justify-center shrink-0">
-              <Wind size={18} />
-            </div>
-            <div className="min-w-0">
-              <div className="text-xs font-black uppercase text-navy group-hover:text-coral-dark transition-colors">
-                Yoga &amp; Breath
-              </div>
-              <div className="text-[11px] text-slate-500 truncate">Stretch &amp; calm focus</div>
-            </div>
-          </Link>
-
-          <Link
-            href="/nutrition"
-            className="group p-4 rounded-2xl border border-slate-200 bg-slate-50/70 hover:border-navy hover:bg-white transition-all flex items-center gap-3"
-          >
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-700 flex items-center justify-center shrink-0">
-              <Apple size={18} />
-            </div>
-            <div className="min-w-0">
-              <div className="text-xs font-black uppercase text-navy group-hover:text-coral-dark transition-colors">
-                Food &amp; Fridge
-              </div>
-              <div className="text-[11px] text-slate-500 truncate">Meals &amp; grocery list</div>
-            </div>
-          </Link>
-
-          <Link
-            href="/dashboard"
-            className="group p-4 rounded-2xl border border-slate-200 bg-slate-50/70 hover:border-navy hover:bg-white transition-all flex items-center gap-3"
-          >
-            <div className="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-700 flex items-center justify-center shrink-0">
-              <Activity size={18} />
-            </div>
-            <div className="min-w-0">
-              <div className="text-xs font-black uppercase text-navy group-hover:text-coral-dark transition-colors">
-                My Progress
-              </div>
-              <div className="text-[11px] text-slate-500 truncate">Streaks, weight &amp; PRs</div>
-            </div>
-          </Link>
-        </div>
-      </section>
-
       {/* 
         ==================================================
         2. FEATURED TRAINING PROTOCOLS (3 CURATED ON HOME)
@@ -196,40 +116,6 @@ export default function HomePage() {
       */}
       <section className="py-10 sm:py-16 lg:py-20 bg-slate-50 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {savedFavoriteModules.length > 0 && (
-            <div className="mb-8 bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-black uppercase tracking-wider text-navy inline-flex items-center gap-1.5">
-                  <Heart size={13} className="text-coral" fill="currentColor" />
-                  Your Saved Favorites
-                </span>
-                <Link
-                  href="/modules"
-                  className="text-[11px] font-bold uppercase tracking-wider text-coral-dark hover:underline"
-                >
-                  Manage Favorites &rarr;
-                </Link>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                {savedFavoriteModules.map((fav) => (
-                  <Link
-                    key={fav.slug}
-                    href={`/modules/${fav.slug}`}
-                    className="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 hover:bg-navy hover:text-white border border-slate-200 transition-colors group"
-                  >
-                    <div className="min-w-0">
-                      <div className="text-xs font-black uppercase truncate">{fav.title}</div>
-                      <div className="text-[10px] opacity-70">
-                        {fav.durationMins} min &bull; {fav.category}
-                      </div>
-                    </div>
-                    <Play size={13} className="text-coral shrink-0" fill="currentColor" />
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
-
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-10">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
@@ -237,7 +123,7 @@ export default function HomePage() {
                   Curated Disciplines
                 </span>
                 <span className="px-2 py-0.5 rounded-full bg-navy/5 text-navy text-[10px] font-mono font-bold">
-                  {MODULES.length} Workouts Available
+                  34 Modules Available
                 </span>
               </div>
               <h2 className="text-2xl sm:text-4xl font-bold uppercase tracking-tight text-navy">
@@ -245,7 +131,7 @@ export default function HomePage() {
                 Training Protocols
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 max-w-lg">
-                Step-by-step exercises with live form visuals, work-rest countdown timers, AI Camera tracking, and voice cues.
+                10 movements per module with live SVG cadence animations, work-rest countdown timers, and automated voice cues.
               </p>
             </div>
 
@@ -372,9 +258,9 @@ export default function HomePage() {
               <div className="w-10 h-10 rounded-2xl bg-navy text-white flex items-center justify-center font-black text-sm">
                 01
               </div>
-              <h3 className="text-sm font-black uppercase text-navy">Guided Timers</h3>
+              <h3 className="text-sm font-black uppercase text-navy">Timed Cadence</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Every exercise includes clear work &amp; rest timers, audio chimes, and easy Make Easier / Swap options.
+                Every drill incorporates exact work & rest timers calibrated for optimal muscular mechanical tension.
               </p>
             </div>
 
@@ -382,9 +268,9 @@ export default function HomePage() {
               <div className="w-10 h-10 rounded-2xl bg-coral text-white flex items-center justify-center font-black text-sm">
                 02
               </div>
-              <h3 className="text-sm font-black uppercase text-navy">Voice Coaching</h3>
+              <h3 className="text-sm font-black uppercase text-navy">Voice Guidance</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Clear spoken cues call out each exercise, posture tip, and rest countdown so you can train hands-free.
+                Hands-free voice coaching via Web Speech API delivers real-time set cues and rest intervals directly to you.
               </p>
             </div>
 
@@ -392,9 +278,9 @@ export default function HomePage() {
               <div className="w-10 h-10 rounded-2xl bg-navy text-white flex items-center justify-center font-black text-sm">
                 03
               </div>
-              <h3 className="text-sm font-black uppercase text-navy">Home or Gym</h3>
+              <h3 className="text-sm font-black uppercase text-navy">Zero Barrier</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Train anywhere with zero-equipment bodyweight routines or dumbbell and gym workouts.
+                Bodyweight calisthenics protocols require zero gym equipment, while weighted modules utilize simple dumbbells.
               </p>
             </div>
 
@@ -402,9 +288,9 @@ export default function HomePage() {
               <div className="w-10 h-10 rounded-2xl bg-coral text-white flex items-center justify-center font-black text-sm">
                 04
               </div>
-              <h3 className="text-sm font-black uppercase text-navy">AI Camera Form Check</h3>
+              <h3 className="text-sm font-black uppercase text-navy">Physiological Science</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Private in-browser camera tracking counts reps accurately and keeps your workout timer synced to your posture.
+                Custom periodization splits and macronutrient distribution dynamically calibrated to Mifflin-St Jeor metrics.
               </p>
             </div>
           </div>
