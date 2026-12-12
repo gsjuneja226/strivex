@@ -68,8 +68,8 @@ export function SiteTourModal({
 
   const measureTarget = useCallback(() => {
     if (typeof window === "undefined" || !open) return;
-    const el = document.querySelector(step.selector) as HTMLElement | null;
-    if (el) {
+    const candidates = Array.from(document.querySelectorAll(step.selector)) as HTMLElement[];
+    for (const el of candidates) {
       const r = el.getBoundingClientRect();
       if (r.width > 0 && r.height > 0) {
         setTargetRect({
@@ -97,13 +97,23 @@ export function SiteTourModal({
 
   if (!open) return null;
 
-  // Position Loom-style dark card cleanly below the highlighted nav item (or centered on mobile)
+  // Position Loom-style dark card below top targets (desktop) or above bottom targets (mobile)
+  const isBottomTarget =
+    typeof window !== "undefined" && targetRect ? targetRect.top > window.innerHeight * 0.5 : false;
+
   const cardStyle: React.CSSProperties = targetRect
-    ? {
-        position: "fixed",
-        top: Math.min(window.innerHeight - 250, targetRect.top + targetRect.height + 20),
-        left: Math.min(Math.max(16, targetRect.left - 40), window.innerWidth - 396),
-      }
+    ? isBottomTarget
+      ? {
+          position: "fixed",
+          bottom: Math.max(88, window.innerHeight - targetRect.top + 16),
+          left: "50%",
+          transform: "translateX(-50%)",
+        }
+      : {
+          position: "fixed",
+          top: Math.min(window.innerHeight - 250, targetRect.top + targetRect.height + 20),
+          left: Math.min(Math.max(16, targetRect.left - 40), window.innerWidth - 396),
+        }
     : {
         position: "fixed",
         bottom: "96px",
