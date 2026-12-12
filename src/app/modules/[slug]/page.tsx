@@ -35,8 +35,6 @@ import {
   Dumbbell,
   FastForward,
   Camera,
-  Mic,
-  MicOff,
   Trophy,
   Share2,
   Download,
@@ -349,8 +347,6 @@ export default function ModulePlayerPage() {
   const [isFinished, setIsFinished] = useState(false);
   const [viewMode, setViewMode] = useState<"diagram" | "photo" | "camera">("photo");
   const [easyMode, setEasyMode] = useState(false);
-  const [voiceCmdActive, setVoiceCmdActive] = useState(false);
-  const [lastVoiceCmd, setLastVoiceCmd] = useState<string | null>(null);
   const [challengeTarget, setChallengeTarget] = useState<{ name: string; reps: number } | null>(null);
   const [sessionReps, setSessionReps] = useState(0);
   const [copiedChallenge, setCopiedChallenge] = useState(false);
@@ -372,69 +368,6 @@ export default function ModulePlayerPage() {
       }
     }
   }, []);
-
-  // Hands-Free Web Speech Recognition ("Pause", "Resume", "Skip", "Next", "Camera")
-  useEffect(() => {
-    if (!voiceCmdActive || typeof window === "undefined") return;
-    const SpeechRec =
-      (window as unknown as { SpeechRecognition?: new () => unknown; webkitSpeechRecognition?: new () => unknown })
-        .SpeechRecognition ||
-      (window as unknown as { webkitSpeechRecognition?: new () => unknown }).webkitSpeechRecognition;
-
-    if (!SpeechRec) {
-      setLastVoiceCmd("Voice commands unsupported in this browser");
-      setVoiceCmdActive(false);
-      return;
-    }
-
-    const rec = new SpeechRec() as {
-      continuous: boolean;
-      interimResults: boolean;
-      lang: string;
-      onresult: (e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void;
-      onerror: () => void;
-      start: () => void;
-      stop: () => void;
-    };
-    rec.continuous = true;
-    rec.interimResults = false;
-    rec.lang = "en-US";
-
-    rec.onresult = (event) => {
-      const idx = event.results.length - 1;
-      const transcript = event.results[idx]?.[0]?.transcript?.toLowerCase().trim() || "";
-      if (!transcript) return;
-      setLastVoiceCmd(`"${transcript}"`);
-
-      if (/(pause|stop|wait)/.test(transcript)) {
-        setIsPlaying(false);
-      } else if (/(resume|play|start|go)/.test(transcript)) {
-        setIsPlaying(true);
-      } else if (/(skip|next)/.test(transcript)) {
-        handleSkip();
-      } else if (/(camera|form)/.test(transcript)) {
-        setViewMode((v) => (v === "camera" ? "photo" : "camera"));
-      }
-    };
-
-    rec.onerror = () => {
-      setVoiceCmdActive(false);
-    };
-
-    try {
-      rec.start();
-    } catch {
-      // ignore already started
-    }
-
-    return () => {
-      try {
-        rec.stop();
-      } catch {
-        // ignore
-      }
-    };
-  }, [voiceCmdActive, timerMode, currentIndex]);
 
   const getEasyTip = (anim: Exercise["anim"]) => {
     switch (anim) {
@@ -828,16 +761,6 @@ export default function ModulePlayerPage() {
           <div className="max-w-7xl mx-auto pt-2.5 mt-2.5 border-t border-slate-100 flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => setVoiceCmdActive((v) => !v)}
-              className={`px-3 py-1.5 rounded-full border text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 ${
-                voiceCmdActive ? "bg-emerald-500 text-white border-emerald-500" : "border-slate-200 text-navy bg-slate-50"
-              }`}
-            >
-              {voiceCmdActive ? <Mic size={12} /> : <MicOff size={12} />}
-              <span>{voiceCmdActive ? "Listening" : "Voice Cmd"}</span>
-            </button>
-            <button
-              type="button"
               onClick={triggerFlexCard}
               className="px-3 py-1.5 rounded-full border border-slate-200 text-navy bg-slate-50 text-[11px] font-bold uppercase tracking-wider flex items-center gap-1"
             >
@@ -871,35 +794,27 @@ export default function ModulePlayerPage() {
         <div className="lg:col-span-12">
           <MotivationQuoteBanner seed={`${mod.slug}-${currentIndex}`} />
         </div>
-        {(challengeTarget || (voiceCmdActive && lastVoiceCmd)) && (
+        {challengeTarget && (
           <div className="lg:col-span-12 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-navy text-white rounded-2xl px-4 py-3 shadow-sm">
-            {challengeTarget && (
-              <div className="flex-1 space-y-1.5">
-                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider">
-                  <span className="flex items-center gap-1.5 text-coral">
-                    <Trophy size={14} />
-                    Challenge Mode: Beat {challengeTarget.name}&apos;s {challengeTarget.reps} Reps
-                  </span>
-                  <span className="font-mono">
-                    {sessionReps} / {challengeTarget.reps}
-                  </span>
-                </div>
-                <div className="h-1.5 bg-white/15 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-coral transition-all duration-300"
-                    style={{
-                      width: `${Math.min(100, Math.round((sessionReps / challengeTarget.reps) * 100))}%`,
-                    }}
-                  />
-                </div>
+            <div className="flex-1 space-y-1.5">
+              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider">
+                <span className="flex items-center gap-1.5 text-coral">
+                  <Trophy size={14} />
+                  Challenge Mode: Beat {challengeTarget.name}&apos;s {challengeTarget.reps} Reps
+                </span>
+                <span className="font-mono">
+                  {sessionReps} / {challengeTarget.reps}
+                </span>
               </div>
-            )}
-            {voiceCmdActive && (
-              <div className="text-[11px] font-mono text-emerald-300 flex items-center gap-1.5">
-                <Mic size={12} />
-                <span>Say &ldquo;Pause&rdquo;, &ldquo;Resume&rdquo;, &ldquo;Skip&rdquo; {lastVoiceCmd ? `• Heard ${lastVoiceCmd}` : ""}</span>
+              <div className="h-1.5 bg-white/15 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-coral transition-all duration-300"
+                  style={{
+                    width: `${Math.min(100, Math.round((sessionReps / challengeTarget.reps) * 100))}%`,
+                  }}
+                />
               </div>
-            )}
+            </div>
           </div>
         )}
         {/* 

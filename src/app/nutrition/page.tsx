@@ -536,12 +536,6 @@ export default function NutritionPage() {
               {edSafeMode ? "ED Safe Mode: On" : "ED Safe Mode"}
             </button>
             <Link
-              href="/scheduler"
-              className="px-4 sm:px-5 py-2 sm:py-2.5 rounded-full border border-slate-200 bg-white text-navy text-[11px] sm:text-xs font-bold uppercase tracking-wider hover:border-navy transition-colors shadow-sm"
-            >
-              Scheduler Target
-            </Link>
-            <Link
               href="/dashboard"
               className="px-4 sm:px-6 py-2 sm:py-2.5 rounded-full bg-navy text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider hover:bg-navy-light transition-colors shadow-sm"
             >

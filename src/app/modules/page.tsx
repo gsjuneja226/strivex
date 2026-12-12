@@ -83,12 +83,6 @@ export default function ModulesPage() {
             >
               Yoga Flows
             </Link>
-            <Link
-              href="/scheduler"
-              className="px-4 sm:px-6 py-2 sm:py-2.5 rounded-full bg-navy text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider hover:bg-navy-light transition-colors shadow-sm"
-            >
-              Configure Split
-            </Link>
           </div>
         </div>
       </div>

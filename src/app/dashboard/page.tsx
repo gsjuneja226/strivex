@@ -256,75 +256,6 @@ export default function DashboardPage() {
 
   return (
     <div className="pt-14 sm:pt-16 bg-slate-50 text-navy min-h-screen flex pb-24 md:pb-0 overflow-x-clip">
-      {/* 
-        DESKTOP LEFT SIDEBAR RAIL
-        Light, clean white rail with logo & icons matching Image 2
-      */}
-      <aside className="w-16 bg-white border-r border-slate-200 sticky top-16 h-[calc(100vh-64px)] hidden md:flex flex-col items-center justify-between py-6 flex-shrink-0 z-20 shadow-sm">
-        <div className="flex flex-col items-center gap-6">
-          {/* Logo at top */}
-          <Link href="/" className="w-10 h-10 rounded-xl flex items-center justify-center hover:opacity-90 transition-opacity">
-            <Image
-              src="/logo-symbol.png"
-              alt="Logo"
-              width={36}
-              height={36}
-              className="w-8 h-8 object-contain"
-            />
-          </Link>
-
-          {/* Navigation Icons */}
-          <div className="flex flex-col items-center gap-4 pt-2">
-            <Link
-              href="/dashboard"
-              className="p-2.5 rounded-xl bg-navy text-white shadow-sm"
-              title="Dashboard"
-            >
-              <Activity size={18} />
-            </Link>
-            <Link
-              href="/modules"
-              className="p-2.5 rounded-xl text-slate-400 hover:text-navy hover:bg-slate-100 transition-colors"
-              title="Training Modules"
-            >
-              <Dumbbell size={18} />
-            </Link>
-            <Link
-              href="/scheduler"
-              className="p-2.5 rounded-xl text-slate-400 hover:text-navy hover:bg-slate-100 transition-colors"
-              title="Periodization Planner"
-            >
-              <Calendar size={18} />
-            </Link>
-            <Link
-              href="/nutrition"
-              className="p-2.5 rounded-xl text-slate-400 hover:text-navy hover:bg-slate-100 transition-colors"
-              title="Macronutrient Fuel"
-            >
-              <Apple size={18} />
-            </Link>
-          </div>
-        </div>
-
-        <div className="flex flex-col items-center gap-4">
-          <Link
-            href="/dashboard"
-            className="p-2.5 rounded-xl text-slate-400 hover:text-navy hover:bg-slate-100 transition-colors"
-            title="Heart Telemetry"
-          >
-            <Heart size={18} />
-          </Link>
-          <Link
-            href="/scheduler"
-            className="p-2.5 rounded-xl text-slate-400 hover:text-navy hover:bg-slate-100 transition-colors"
-            title="Plan & Profile Settings"
-            aria-label="Plan and Profile Settings"
-          >
-            <Settings size={18} />
-          </Link>
-        </div>
-      </aside>
-
       {/* MAIN DASHBOARD CONTENT */}
       <div className="flex-1 p-3 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto w-full pb-20 md:pb-8">
         {/* 
@@ -457,10 +388,10 @@ export default function DashboardPage() {
                 Load Starter Setup
               </button>
               <Link
-                href="/scheduler"
+                href="/modules"
                 className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider transition-colors"
               >
-                Customize Plan
+                Browse Workouts
               </Link>
             </div>
           </div>

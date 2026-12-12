@@ -51,13 +51,13 @@ export default function NotFound() {
             </div>
           </Link>
           <Link
-            href="/scheduler"
+            href="/nutrition"
             className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 hover:bg-slate-100 transition-colors"
           >
             <Calendar size={16} className="text-coral shrink-0" />
             <div>
-              <div className="text-[11px] font-black uppercase text-navy">Create Plan</div>
-              <div className="text-[10px] text-slate-500">Custom weekly split</div>
+              <div className="text-[11px] font-black uppercase text-navy">Food &amp; Fridge</div>
+              <div className="text-[10px] text-slate-500">Calories &amp; meals</div>
             </div>
           </Link>
         </div>
