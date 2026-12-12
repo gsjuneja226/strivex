@@ -292,6 +292,9 @@ export function CameraFormTracker({
   const holdMsRef = useRef(0);
   const targetHitRef = useRef(false);
   const lastRepTsRef = useRef<number>(0);
+  const peakEnteredTsRef = useRef<number>(0);
+  const startYRef = useRef<number | null>(null);
+  const peakYRef = useRef<number | null>(null);
   const lastFrameTsRef = useRef<number>(0);
   const smoothAngleRef = useRef<number | null>(null);
   const exerciseRef = useRef<Exercise>(exercise);
@@ -324,6 +327,9 @@ export function CameraFormTracker({
     repsRef.current = 0;
     holdMsRef.current = 0;
     targetHitRef.current = false;
+    peakEnteredTsRef.current = 0;
+    startYRef.current = null;
+    peakYRef.current = null;
     smoothAngleRef.current = null;
     setReps(0);
     setHoldSec(0);
@@ -542,18 +548,24 @@ export function CameraFormTracker({
                 [a, b, c] = avgVis(left) >= avgVis(right) ? left : right;
               }
 
-              const minVis = Math.min(a.visibility ?? 0.8, b.visibility ?? 0.8, c.visibility ?? 0.8);
+              const minVis = Math.min(a.visibility ?? 0, b.visibility ?? 0, c.visibility ?? 0);
+              const inFrame = [a, b, c].every(
+                (pt) => pt.x >= 0.02 && pt.x <= 0.98 && pt.y >= 0.02 && pt.y <= 0.98
+              );
               const postureError = checkPosture(lm, rule.posture);
               const targetReps = parseTargetReps(exerciseRef.current);
               const targetHoldSec = Math.max(15, exerciseRef.current.durationSec || 30);
 
-              if (minVis < 0.55) {
+              if (!inFrame || minVis < 0.65) {
                 inPostureMsRef.current = 0;
                 outOfPostureMsRef.current += dt;
                 onPostureChangeRef.current?.(false);
                 if (outOfPostureMsRef.current >= 1200 && isPlayingRef.current && timerModeRef.current === "work") {
                   onAutoPauseRef.current?.();
                 }
+                phaseRef.current = "ready";
+                startYRef.current = null;
+                peakYRef.current = null;
                 setFormGood(false);
                 setAngleDeg(null);
                 setFormCue(
@@ -561,8 +573,8 @@ export function CameraFormTracker({
                     rule.mode === "highknee" ||
                     rule.mode === "bridge_hinge" ||
                     rule.mode === "plank_hold"
-                    ? "Lower body cut off — step back or tilt camera down"
-                    : "Arms out of frame — step back slightly"
+                    ? "Full legs & hips must stay inside frame"
+                    : "Keep full active joints inside camera frame"
                 );
               } else if (postureError) {
                 inPostureMsRef.current = 0;
@@ -572,6 +584,8 @@ export function CameraFormTracker({
                   onAutoPauseRef.current?.();
                 }
                 phaseRef.current = "ready";
+                startYRef.current = null;
+                peakYRef.current = null;
                 setFormGood(false);
                 setAngleDeg(null);
                 setFormCue(postureError);
@@ -644,8 +658,13 @@ export function CameraFormTracker({
                     )
                   );
                   setProgressPct(pct);
+                  const trackY = rule.mode === "bridge_hinge" ? b.y : c.y;
+                  const minTravel = rule.mode === "bridge_hinge" ? 0.045 : 0.08;
+
                   if (smoothed <= rule.downThreshold && phaseRef.current === "ready") {
                     phaseRef.current = "peak";
+                    peakEnteredTsRef.current = now;
+                    startYRef.current = trackY;
                     setFormGood(false);
                     setFormCue(
                       rule.mode === "press"
@@ -658,29 +677,37 @@ export function CameraFormTracker({
                     smoothed >= rule.upThreshold &&
                     (rule.mode !== "press" || c.y < a.y) &&
                     phaseRef.current === "peak" &&
-                    now - lastRepTsRef.current >= 650
+                    now - peakEnteredTsRef.current >= 180 &&
+                    now - lastRepTsRef.current >= 850
                   ) {
-                    lastRepTsRef.current = now;
-                    if (!isPlayingRef.current && timerModeRef.current === "work") {
-                      onAutoStartRef.current?.();
-                    }
+                    const movedEnough =
+                      startYRef.current !== null && Math.abs(trackY - startYRef.current) >= minTravel;
                     phaseRef.current = "ready";
-                    repsRef.current += 1;
-                    setReps(repsRef.current);
-                    setFormGood(true);
-                    if (repsRef.current === targetReps && !targetHitRef.current) {
-                      targetHitRef.current = true;
-                      setFormCue(`Target ${targetReps} Reps Hit!`);
-                      triggerHaptic([40, 40, 80]);
-                      onVoiceFeedbackRef.current?.(`Target ${targetReps} reps reached! Great set.`);
+                    if (!movedEnough) {
+                      setFormGood(false);
+                      setFormCue("Use full range of motion");
                     } else {
-                      setFormCue(`Rep ${repsRef.current} Clean`);
-                      triggerHaptic(25);
-                      if (repsRef.current % 5 === 0) {
-                        onVoiceFeedbackRef.current?.(`${repsRef.current} reps completed`);
+                      lastRepTsRef.current = now;
+                      if (!isPlayingRef.current && timerModeRef.current === "work") {
+                        onAutoStartRef.current?.();
                       }
+                      repsRef.current += 1;
+                      setReps(repsRef.current);
+                      setFormGood(true);
+                      if (repsRef.current === targetReps && !targetHitRef.current) {
+                        targetHitRef.current = true;
+                        setFormCue(`Target ${targetReps} Reps Hit!`);
+                        triggerHaptic([40, 40, 80]);
+                        onVoiceFeedbackRef.current?.(`Target ${targetReps} reps reached! Great set.`);
+                      } else {
+                        setFormCue(`Rep ${repsRef.current} Clean`);
+                        triggerHaptic(25);
+                        if (repsRef.current % 5 === 0) {
+                          onVoiceFeedbackRef.current?.(`${repsRef.current} reps completed`);
+                        }
+                      }
+                      onRepCountedRef.current?.(repsRef.current);
                     }
-                    onRepCountedRef.current?.(repsRef.current);
                   }
                 } else {
                   const pct = Math.min(
@@ -696,11 +723,28 @@ export function CameraFormTracker({
                   );
                   setProgressPct(pct);
 
+                  const trackY =
+                    rule.mode === "squat_lunge" || rule.mode === "push_dip"
+                      ? a.y
+                      : c.y;
+                  const minTravel =
+                    rule.mode === "squat_lunge"
+                      ? 0.05
+                      : rule.mode === "push_dip"
+                      ? 0.04
+                      : 0.07;
+
+                  if (phaseRef.current === "ready" && smoothed >= rule.upThreshold - 8) {
+                    startYRef.current = startYRef.current === null ? trackY : Math.min(startYRef.current, trackY);
+                  }
+
                   if (smoothed <= rule.downThreshold && phaseRef.current === "ready") {
                     if (!isPlayingRef.current && timerModeRef.current === "work") {
                       onAutoStartRef.current?.();
                     }
                     phaseRef.current = "peak";
+                    peakEnteredTsRef.current = now;
+                    peakYRef.current = trackY;
                     setFormGood(true);
                     setFormCue(
                       rule.mode === "curl"
@@ -710,26 +754,38 @@ export function CameraFormTracker({
                   } else if (
                     smoothed >= rule.upThreshold &&
                     phaseRef.current === "peak" &&
-                    now - lastRepTsRef.current >= 650
+                    now - peakEnteredTsRef.current >= 180 &&
+                    now - lastRepTsRef.current >= 850
                   ) {
-                    lastRepTsRef.current = now;
+                    const movedEnough =
+                      startYRef.current !== null &&
+                      peakYRef.current !== null &&
+                      Math.abs(peakYRef.current - startYRef.current) >= minTravel;
                     phaseRef.current = "ready";
-                    repsRef.current += 1;
-                    setReps(repsRef.current);
-                    setFormGood(true);
-                    if (repsRef.current === targetReps && !targetHitRef.current) {
-                      targetHitRef.current = true;
-                      setFormCue(`Target ${targetReps} Reps Hit!`);
-                      triggerHaptic([40, 40, 80]);
-                      onVoiceFeedbackRef.current?.(`Target ${targetReps} reps reached! Great set.`);
+                    startYRef.current = trackY;
+                    peakYRef.current = null;
+                    if (!movedEnough) {
+                      setFormGood(false);
+                      setFormCue("Move through full range of motion");
                     } else {
-                      setFormCue(`Rep ${repsRef.current} Clean`);
-                      triggerHaptic(25);
-                      if (repsRef.current % 5 === 0) {
-                        onVoiceFeedbackRef.current?.(`${repsRef.current} reps`);
+                      lastRepTsRef.current = now;
+                      repsRef.current += 1;
+                      setReps(repsRef.current);
+                      setFormGood(true);
+                      if (repsRef.current === targetReps && !targetHitRef.current) {
+                        targetHitRef.current = true;
+                        setFormCue(`Target ${targetReps} Reps Hit!`);
+                        triggerHaptic([40, 40, 80]);
+                        onVoiceFeedbackRef.current?.(`Target ${targetReps} reps reached! Great set.`);
+                      } else {
+                        setFormCue(`Rep ${repsRef.current} Clean`);
+                        triggerHaptic(25);
+                        if (repsRef.current % 5 === 0) {
+                          onVoiceFeedbackRef.current?.(`${repsRef.current} reps`);
+                        }
                       }
+                      onRepCountedRef.current?.(repsRef.current);
                     }
-                    onRepCountedRef.current?.(repsRef.current);
                   } else if (phaseRef.current === "ready" && smoothed < rule.upThreshold - 15) {
                     setFormGood(false);
                     setFormCue(rule.mode === "curl" ? "Curl Higher" : "Go Deeper");
