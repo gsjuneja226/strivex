@@ -8,7 +8,15 @@ export type EthnicityId =
   | "middle_eastern"
   | "western";
 
-export type DietStyle = "all" | "vegetarian";
+export type DietStyle = "all" | "vegetarian" | "vegan";
+
+const NON_VEGAN_PATTERN =
+  /\b(paneer|curd|yogurt|greek yogurt|ghee|milk|cheese|feta|whey|egg|eggs|butter|cream|honey|mozzarella|cheddar|ricotta)\b/i;
+
+export function isMealVegan(meal: Pick<EthnicMeal, "isVeg" | "name" | "ingredients">): boolean {
+  if (!meal.isVeg) return false;
+  return !NON_VEGAN_PATTERN.test(`${meal.name} ${meal.ingredients}`);
+}
 export type NutritionGoal = "fat_loss" | "maintenance" | "muscle_gain";
 
 export interface EthnicityOption {
@@ -557,16 +565,29 @@ export function generateEthnicNutritionPlan(params: {
 
   const categories: EthnicMeal["category"][] = ["Breakfast", "Lunch", "Dinner", "Snack"];
   const picked: EthnicMeal[] = categories.map((cat) => {
+    const matchesDiet = (m: EthnicMeal) =>
+      dietStyle === "all"
+        ? true
+        : dietStyle === "vegan"
+        ? isMealVegan(m)
+        : m.isVeg;
+
     const pool = ETHNIC_MEALS.filter(
-      (m) =>
-        m.ethnicity === ethnicity &&
-        m.category === cat &&
-        (dietStyle === "all" || m.isVeg)
+      (m) => m.ethnicity === ethnicity && m.category === cat && matchesDiet(m)
     );
+    const veganGlobalFallback =
+      dietStyle === "vegan"
+        ? ETHNIC_MEALS.filter((m) => m.category === cat && isMealVegan(m))
+        : [];
     const fallback = ETHNIC_MEALS.filter(
       (m) => m.ethnicity === ethnicity && m.category === cat
     );
-    const candidates = pool.length > 0 ? pool : fallback;
+    const candidates =
+      pool.length > 0
+        ? pool
+        : veganGlobalFallback.length > 0
+        ? veganGlobalFallback
+        : fallback;
 
     if (candidates.length > 1) {
       const sorted = [...candidates].sort((a, b) => a.calories - b.calories);

@@ -587,6 +587,7 @@ export default function NutritionPage() {
                   [
                     { id: "all", label: "Standard" },
                     { id: "vegetarian", label: "Vegetarian" },
+                    { id: "vegan", label: "Vegan" },
                   ] as const
                 ).map((d) => (
                   <button

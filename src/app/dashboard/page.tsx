@@ -28,6 +28,7 @@ import {
   StoredHistory,
   WeightEntry,
 } from "@/lib/storage";
+import { MODULES } from "@/lib/modules";
 import { AnalyticsPanel } from "@/components/AnalyticsPanel";
 import { AnatomyMap } from "@/components/AnatomyMap";
 import { InfoTip } from "@/components/InfoTip";
@@ -52,6 +53,7 @@ import {
   Mail,
   RotateCcw,
   Lock,
+  X,
 } from "lucide-react";
 
 /* 7-Day calendar for Mobile & Desktop */
@@ -287,10 +289,20 @@ export default function DashboardPage() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search activities..."
+                placeholder="Search workouts & activities..."
                 aria-label="Search dashboard activities"
-                className="pl-8 pr-3 py-2 rounded-full border border-slate-200 bg-slate-50 text-xs w-full sm:w-56 focus:outline-none focus:border-navy text-navy transition-colors"
+                className="pl-8 pr-8 py-2 rounded-full border border-slate-200 bg-slate-50 text-xs w-full sm:w-60 focus:outline-none focus:border-navy text-navy transition-colors"
               />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  aria-label="Clear search"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy"
+                >
+                  <X size={13} />
+                </button>
+              )}
             </div>
 
             {/* Notification & Message Badges */}
@@ -346,6 +358,82 @@ export default function DashboardPage() {
             </div>
           </div>
         </div>
+
+        {/* Live Search Results Panel */}
+        {searchQuery.trim() !== "" && (() => {
+          const q = searchQuery.trim().toLowerCase();
+          const matchedModules = MODULES.filter(
+            (m) =>
+              m.title.toLowerCase().includes(q) ||
+              m.category.toLowerCase().includes(q) ||
+              m.subtitle.toLowerCase().includes(q)
+          ).slice(0, 6);
+          const matchedActivities = DAILY_ACTIVITIES.filter(
+            (a) =>
+              a.title.toLowerCase().includes(q) ||
+              a.status.toLowerCase().includes(q)
+          );
+          const totalMatches = matchedModules.length + matchedActivities.length;
+          return (
+            <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-black uppercase tracking-wider text-navy">
+                  Search Results ({totalMatches})
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  className="text-[11px] font-bold text-coral-dark hover:underline"
+                >
+                  Clear
+                </button>
+              </div>
+              {totalMatches === 0 ? (
+                <p className="text-xs text-slate-500">
+                  No workouts or activities matched &ldquo;{searchQuery.trim()}&rdquo;.
+                </p>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                  {matchedActivities.map((act) => (
+                    <div
+                      key={act.id}
+                      className="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-[10px] font-bold uppercase text-emerald-600">
+                          Today &bull; {act.time}
+                        </div>
+                        <div className="text-xs font-black text-navy truncate">
+                          {act.title}
+                        </div>
+                      </div>
+                      <span className="text-[10px] font-mono text-slate-500 shrink-0">
+                        {act.calories} kcal
+                      </span>
+                    </div>
+                  ))}
+                  {matchedModules.map((mod) => (
+                    <Link
+                      key={mod.slug}
+                      href={`/modules/${mod.slug}`}
+                      className="p-3 rounded-xl border border-slate-200 bg-white hover:border-navy transition-colors flex items-center justify-between gap-2"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-[10px] font-bold uppercase text-coral-dark">
+                          {mod.category}
+                        </div>
+                        <div className="text-xs font-black text-navy truncate">
+                          {mod.title}
+                        </div>
+                      </div>
+                      <ChevronRight size={14} className="text-slate-400 shrink-0" />
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })()}
 
         {toast && (
           <div
@@ -881,9 +969,27 @@ export default function DashboardPage() {
                   Timeline Schedule
                 </div>
                 <div className="space-y-3">
-                  {DAILY_ACTIVITIES.filter((act) =>
-                    !searchQuery.trim() || act.title.toLowerCase().includes(searchQuery.trim().toLowerCase())
-                  ).map((act) => (
+                  {(() => {
+                    const filteredActs = DAILY_ACTIVITIES.filter((act) => {
+                      const matchesSearch =
+                        !searchQuery.trim() ||
+                        act.title.toLowerCase().includes(searchQuery.trim().toLowerCase()) ||
+                        act.status.toLowerCase().includes(searchQuery.trim().toLowerCase());
+                      const matchesCat =
+                        categoryFilter === "All Type" ||
+                        (categoryFilter === "Cardio" && /(run|cardio|hiit|sprint|jump|swim)/i.test(act.title)) ||
+                        (categoryFilter === "Muscle" && /(push|pull|squat|press|core|upper|lower|strength|muscle)/i.test(act.title)) ||
+                        (categoryFilter === "Weight" && /(weight|deadlift|dumbbell|barbell|lift)/i.test(act.title));
+                      return matchesSearch && matchesCat;
+                    });
+                    if (filteredActs.length === 0) {
+                      return (
+                        <div className="text-xs text-slate-500 py-4 text-center">
+                          No matching activities found.
+                        </div>
+                      );
+                    }
+                    return filteredActs.map((act) => (
                     <div
                       key={act.id}
                       className="flex items-start gap-3 p-3 rounded-xl border border-slate-100 hover:border-slate-200 bg-slate-50/50 transition-colors"
@@ -926,7 +1032,8 @@ export default function DashboardPage() {
                         <Play size={12} fill="white" className="ml-0.5" />
                       </Link>
                     </div>
-                  ))}
+                  ));
+                  })()}
                 </div>
               </div>
             </>
