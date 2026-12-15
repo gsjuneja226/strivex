@@ -1,13 +1,13 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Heart, Search } from "lucide-react";
-import { MODULES } from "@/lib/modules";
+import { Heart, Search, X } from "lucide-react";
+import { MODULES, Module } from "@/lib/modules";
 import { AnatomyMap } from "@/components/AnatomyMap";
 import { MotivationQuoteBanner } from "@/components/MotivationQuoteBanner";
 import { loadFavorites, toggleFavoriteSlug } from "@/lib/storage";
 
-const CATEGORIES = ["All", "Chest", "Biceps", "Triceps", "Shoulders", "Back", "Legs", "Core", "Conditioning", "Mobility", "Yoga"];
+const CATEGORIES = ["All", "Chest", "Biceps", "Triceps", "Shoulders", "Back", "Legs", "Core", "Cardio", "Yoga"];
 const EQUIPMENT_TOGGLE = [
   { id: "All", label: "All Equipment" },
   { id: "without", label: "Without Equipment" },
@@ -27,23 +27,55 @@ export default function ModulesPage() {
     setFavorites(loadFavorites());
   }, []);
 
-  const filtered = MODULES.filter((m) => {
-    const matchesCat = selectedCategory === "All" || m.category === selectedCategory;
+  const q = searchQuery.trim().toLowerCase();
+  const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+
+  const getMatchedExercises = (m: Module) =>
+    !q
+      ? []
+      : m.exercises.filter((ex) => {
+          const text = `${ex.name} ${ex.target} ${ex.cue} ${ex.desc}`.toLowerCase();
+          return tokens.every((t) => text.includes(t)) || text.includes(q);
+        });
+
+  const matchesSearchQuery = (m: Module) => {
+    if (!q) return true;
+    const modText = `${m.title} ${m.subtitle} ${m.category} ${m.exercises
+      .map((ex) => `${ex.name} ${ex.target} ${ex.desc}`)
+      .join(" ")}`.toLowerCase();
+    return tokens.every((t) => modText.includes(t));
+  };
+
+  const matchesBaseFilters = (m: Module) => {
     const matchesEquip =
       equipmentMode === "All" ||
       (equipmentMode === "without" && m.equipment === "bodyweight") ||
       (equipmentMode === "with" && (m.equipment === "dumbbells" || m.equipment === "mixed"));
     const matchesLevel = selectedLevel === "All" || m.level === selectedLevel;
     const matchesFav = !onlyFavorites || favorites.includes(m.slug);
-    const q = searchQuery.trim().toLowerCase();
-    const matchesSearch =
-      !q ||
-      m.title.toLowerCase().includes(q) ||
-      m.subtitle.toLowerCase().includes(q) ||
-      m.category.toLowerCase().includes(q) ||
-      m.exercises.some((ex) => ex.name.toLowerCase().includes(q));
-    return matchesCat && matchesEquip && matchesLevel && matchesFav && matchesSearch;
+    return matchesEquip && matchesLevel && matchesFav;
+  };
+
+  const filtered = MODULES.filter((m) => {
+    const matchesCat = selectedCategory === "All" || m.category === selectedCategory;
+    return matchesCat && matchesBaseFilters(m) && matchesSearchQuery(m);
   });
+
+  // Related modules: other-category matches for the search query (or same-category siblings when browsing)
+  const relatedModules = q
+    ? MODULES.filter((m) => {
+        const alreadyShown = filtered.some((f) => f.slug === m.slug);
+        if (alreadyShown || !matchesBaseFilters(m)) return false;
+        // Match full query OR any meaningful token (>=3 chars) in title/exercises
+        if (matchesSearchQuery(m)) return true;
+        return tokens.some(
+          (t) =>
+            t.length >= 3 &&
+            (`${m.title} ${m.category}`.toLowerCase().includes(t) ||
+              m.exercises.some((ex) => ex.name.toLowerCase().includes(t)))
+        );
+      }).slice(0, 6)
+    : [];
 
   return (
     <div className="pt-14 sm:pt-16 min-h-screen bg-slate-50 text-navy">
@@ -139,9 +171,19 @@ export default function ModulesPage() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder='Search "pushup", "abs", "back"...'
-                  className="w-full pl-8 pr-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 text-xs text-navy focus:outline-none focus:border-navy"
+                  placeholder='Search "bicycle", "pushup", "cardio"...'
+                  className="w-full pl-8 pr-8 py-1.5 rounded-full border border-slate-200 bg-slate-50 text-xs text-navy focus:outline-none focus:border-navy"
                 />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    aria-label="Clear module search"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy"
+                  >
+                    <X size={13} />
+                  </button>
+                )}
               </div>
               <span className="text-[11px] font-semibold text-slate-500 flex-shrink-0">
                 {filtered.length} Shown
@@ -248,14 +290,20 @@ export default function ModulesPage() {
                       <span>{m.exercises.length} Exercises</span>
                     </div>
 
-                    {/* Preview first 3 movements */}
+                    {/* Preview matched exercises when searching, otherwise first 3 movements */}
                     <div className="pt-3 space-y-1.5">
-                      {m.exercises.slice(0, 3).map((ex, i) => (
-                        <div key={ex.id} className="text-xs text-slate-700 flex items-center justify-between">
-                          <span className="font-semibold">{i + 1}. {ex.name}</span>
-                          <span className="text-slate-400 font-mono text-[11px]">{ex.reps}</span>
-                        </div>
-                      ))}
+                      {(() => {
+                        const matchedEx = getMatchedExercises(m);
+                        const previewList = matchedEx.length > 0 ? matchedEx.slice(0, 3) : m.exercises.slice(0, 3);
+                        return previewList.map((ex, i) => (
+                          <div key={ex.id} className="text-xs text-slate-700 flex items-center justify-between gap-2">
+                            <span className={`font-semibold truncate ${matchedEx.length > 0 ? "text-coral-dark" : ""}`}>
+                              {matchedEx.length > 0 ? "• " : `${i + 1}. `}{ex.name}
+                            </span>
+                            <span className="text-slate-400 font-mono text-[11px] shrink-0">{ex.reps}</span>
+                          </div>
+                        ));
+                      })()}
                     </div>
                   </div>
                 </div>
@@ -270,6 +318,63 @@ export default function ModulesPage() {
                 </div>
               </div>
             ))}
+          </div>
+        )}
+
+        {/* Related Modules matching search across other categories */}
+        {relatedModules.length > 0 && (
+          <div className="pt-6 border-t border-slate-200 space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-base sm:text-lg font-black uppercase tracking-tight text-navy">
+                  Related Modules
+                </h3>
+                <p className="text-xs text-slate-500">
+                  Other categories containing exercises matching &ldquo;{searchQuery.trim()}&rdquo;
+                </p>
+              </div>
+              <span className="text-[11px] font-mono font-bold text-slate-500">
+                {relatedModules.length} Related
+              </span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+              {relatedModules.map((m) => {
+                const matchedEx = getMatchedExercises(m);
+                const previewList = matchedEx.length > 0 ? matchedEx.slice(0, 2) : m.exercises.slice(0, 2);
+                return (
+                  <div
+                    key={m.slug}
+                    className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 shadow-sm hover:border-navy transition-colors"
+                  >
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="px-2.5 py-0.5 rounded bg-coral/10 text-coral-dark text-[10px] font-bold uppercase tracking-wider">
+                          {m.category}
+                        </span>
+                        <span className="text-[10px] font-mono text-slate-500">
+                          {m.durationMins}m &bull; {m.calories} kcal
+                        </span>
+                      </div>
+                      <h4 className="text-base font-black uppercase text-navy">{m.title}</h4>
+                      <div className="space-y-1 pt-1">
+                        {previewList.map((ex) => (
+                          <div key={ex.id} className="text-xs text-slate-700 flex items-center justify-between gap-2">
+                            <span className="font-semibold text-coral-dark truncate">&bull; {ex.name}</span>
+                            <span className="text-slate-400 font-mono text-[11px] shrink-0">{ex.reps}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    <Link
+                      href={`/modules/${m.slug}`}
+                      className="block w-full py-2.5 text-center rounded-xl bg-navy text-white text-xs font-bold uppercase tracking-wider hover:bg-navy-light transition-colors"
+                    >
+                      Launch Routine
+                    </Link>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         )}
       </div>
