@@ -506,7 +506,7 @@ export default function DashboardPage() {
             <div className="flex flex-wrap items-center gap-2">
               <span className="px-2.5 py-1 rounded-full bg-coral/10 text-coral-dark text-[11px] font-black inline-flex items-center gap-1">
                 <Flame size={12} />
-                {streakInfo.streak}d Streak (Sun Off)
+                {streakInfo.streak}d Streak
               </span>
               {streakInfo.brokenDate && streakInfo.restoresLeft > 0 && (
                 <button

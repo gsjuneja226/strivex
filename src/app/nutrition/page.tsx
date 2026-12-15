@@ -313,7 +313,63 @@ const NUTRITION_ITEMS: Meal[] = [
     category: "Snack",
     timing: "Overnight Synthesis",
   },
+  {
+    id: "m-25",
+    name: "Tofu Scramble & Avocado Sourdough",
+    calories: 410,
+    protein: 28,
+    carbs: 38,
+    fat: 16,
+    image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=600&auto=format&fit=crop",
+    category: "Breakfast",
+    timing: "Morning Plant Fuel",
+  },
+  {
+    id: "m-26",
+    name: "Peanut Butter & Hemp Overnight Oats",
+    calories: 440,
+    protein: 24,
+    carbs: 54,
+    fat: 14,
+    image: "https://images.unsplash.com/photo-1517673132405-a56a62b18caf?q=80&w=600&auto=format&fit=crop",
+    category: "Breakfast",
+    timing: "Sustained Morning Energy",
+  },
+  {
+    id: "m-27",
+    name: "Roasted Chickpea & Quinoa Power Bowl",
+    calories: 490,
+    protein: 24,
+    carbs: 62,
+    fat: 14,
+    image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=600&auto=format&fit=crop",
+    category: "Lunch",
+    timing: "Post-Workout Plant Fuel",
+  },
+  {
+    id: "m-28",
+    name: "Black Bean & Edamame Fajita Bowl",
+    calories: 520,
+    protein: 30,
+    carbs: 64,
+    fat: 13,
+    image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600&auto=format&fit=crop",
+    category: "Dinner",
+    timing: "Evening Plant Recovery",
+  },
 ];
+
+const MEAT_PATTERN =
+  /\b(chicken|beef|steak|turkey|salmon|tuna|shrimp|fish|pork|lamb|bacon|cod|tilapia|sirloin|bison|halibut)\b/i;
+const ANIMAL_BYPRODUCT_PATTERN =
+  /\b(egg|eggs|paneer|yogurt|greek yogurt|whey|milk|cheese|feta|halloumi|cottage|butter|ghee|cream|honey|casein)\b/i;
+
+function isMealAllowedForDiet(mealName: string, style: DietStyle): boolean {
+  if (style === "all") return true;
+  if (MEAT_PATTERN.test(mealName)) return false;
+  if (style === "vegan" && ANIMAL_BYPRODUCT_PATTERN.test(mealName)) return false;
+  return true;
+}
 
 const DAILY_WATER_TARGET = 3000;
 
@@ -451,7 +507,11 @@ export default function NutritionPage() {
     setAppliedEthnicMeals(ethnicPlan.planMeals);
   };
 
-  const filteredMeals = NUTRITION_ITEMS.filter((meal) => {
+  const dietFilteredMeals = NUTRITION_ITEMS.filter((meal) =>
+    isMealAllowedForDiet(meal.name, dietStyle)
+  );
+
+  const filteredMeals = dietFilteredMeals.filter((meal) => {
     const matchesCategory = activeCategory === "All" || meal.category === activeCategory;
     const matchesSearch =
       meal.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -593,7 +653,12 @@ export default function NutritionPage() {
                   <button
                     key={d.id}
                     type="button"
-                    onClick={() => setDietStyle(d.id)}
+                    onClick={() => {
+                      setDietStyle(d.id);
+                      if (d.id === "vegan" && /egg|paneer|chicken|yogurt|whey/i.test(pantryInput)) {
+                        setPantryInput("Tofu, Spinach, Oats");
+                      }
+                    }}
                     className={`px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-all ${
                       dietStyle === d.id
                         ? "bg-navy text-white shadow-sm"
@@ -1395,7 +1460,7 @@ export default function NutritionPage() {
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                 }`}
               >
-                {cat} ({cat === "All" ? NUTRITION_ITEMS.length : NUTRITION_ITEMS.filter((m) => m.category === cat).length})
+                {cat} ({cat === "All" ? dietFilteredMeals.length : dietFilteredMeals.filter((m) => m.category === cat).length})
               </button>
             ))}
           </div>
